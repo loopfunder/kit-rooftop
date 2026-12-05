@@ -32,6 +32,9 @@
     "KHR_materials_emissive_strength",
     "KHR_materials_clearcoat"
   ],
+  "remix": {
+    "grounded": true
+  },
   "use": {
     "formats": [
       "gltf-embedded",

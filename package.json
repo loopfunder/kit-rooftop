@@ -8,6 +8,8 @@
     "test": "node --test test/*.test.mjs",
     "check:all": "node tools/desk-check/prop-part.mjs --all",
     "index:build": "node tools/build-parts-index.mjs",
-    "materials:generate": "python3 tools/generate-materials.py"
+    "materials:generate": "python3 tools/generate-materials.py",
+    "formats": "node tools/remix/build-formats.mjs --out dist/formats --usdz --verify",
+    "release": "node tools/remix/build-release.mjs --usdz --verify"
   }
 }
