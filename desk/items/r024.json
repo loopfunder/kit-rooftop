@@ -1,0 +1,52 @@
+{
+  "item_id": "r024",
+  "title": "Caged Steel Parapet Access Ladder",
+  "points": 6,
+  "slot_path": "parts/r024",
+  "detail": {
+    "summary": "Vertical cast-iron access ladder with safety hoop cage and roof parapet gooseneck grab rails.",
+    "effort": "standard",
+    "tier": "standard",
+    "measures": [
+      "2,200 to 16,000 tris",
+      "footprint <= 1.1m x 1.1m, height <= 3.2m",
+      "shared kit/materials PBR textures only",
+      "3-file bundle: build.py + part.gltf + part.json"
+    ]
+  },
+  "spec": {
+    "tier": "standard",
+    "coordinate_system": "glTF +Y up (Blender +Z up), origin at base center (0,0,0), real-world meters",
+    "bounds_m": {
+      "max_width_x": 1.1,
+      "max_depth_z": 1.1,
+      "max_height_y": 3.2,
+      "ground_tolerance_m": 0.025,
+      "center_tolerance_m": 0.25
+    },
+    "allowed_materials": [
+      "weathered_cedar",
+      "galvanized_steel",
+      "aged_red_brick",
+      "cast_iron_dark",
+      "limestone_coping",
+      "oxidized_copper",
+      "roof_membrane_slate",
+      "brushed_aluminum",
+      "terracotta_clay",
+      "dark_soil_foliage",
+      "frosted_skylight_glass",
+      "warm_lantern_glow"
+    ],
+    "limits": {
+      "min_triangles": 2200,
+      "max_triangles": 16000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 2097152,
+      "max_build_py_bytes": 65536,
+      "max_files": 3
+    },
+    "lookdev_preset": "golden_hour"
+  }
+}

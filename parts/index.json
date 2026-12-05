@@ -1,0 +1,660 @@
+{
+  "kit": "kit-rooftop",
+  "version": 2,
+  "licence": "CC0-1.0",
+  "material_manifest": "kit/materials/manifest.json",
+  "total_slots": 40,
+  "built_slots": 5,
+  "slots": [
+    {
+      "id": "r001",
+      "title": "Cedar & Iron Roof Water Tank",
+      "tier": "hero",
+      "status": "built",
+      "bounds_m": {
+        "max_width_x": 3,
+        "max_depth_z": 3,
+        "max_height_y": 5,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      },
+      "scene_anchor": {
+        "x": -3.8,
+        "y": 2.2,
+        "z": 0,
+        "yaw_deg": 18
+      },
+      "handle": "neon-seed",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r001/build.py",
+          "bytes": 15572,
+          "sha256": "c2d98058a4215e8b5e0ea6eb82d831c05d260e7e5808114c5abd1505c22af7ba"
+        },
+        "part_gltf": {
+          "path": "parts/r001/part.gltf",
+          "bytes": 1473997,
+          "sha256": "e97f4ff8ffac98abd9ca87f6b7d757567a91ec80e75da79766580213305bfe58"
+        },
+        "part_json": {
+          "path": "parts/r001/part.json",
+          "bytes": 142,
+          "sha256": "d0139888bb9e639bba89046a631c52e628dfa3c44b8095aaddbbcddf25d7ebcc"
+        }
+      }
+    },
+    {
+      "id": "r002",
+      "title": "Galvanized HVAC Air Handler Unit",
+      "tier": "hero",
+      "status": "built",
+      "bounds_m": {
+        "max_width_x": 2.8,
+        "max_depth_z": 2,
+        "max_height_y": 2.1,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      },
+      "scene_anchor": {
+        "x": -2.8,
+        "y": -1.6,
+        "z": 0,
+        "yaw_deg": 8
+      },
+      "handle": "neon-seed",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r002/build.py",
+          "bytes": 12108,
+          "sha256": "d58ab8e0394c8bc1c25ee9d5fa7d184e58a80102cac1620f49bf54adb6ae2f96"
+        },
+        "part_gltf": {
+          "path": "parts/r002/part.gltf",
+          "bytes": 1644904,
+          "sha256": "f830e326e8109d7d47f567be69d84327f9e01dd4eaca696130a4a634efd7f070"
+        },
+        "part_json": {
+          "path": "parts/r002/part.json",
+          "bytes": 146,
+          "sha256": "b767d04c8f9d6d4b50f19dadd29f1f9b690340291991ce26156f90e6976de981"
+        }
+      }
+    },
+    {
+      "id": "r003",
+      "title": "Aged Brick Chimney & Vent Stack",
+      "tier": "hero",
+      "status": "built",
+      "bounds_m": {
+        "max_width_x": 2,
+        "max_depth_z": 1.7,
+        "max_height_y": 3.6,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      },
+      "scene_anchor": {
+        "x": -0.5,
+        "y": 3,
+        "z": 0,
+        "yaw_deg": 5
+      },
+      "handle": "neon-seed",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r003/build.py",
+          "bytes": 11040,
+          "sha256": "3888ada5c8ad87fdea6eef44f9fe8ab2e256009584ae3572366a6c621fd18127"
+        },
+        "part_gltf": {
+          "path": "parts/r003/part.gltf",
+          "bytes": 1673173,
+          "sha256": "9ebc7f4a5b52bcc54e8c7aa3a0e947cd36b921f2e13d3cc8176b0eca31d108b2"
+        },
+        "part_json": {
+          "path": "parts/r003/part.json",
+          "bytes": 145,
+          "sha256": "a0222da09b3881f434c6e35f3cac78beb56fc06dcc412a0b565585a1bf69a129"
+        }
+      }
+    },
+    {
+      "id": "r004",
+      "title": "Cedar & Steel Rooftop Planter Box",
+      "tier": "standard",
+      "status": "built",
+      "bounds_m": {
+        "max_width_x": 2.5,
+        "max_depth_z": 1.2,
+        "max_height_y": 1.8,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      },
+      "scene_anchor": {
+        "x": 2.4,
+        "y": -2,
+        "z": 0,
+        "yaw_deg": -22
+      },
+      "handle": "neon-seed",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r004/build.py",
+          "bytes": 12536,
+          "sha256": "fc4bcd1d37fbfe2d6f41db6f9f15449ed5c6502cde046562f008037ec5502906"
+        },
+        "part_gltf": {
+          "path": "parts/r004/part.gltf",
+          "bytes": 1591349,
+          "sha256": "09d88f8c3ae2077401b1a4e704cf7dcd0471304741d9456fcf7be8c90bb4e445"
+        },
+        "part_json": {
+          "path": "parts/r004/part.json",
+          "bytes": 147,
+          "sha256": "03a1c5ac51e36ff9d81863763486c20f241a5a78cb8994881da1e148f6de22bf"
+        }
+      }
+    },
+    {
+      "id": "r005",
+      "title": "Stair Bulkhead & Skylight Penthouse",
+      "tier": "hero",
+      "status": "built",
+      "bounds_m": {
+        "max_width_x": 3.6,
+        "max_depth_z": 2.8,
+        "max_height_y": 3.4,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      },
+      "scene_anchor": {
+        "x": 2.8,
+        "y": 1.8,
+        "z": 0,
+        "yaw_deg": -12
+      },
+      "handle": "neon-seed",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r005/build.py",
+          "bytes": 14396,
+          "sha256": "e1d0b38eb9364ec289259facbf86524eecf0087a616fbd3bc9756c787b87ac55"
+        },
+        "part_gltf": {
+          "path": "parts/r005/part.gltf",
+          "bytes": 1706357,
+          "sha256": "fe581bc1a399aada5d0251fb67c6969d9c240e60a9ca7ca4f64eb8e0022974a1"
+        },
+        "part_json": {
+          "path": "parts/r005/part.json",
+          "bytes": 149,
+          "sha256": "41c6f5ec9508fda68b56a8c01bd73a429c6b6a132c46c450470cef9a3ab801fa"
+        }
+      }
+    },
+    {
+      "id": "r006",
+      "title": "Parabolic Satellite Dish Mount",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.8,
+        "max_depth_z": 1.8,
+        "max_height_y": 2.2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r007",
+      "title": "Cast-Iron String Light Stanchion",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 0.8,
+        "max_depth_z": 0.8,
+        "max_height_y": 3,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r008",
+      "title": "Slatted Cedar Rooftop Deck Chair",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1,
+        "max_depth_z": 1.1,
+        "max_height_y": 1,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r009",
+      "title": "Cedar & Louver Solar Pergola Canopy",
+      "tier": "hero",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 4.2,
+        "max_depth_z": 3.4,
+        "max_height_y": 3,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r010",
+      "title": "Galvanized Fire Escape Roof Hatch",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.5,
+        "max_depth_z": 1.5,
+        "max_height_y": 0.9,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r011",
+      "title": "Spun Aluminum Mushroom Exhaust Fan",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.2,
+        "max_depth_z": 1.2,
+        "max_height_y": 1.1,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r012",
+      "title": "Weatherproof Conduit Junction Box",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 0.9,
+        "max_depth_z": 0.7,
+        "max_height_y": 1.4,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r013",
+      "title": "Copper Lightning Rod Arrestor Mast",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 0.8,
+        "max_depth_z": 0.8,
+        "max_height_y": 2.8,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r014",
+      "title": "Steel Crossover Catwalk Bridge",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.6,
+        "max_depth_z": 1.2,
+        "max_height_y": 1.5,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r015",
+      "title": "Cedar & Iron Bistro Rooftop Table",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.2,
+        "max_depth_z": 1.2,
+        "max_height_y": 0.9,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r016",
+      "title": "Red Iron Rooftop Fire Standpipe",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 0.9,
+        "max_depth_z": 0.9,
+        "max_height_y": 1.3,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r017",
+      "title": "Weathered Timber Parapet Bench",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.2,
+        "max_depth_z": 0.8,
+        "max_height_y": 0.7,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r018",
+      "title": "Brick Parapet Corner Pier & Lamp",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.2,
+        "max_depth_z": 1.2,
+        "max_height_y": 2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r019",
+      "title": "Galvanized Spiral Ductwork Run",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 3.2,
+        "max_depth_z": 1,
+        "max_height_y": 1.2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r020",
+      "title": "Cast-Iron Rooftop Bollard Lantern",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 0.5,
+        "max_depth_z": 0.5,
+        "max_height_y": 1.1,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r021",
+      "title": "Ballasted Dual-Panel Solar Rack",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.4,
+        "max_depth_z": 1.8,
+        "max_height_y": 1.4,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r022",
+      "title": "Brick & Louver Elevator Machine Vent",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.8,
+        "max_depth_z": 1.4,
+        "max_height_y": 1.8,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r023",
+      "title": "Slatted Cedar Windbreak Screen",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.4,
+        "max_depth_z": 0.6,
+        "max_height_y": 2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r024",
+      "title": "Caged Steel Parapet Access Ladder",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.1,
+        "max_depth_z": 1.1,
+        "max_height_y": 3.2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r025",
+      "title": "Copper Roof Scupper & Collector Head",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 0.9,
+        "max_depth_z": 0.8,
+        "max_height_y": 1.1,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r026",
+      "title": "Rooftop Architectural Flagpole Base",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1,
+        "max_depth_z": 1,
+        "max_height_y": 3.8,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r027",
+      "title": "Insulated Steam Pipe Expansion Loop",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.8,
+        "max_depth_z": 1.2,
+        "max_height_y": 1.6,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r028",
+      "title": "Galvanized Rooftop Maintenance Locker",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.5,
+        "max_depth_z": 0.9,
+        "max_height_y": 1.7,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r029",
+      "title": "Anemometer & Weather Station Mast",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1,
+        "max_depth_z": 1,
+        "max_height_y": 2.8,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r030",
+      "title": "Cedar & Limestone Terrace Bar Counter",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.6,
+        "max_depth_z": 1,
+        "max_height_y": 1.2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r031",
+      "title": "Galvanized Grease Duct Upblast Stack",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.4,
+        "max_depth_z": 1.4,
+        "max_height_y": 2.6,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r032",
+      "title": "Frameless Glass Rooftop Windscreen",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.4,
+        "max_depth_z": 0.5,
+        "max_height_y": 1.6,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r033",
+      "title": "Stepped Limestone Parapet Coping Segment",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.4,
+        "max_depth_z": 0.7,
+        "max_height_y": 1.2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r034",
+      "title": "Trellis Cedar Planter with Climbing Ivy",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.8,
+        "max_depth_z": 0.8,
+        "max_height_y": 2.2,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r035",
+      "title": "Aviation Obstruction Beacon Mast",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 0.8,
+        "max_depth_z": 0.8,
+        "max_height_y": 2.6,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r036",
+      "title": "Louvered Rooftop Transformer Cabinet",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.8,
+        "max_depth_z": 1.4,
+        "max_height_y": 1.7,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r037",
+      "title": "Staved Rainwater Cistern Barrel",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.2,
+        "max_depth_z": 1.2,
+        "max_height_y": 1.5,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r038",
+      "title": "Hip-Roof Pyramid Architectural Skylight",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2.2,
+        "max_depth_z": 2.2,
+        "max_height_y": 1.4,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r039",
+      "title": "Skyline-Golf Tee Marker & Score Podium",
+      "tier": "standard",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 1.2,
+        "max_depth_z": 0.9,
+        "max_height_y": 1.3,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    },
+    {
+      "id": "r040",
+      "title": "Modular Cedar & Slate Duckboard Deck Tile",
+      "tier": "starter",
+      "status": "open",
+      "bounds_m": {
+        "max_width_x": 2,
+        "max_depth_z": 2,
+        "max_height_y": 0.25,
+        "ground_tolerance_m": 0.025,
+        "center_tolerance_m": 0.25
+      }
+    }
+  ]
+}

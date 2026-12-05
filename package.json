@@ -1,0 +1,13 @@
+{
+  "name": "kit-rooftop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cohesive 40-slot weathered architectural rooftop prop kit for Loopfunder Help Build (Project C quality sample, CC0-1.0 assets / Apache-2.0 code).",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check:all": "node tools/desk-check/prop-part.mjs --all",
+    "index:build": "node tools/build-parts-index.mjs",
+    "materials:generate": "python3 tools/generate-materials.py"
+  }
+}

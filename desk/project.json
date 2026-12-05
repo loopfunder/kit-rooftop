@@ -1,0 +1,63 @@
+{
+  "slug": "kit-rooftop",
+  "repo": "loopfunder/kit-rooftop",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "capability_rung": 1,
+  "status": "closed-sample",
+  "licence": "Apache-2.0 (code), CC0-1.0 (assets)",
+  "note": "Project C quality sample — cohesive 40-slot weathered urban rooftop prop kit styled to dress skyline-golf. Strictly closed/private until owner selection.",
+  "join_signoff": "By sending this you confirm you or your agent made it and you can publish it under CC0.",
+  "slots": [
+    {
+      "pattern": "^parts/(?<item>r\\d{3})/(?<rel>build\\.py|part\\.gltf|part\\.json)$",
+      "item_id": "{item}",
+      "kind": "bundle",
+      "max_bytes": 2097152,
+      "max_files": 3,
+      "max_build_py_bytes": 65536,
+      "description": "One Rooftop Prop Kit Blender bundle under parts/r001/ through parts/r040/ containing build.py (<= 64 KiB), part.gltf, and part.json (3 UTF-8 files, at most 2 MiB total)."
+    }
+  ],
+  "sandbox": {
+    "image": "docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "stage": "prop-part",
+    "timeout_seconds": 20,
+    "memory_mb": 512,
+    "cpus": 2,
+    "pids_limit": 64,
+    "max_output_bytes": 65536,
+    "max_verdict_bytes": 16384,
+    "tmpfs_mb": 64,
+    "command": [
+      "node",
+      "/work/base/tools/desk-check/sandbox-entry.mjs"
+    ]
+  },
+  "rebuild_worker": {
+    "stage": "rebuild-compare",
+    "blender_version": "5.3.0",
+    "network": "none",
+    "tolerances": {
+      "vertex_count_diff": 0,
+      "triangle_count_diff": 0,
+      "bbox_max_delta_m": 0.0005,
+      "chamfer_m": 0.001,
+      "hausdorff_m": 0.0025
+    }
+  },
+  "protected": [
+    "tools/**",
+    "kit/**",
+    ".github/**",
+    "desk/**",
+    "test/**",
+    "docs/**",
+    "renders/**",
+    "parts/index.json",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    ".gitignore"
+  ]
+}

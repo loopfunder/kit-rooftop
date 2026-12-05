@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "slug": "kit-rooftop",
+  "title": "Rooftop Prop Kit",
+  "licence": "CC0-1.0",
+  "code_licence": "Apache-2.0",
+  "catalog": "parts",
+  "index": "parts/index.json",
+  "checker": "prop-part.mjs",
+  "rebuildChecker": "rebuild-compare.py",
+  "stage": "prop-part",
+  "slotKind": "bundle",
+  "bundleFiles": [
+    "build.py",
+    "part.gltf",
+    "part.json"
+  ],
+  "probeFile": "part.gltf",
+  "registry": "build-parts-index.mjs",
+  "materialManifest": "kit/materials/manifest.json",
+  "seedIds": [
+    "r001",
+    "r002",
+    "r003",
+    "r004",
+    "r005"
+  ],
+  "specs": true,
+  "maxTextures": 24,
+  "allowedExtensions": [
+    "KHR_texture_transform",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_clearcoat"
+  ],
+  "use": {
+    "formats": [
+      "gltf-embedded",
+      "blender-python"
+    ],
+    "index_file": "parts/index.json",
+    "material_library": "kit/materials/manifest.json",
+    "coordinate_system": "glTF +Y up, real-world metres, origin at base centre (0, 0, 0)",
+    "load_example": "Load parts/<id>/part.gltf directly in any glTF 2.0 viewer or Three.js GLTFLoader, or regenerate deterministically from parts/<id>/build.py using kit/lib/materials.py."
+  }
+}

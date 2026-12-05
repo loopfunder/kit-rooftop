@@ -1,0 +1,58 @@
+{
+  "item_id": "r001",
+  "title": "Cedar & Iron Roof Water Tank",
+  "points": 12,
+  "slot_path": "parts/r001",
+  "detail": {
+    "summary": "Classic urban staved cedar barrel water tank on braced cast-iron trestle legs with conical copper cap, tensioned iron hoops, overflow pipe, and caged access ladder.",
+    "effort": "heavy",
+    "tier": "hero",
+    "measures": [
+      "3,500 to 26,000 tris",
+      "footprint <= 3m x 3m, height <= 5m",
+      "shared kit/materials PBR textures only",
+      "3-file bundle: build.py + part.gltf + part.json"
+    ]
+  },
+  "spec": {
+    "tier": "hero",
+    "coordinate_system": "glTF +Y up (Blender +Z up), origin at base center (0,0,0), real-world meters",
+    "bounds_m": {
+      "max_width_x": 3,
+      "max_depth_z": 3,
+      "max_height_y": 5,
+      "ground_tolerance_m": 0.025,
+      "center_tolerance_m": 0.25
+    },
+    "scene_anchor": {
+      "x": -3.8,
+      "y": 2.2,
+      "z": 0,
+      "yaw_deg": 18
+    },
+    "allowed_materials": [
+      "weathered_cedar",
+      "galvanized_steel",
+      "aged_red_brick",
+      "cast_iron_dark",
+      "limestone_coping",
+      "oxidized_copper",
+      "roof_membrane_slate",
+      "brushed_aluminum",
+      "terracotta_clay",
+      "dark_soil_foliage",
+      "frosted_skylight_glass",
+      "warm_lantern_glow"
+    ],
+    "limits": {
+      "min_triangles": 3500,
+      "max_triangles": 26000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 2097152,
+      "max_build_py_bytes": 65536,
+      "max_files": 3
+    },
+    "lookdev_preset": "golden_hour"
+  }
+}

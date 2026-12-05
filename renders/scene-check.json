@@ -1,0 +1,127 @@
+{
+  "scene": "kit-rooftop reference rooftop scene (skyline-golf lookdev)",
+  "deck_interior_m": {
+    "x": [
+      -6.7,
+      6.7
+    ],
+    "y": [
+      -4.7,
+      4.7
+    ]
+  },
+  "composition_ok": true,
+  "overlaps": [],
+  "placements": [
+    {
+      "slot": "r001",
+      "title": "Cedar & Iron Roof Water Tank",
+      "anchor": {
+        "x": -3.8,
+        "y": 2.2,
+        "z": 0,
+        "yaw_deg": 18
+      },
+      "world_min": [
+        -5.2617,
+        0.6888,
+        0.0
+      ],
+      "world_max": [
+        -2.2332,
+        3.6617,
+        4.73
+      ],
+      "inside_parapet": true,
+      "grounded_ok": true
+    },
+    {
+      "slot": "r002",
+      "title": "Galvanized HVAC Air Handler Unit",
+      "anchor": {
+        "x": -2.8,
+        "y": -1.6,
+        "z": 0,
+        "yaw_deg": 8
+      },
+      "world_min": [
+        -4.1652,
+        -2.4803,
+        0.0
+      ],
+      "world_max": [
+        -1.4802,
+        -0.7738,
+        1.7201
+      ],
+      "inside_parapet": true,
+      "grounded_ok": true
+    },
+    {
+      "slot": "r003",
+      "title": "Aged Brick Chimney & Vent Stack",
+      "anchor": {
+        "x": -0.5,
+        "y": 3,
+        "z": 0,
+        "yaw_deg": 5
+      },
+      "world_min": [
+        -1.373,
+        2.3997,
+        0.0
+      ],
+      "world_max": [
+        0.4526,
+        3.6056,
+        3.24
+      ],
+      "inside_parapet": true,
+      "grounded_ok": true
+    },
+    {
+      "slot": "r004",
+      "title": "Cedar & Steel Rooftop Planter Box",
+      "anchor": {
+        "x": 2.4,
+        "y": -2,
+        "z": 0,
+        "yaw_deg": -22
+      },
+      "world_min": [
+        1.2449,
+        -2.8464,
+        0.0
+      ],
+      "world_max": [
+        3.5352,
+        -1.1213,
+        1.3059
+      ],
+      "inside_parapet": true,
+      "grounded_ok": true
+    },
+    {
+      "slot": "r005",
+      "title": "Stair Bulkhead & Skylight Penthouse",
+      "anchor": {
+        "x": 2.8,
+        "y": 1.8,
+        "z": 0,
+        "yaw_deg": -12
+      },
+      "world_min": [
+        0.9372,
+        0.0462,
+        0.0
+      ],
+      "world_max": [
+        4.7923,
+        3.3848,
+        2.927
+      ],
+      "inside_parapet": true,
+      "grounded_ok": true
+    }
+  ]
+}

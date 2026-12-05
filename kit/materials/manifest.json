@@ -1,0 +1,609 @@
+{
+  "kit": "kit-rooftop",
+  "version": 1,
+  "licence": "CC0-1.0",
+  "material_count": 12,
+  "texture_count": 36,
+  "materials": {
+    "weathered_cedar": {
+      "id": "weathered_cedar",
+      "title": "Weathered Oiled Cedar Planks",
+      "textures": {
+        "albedo": {
+          "file": "weathered_cedar_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 23659,
+          "sha256": "3e7c82ab937a7ee2bb4e413268ac29b231abd3c09df6c4cca3157bf9c7570964"
+        },
+        "metallic_roughness": {
+          "file": "weathered_cedar_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 21481,
+          "sha256": "3e96cccfaacfb11c384786df82af3c59b4a2ca2dbee9dfa53883535f51c1dd58"
+        },
+        "normal": {
+          "file": "weathered_cedar_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 46987,
+          "sha256": "f0ef649cc0a5b84325e40f60393f657e83e3df74680de126c2ec32618169b974"
+        }
+      },
+      "properties": {}
+    },
+    "galvanized_steel": {
+      "id": "galvanized_steel",
+      "title": "Spangled Galvanized HVAC Steel",
+      "textures": {
+        "albedo": {
+          "file": "galvanized_steel_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 33341,
+          "sha256": "0b92279165377d0fb1065801445e5cad9110b8d7f9f7b0fa7e81bce2d2978eb6"
+        },
+        "metallic_roughness": {
+          "file": "galvanized_steel_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 48130,
+          "sha256": "629d1451479c329f904fe8ead36201d6169f23e71d84ab1995a32d15103b7547"
+        },
+        "normal": {
+          "file": "galvanized_steel_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 49946,
+          "sha256": "bcd4016bf567dea80226e9c2ad7f3a4f5ea04ca7155283d45bf96c473aa33833"
+        }
+      },
+      "properties": {}
+    },
+    "aged_red_brick": {
+      "id": "aged_red_brick",
+      "title": "Aged Urban Rooftop Red Brick",
+      "textures": {
+        "albedo": {
+          "file": "aged_red_brick_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 29143,
+          "sha256": "06a42fb63d14329abe2c85b2699f828fe45f7e151b57374014d579baa3f258b5"
+        },
+        "metallic_roughness": {
+          "file": "aged_red_brick_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 25812,
+          "sha256": "291379c048a51d55bd50fbb10324f809c51b383aa025f1130c3327d1d9af06a4"
+        },
+        "normal": {
+          "file": "aged_red_brick_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 59830,
+          "sha256": "323b7ce8493270b610f064c7a0db5b3917c5c483359529a84ebf0f700b2be9a1"
+        }
+      },
+      "properties": {}
+    },
+    "cast_iron_dark": {
+      "id": "cast_iron_dark",
+      "title": "Matte Charcoal Cast Iron",
+      "textures": {
+        "albedo": {
+          "file": "cast_iron_dark_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 11809,
+          "sha256": "cce7e6f1a21eb37130d303b361509648e8bb70cd1614ce34c1064bf2ade88133"
+        },
+        "metallic_roughness": {
+          "file": "cast_iron_dark_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 23407,
+          "sha256": "9b78f2e1cf45eb9a548daf96aaf848a732a2ab60cb294b25c4155ca303015bad"
+        },
+        "normal": {
+          "file": "cast_iron_dark_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 60148,
+          "sha256": "12468e6e06471ffd23f23d533a62d16eddeadde1ec0dd5b537487233de605b30"
+        }
+      },
+      "properties": {}
+    },
+    "limestone_coping": {
+      "id": "limestone_coping",
+      "title": "Honed Architectural Limestone Coping",
+      "textures": {
+        "albedo": {
+          "file": "limestone_coping_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 15675,
+          "sha256": "1a883928ea295dbc3664e722330bb156069def7f350d162e427ce7cfd8156adf"
+        },
+        "metallic_roughness": {
+          "file": "limestone_coping_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 17090,
+          "sha256": "0e6a88ada17c5365f98d08603fa5f4ad62a3c5e494d73c6ab32204ff6a9702b1"
+        },
+        "normal": {
+          "file": "limestone_coping_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 54699,
+          "sha256": "4d2017652a773bd93577c22f6624f1fe93fc125a5fe91ee496b29063d33ab837"
+        }
+      },
+      "properties": {}
+    },
+    "oxidized_copper": {
+      "id": "oxidized_copper",
+      "title": "Aged Verdigris-Patina Copper Flashing",
+      "textures": {
+        "albedo": {
+          "file": "oxidized_copper_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 29848,
+          "sha256": "8ff585f31041550e08b4a03805c933a40bdfc4505692e9f4713a51f8382ad47e"
+        },
+        "metallic_roughness": {
+          "file": "oxidized_copper_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 32800,
+          "sha256": "89a317ca46bd8e5bf6d56a43828cff5f2138053ba01226ff0da8f901fcc62580"
+        },
+        "normal": {
+          "file": "oxidized_copper_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 26495,
+          "sha256": "57b807118d9a15e2e0b28872b78211f46c538cfa6df645b8a5d609e51e9118ed"
+        }
+      },
+      "properties": {}
+    },
+    "roof_membrane_slate": {
+      "id": "roof_membrane_slate",
+      "title": "Dark Bitumen Slate Roof Membrane",
+      "textures": {
+        "albedo": {
+          "file": "roof_membrane_slate_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 21475,
+          "sha256": "266715f8393625519d98d131ad0a0c89255b4d00d3b31121c714a54ed8d499e4"
+        },
+        "metallic_roughness": {
+          "file": "roof_membrane_slate_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 48942,
+          "sha256": "a273dbbd16b5943fcfb46ddb21edc77e5a35982c9602dd4be485b07b77bde575"
+        },
+        "normal": {
+          "file": "roof_membrane_slate_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 128999,
+          "sha256": "f0e697b2136b83d871efaefe46fafe1ee95d04a7cb3d56dc089b66608858cdaa"
+        }
+      },
+      "properties": {}
+    },
+    "brushed_aluminum": {
+      "id": "brushed_aluminum",
+      "title": "Satin Brushed Architectural Aluminum",
+      "textures": {
+        "albedo": {
+          "file": "brushed_aluminum_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 16415,
+          "sha256": "e3a6b41fad2a9a34035250488d32551cb88d83499ec47b9ef3cb21ec74791527"
+        },
+        "metallic_roughness": {
+          "file": "brushed_aluminum_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 16791,
+          "sha256": "64b332a014b97a3becffb2930eb131e05fe5ecd399b70d008f2956f00565d83e"
+        },
+        "normal": {
+          "file": "brushed_aluminum_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 41477,
+          "sha256": "ea9de1f876f601653ecc5abcb158ce75bd2f30c07e74906607afccb333ea95f2"
+        }
+      },
+      "properties": {}
+    },
+    "terracotta_clay": {
+      "id": "terracotta_clay",
+      "title": "Kiln-Fired Terracotta Planter Ceramic",
+      "textures": {
+        "albedo": {
+          "file": "terracotta_clay_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 17375,
+          "sha256": "cf68bf82d11c38c2cb16cbee1118596f64046ed13b2a34735f23f3c9ddf101cb"
+        },
+        "metallic_roughness": {
+          "file": "terracotta_clay_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 10434,
+          "sha256": "48a14238a2d89940db56511501eb37fdc08f8735b8fce36e12ab0ce1ddcdc786"
+        },
+        "normal": {
+          "file": "terracotta_clay_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 62099,
+          "sha256": "3cde859dc232f724ce4e6631f5ceef76220ba805209483f7feaa98b892a8acaa"
+        }
+      },
+      "properties": {}
+    },
+    "dark_soil_foliage": {
+      "id": "dark_soil_foliage",
+      "title": "Rich Botanical Evergreen Foliage & Humus",
+      "textures": {
+        "albedo": {
+          "file": "dark_soil_foliage_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 12341,
+          "sha256": "bf189c25d373c726b73ccf1a02d34dd7e58750b8e3669643e03926af764923a8"
+        },
+        "metallic_roughness": {
+          "file": "dark_soil_foliage_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 23985,
+          "sha256": "68372699504b0352a4ea20ca7c6ff4432f869e8037670a4b8e57416967d3e527"
+        },
+        "normal": {
+          "file": "dark_soil_foliage_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 78370,
+          "sha256": "ac1cd9b5f1b0906489c24d647c8ed35f09417b0e4287f32aa699a7b5ad22d9dd"
+        }
+      },
+      "properties": {}
+    },
+    "frosted_skylight_glass": {
+      "id": "frosted_skylight_glass",
+      "title": "Frosted Architectural Wire-Mesh Skylight Glass",
+      "textures": {
+        "albedo": {
+          "file": "frosted_skylight_glass_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 28435,
+          "sha256": "ad5026eb7b7d4aa90343c8feb053207e6c9202fc3f104c22d602e1ef44f0a406"
+        },
+        "metallic_roughness": {
+          "file": "frosted_skylight_glass_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 33509,
+          "sha256": "872a147d8953fea001039a79e95ad65d0eb8c7d2ee256811134030df93a6b6fa"
+        },
+        "normal": {
+          "file": "frosted_skylight_glass_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 42512,
+          "sha256": "f16b74a78f41e02021d85fb2674bdd8abac6a534e61ddc66e17148222bfe6add"
+        }
+      },
+      "properties": {
+        "clearcoat": 1.0,
+        "clearcoat_roughness": 0.08
+      }
+    },
+    "warm_lantern_glow": {
+      "id": "warm_lantern_glow",
+      "title": "Warm Tungsten Ribbed Lantern Glass",
+      "textures": {
+        "albedo": {
+          "file": "warm_lantern_glow_albedo.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 29552,
+          "sha256": "0e94213cffd7ac3544c46a31534e804940d5a4f09dd9711a4628913e5afc22a2"
+        },
+        "metallic_roughness": {
+          "file": "warm_lantern_glow_mr.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 25197,
+          "sha256": "bf991fa301a770596fc57b9f3d7dd5879387462c844c12108f432d4f22edf778"
+        },
+        "normal": {
+          "file": "warm_lantern_glow_normal.jpg",
+          "mime": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "bytes": 38321,
+          "sha256": "5b880a5a14ac7a35b862b2db9478428ccbabc23f595d9031b18074fbc01b5485"
+        }
+      },
+      "properties": {
+        "emissive_color": [
+          1.0,
+          0.72,
+          0.34
+        ],
+        "emissive_strength": 3.2
+      }
+    }
+  },
+  "allowed_sha256": {
+    "3e7c82ab937a7ee2bb4e413268ac29b231abd3c09df6c4cca3157bf9c7570964": {
+      "material": "weathered_cedar",
+      "role": "albedo",
+      "file": "weathered_cedar_albedo.jpg",
+      "bytes": 23659
+    },
+    "3e96cccfaacfb11c384786df82af3c59b4a2ca2dbee9dfa53883535f51c1dd58": {
+      "material": "weathered_cedar",
+      "role": "metallic_roughness",
+      "file": "weathered_cedar_mr.jpg",
+      "bytes": 21481
+    },
+    "f0ef649cc0a5b84325e40f60393f657e83e3df74680de126c2ec32618169b974": {
+      "material": "weathered_cedar",
+      "role": "normal",
+      "file": "weathered_cedar_normal.jpg",
+      "bytes": 46987
+    },
+    "0b92279165377d0fb1065801445e5cad9110b8d7f9f7b0fa7e81bce2d2978eb6": {
+      "material": "galvanized_steel",
+      "role": "albedo",
+      "file": "galvanized_steel_albedo.jpg",
+      "bytes": 33341
+    },
+    "629d1451479c329f904fe8ead36201d6169f23e71d84ab1995a32d15103b7547": {
+      "material": "galvanized_steel",
+      "role": "metallic_roughness",
+      "file": "galvanized_steel_mr.jpg",
+      "bytes": 48130
+    },
+    "bcd4016bf567dea80226e9c2ad7f3a4f5ea04ca7155283d45bf96c473aa33833": {
+      "material": "galvanized_steel",
+      "role": "normal",
+      "file": "galvanized_steel_normal.jpg",
+      "bytes": 49946
+    },
+    "06a42fb63d14329abe2c85b2699f828fe45f7e151b57374014d579baa3f258b5": {
+      "material": "aged_red_brick",
+      "role": "albedo",
+      "file": "aged_red_brick_albedo.jpg",
+      "bytes": 29143
+    },
+    "291379c048a51d55bd50fbb10324f809c51b383aa025f1130c3327d1d9af06a4": {
+      "material": "aged_red_brick",
+      "role": "metallic_roughness",
+      "file": "aged_red_brick_mr.jpg",
+      "bytes": 25812
+    },
+    "323b7ce8493270b610f064c7a0db5b3917c5c483359529a84ebf0f700b2be9a1": {
+      "material": "aged_red_brick",
+      "role": "normal",
+      "file": "aged_red_brick_normal.jpg",
+      "bytes": 59830
+    },
+    "cce7e6f1a21eb37130d303b361509648e8bb70cd1614ce34c1064bf2ade88133": {
+      "material": "cast_iron_dark",
+      "role": "albedo",
+      "file": "cast_iron_dark_albedo.jpg",
+      "bytes": 11809
+    },
+    "9b78f2e1cf45eb9a548daf96aaf848a732a2ab60cb294b25c4155ca303015bad": {
+      "material": "cast_iron_dark",
+      "role": "metallic_roughness",
+      "file": "cast_iron_dark_mr.jpg",
+      "bytes": 23407
+    },
+    "12468e6e06471ffd23f23d533a62d16eddeadde1ec0dd5b537487233de605b30": {
+      "material": "cast_iron_dark",
+      "role": "normal",
+      "file": "cast_iron_dark_normal.jpg",
+      "bytes": 60148
+    },
+    "1a883928ea295dbc3664e722330bb156069def7f350d162e427ce7cfd8156adf": {
+      "material": "limestone_coping",
+      "role": "albedo",
+      "file": "limestone_coping_albedo.jpg",
+      "bytes": 15675
+    },
+    "0e6a88ada17c5365f98d08603fa5f4ad62a3c5e494d73c6ab32204ff6a9702b1": {
+      "material": "limestone_coping",
+      "role": "metallic_roughness",
+      "file": "limestone_coping_mr.jpg",
+      "bytes": 17090
+    },
+    "4d2017652a773bd93577c22f6624f1fe93fc125a5fe91ee496b29063d33ab837": {
+      "material": "limestone_coping",
+      "role": "normal",
+      "file": "limestone_coping_normal.jpg",
+      "bytes": 54699
+    },
+    "8ff585f31041550e08b4a03805c933a40bdfc4505692e9f4713a51f8382ad47e": {
+      "material": "oxidized_copper",
+      "role": "albedo",
+      "file": "oxidized_copper_albedo.jpg",
+      "bytes": 29848
+    },
+    "89a317ca46bd8e5bf6d56a43828cff5f2138053ba01226ff0da8f901fcc62580": {
+      "material": "oxidized_copper",
+      "role": "metallic_roughness",
+      "file": "oxidized_copper_mr.jpg",
+      "bytes": 32800
+    },
+    "57b807118d9a15e2e0b28872b78211f46c538cfa6df645b8a5d609e51e9118ed": {
+      "material": "oxidized_copper",
+      "role": "normal",
+      "file": "oxidized_copper_normal.jpg",
+      "bytes": 26495
+    },
+    "266715f8393625519d98d131ad0a0c89255b4d00d3b31121c714a54ed8d499e4": {
+      "material": "roof_membrane_slate",
+      "role": "albedo",
+      "file": "roof_membrane_slate_albedo.jpg",
+      "bytes": 21475
+    },
+    "a273dbbd16b5943fcfb46ddb21edc77e5a35982c9602dd4be485b07b77bde575": {
+      "material": "roof_membrane_slate",
+      "role": "metallic_roughness",
+      "file": "roof_membrane_slate_mr.jpg",
+      "bytes": 48942
+    },
+    "f0e697b2136b83d871efaefe46fafe1ee95d04a7cb3d56dc089b66608858cdaa": {
+      "material": "roof_membrane_slate",
+      "role": "normal",
+      "file": "roof_membrane_slate_normal.jpg",
+      "bytes": 128999
+    },
+    "e3a6b41fad2a9a34035250488d32551cb88d83499ec47b9ef3cb21ec74791527": {
+      "material": "brushed_aluminum",
+      "role": "albedo",
+      "file": "brushed_aluminum_albedo.jpg",
+      "bytes": 16415
+    },
+    "64b332a014b97a3becffb2930eb131e05fe5ecd399b70d008f2956f00565d83e": {
+      "material": "brushed_aluminum",
+      "role": "metallic_roughness",
+      "file": "brushed_aluminum_mr.jpg",
+      "bytes": 16791
+    },
+    "ea9de1f876f601653ecc5abcb158ce75bd2f30c07e74906607afccb333ea95f2": {
+      "material": "brushed_aluminum",
+      "role": "normal",
+      "file": "brushed_aluminum_normal.jpg",
+      "bytes": 41477
+    },
+    "cf68bf82d11c38c2cb16cbee1118596f64046ed13b2a34735f23f3c9ddf101cb": {
+      "material": "terracotta_clay",
+      "role": "albedo",
+      "file": "terracotta_clay_albedo.jpg",
+      "bytes": 17375
+    },
+    "48a14238a2d89940db56511501eb37fdc08f8735b8fce36e12ab0ce1ddcdc786": {
+      "material": "terracotta_clay",
+      "role": "metallic_roughness",
+      "file": "terracotta_clay_mr.jpg",
+      "bytes": 10434
+    },
+    "3cde859dc232f724ce4e6631f5ceef76220ba805209483f7feaa98b892a8acaa": {
+      "material": "terracotta_clay",
+      "role": "normal",
+      "file": "terracotta_clay_normal.jpg",
+      "bytes": 62099
+    },
+    "bf189c25d373c726b73ccf1a02d34dd7e58750b8e3669643e03926af764923a8": {
+      "material": "dark_soil_foliage",
+      "role": "albedo",
+      "file": "dark_soil_foliage_albedo.jpg",
+      "bytes": 12341
+    },
+    "68372699504b0352a4ea20ca7c6ff4432f869e8037670a4b8e57416967d3e527": {
+      "material": "dark_soil_foliage",
+      "role": "metallic_roughness",
+      "file": "dark_soil_foliage_mr.jpg",
+      "bytes": 23985
+    },
+    "ac1cd9b5f1b0906489c24d647c8ed35f09417b0e4287f32aa699a7b5ad22d9dd": {
+      "material": "dark_soil_foliage",
+      "role": "normal",
+      "file": "dark_soil_foliage_normal.jpg",
+      "bytes": 78370
+    },
+    "ad5026eb7b7d4aa90343c8feb053207e6c9202fc3f104c22d602e1ef44f0a406": {
+      "material": "frosted_skylight_glass",
+      "role": "albedo",
+      "file": "frosted_skylight_glass_albedo.jpg",
+      "bytes": 28435
+    },
+    "872a147d8953fea001039a79e95ad65d0eb8c7d2ee256811134030df93a6b6fa": {
+      "material": "frosted_skylight_glass",
+      "role": "metallic_roughness",
+      "file": "frosted_skylight_glass_mr.jpg",
+      "bytes": 33509
+    },
+    "f16b74a78f41e02021d85fb2674bdd8abac6a534e61ddc66e17148222bfe6add": {
+      "material": "frosted_skylight_glass",
+      "role": "normal",
+      "file": "frosted_skylight_glass_normal.jpg",
+      "bytes": 42512
+    },
+    "0e94213cffd7ac3544c46a31534e804940d5a4f09dd9711a4628913e5afc22a2": {
+      "material": "warm_lantern_glow",
+      "role": "albedo",
+      "file": "warm_lantern_glow_albedo.jpg",
+      "bytes": 29552
+    },
+    "bf991fa301a770596fc57b9f3d7dd5879387462c844c12108f432d4f22edf778": {
+      "material": "warm_lantern_glow",
+      "role": "metallic_roughness",
+      "file": "warm_lantern_glow_mr.jpg",
+      "bytes": 25197
+    },
+    "5b880a5a14ac7a35b862b2db9478428ccbabc23f595d9031b18074fbc01b5485": {
+      "material": "warm_lantern_glow",
+      "role": "normal",
+      "file": "warm_lantern_glow_normal.jpg",
+      "bytes": 38321
+    }
+  }
+}

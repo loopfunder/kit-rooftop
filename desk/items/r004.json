@@ -1,0 +1,58 @@
+{
+  "item_id": "r004",
+  "title": "Cedar & Steel Rooftop Planter Box",
+  "points": 6,
+  "slot_path": "parts/r004",
+  "detail": {
+    "summary": "Slatted weathered cedar architectural planter with riveted dark cast-iron corner brackets, limestone plinth feet, layered evergreen foliage and ornamental grasses, and integrated path sconce.",
+    "effort": "standard",
+    "tier": "standard",
+    "measures": [
+      "3,000 to 22,000 tris",
+      "footprint <= 2.5m x 1.2m, height <= 1.8m",
+      "shared kit/materials PBR textures only",
+      "3-file bundle: build.py + part.gltf + part.json"
+    ]
+  },
+  "spec": {
+    "tier": "standard",
+    "coordinate_system": "glTF +Y up (Blender +Z up), origin at base center (0,0,0), real-world meters",
+    "bounds_m": {
+      "max_width_x": 2.5,
+      "max_depth_z": 1.2,
+      "max_height_y": 1.8,
+      "ground_tolerance_m": 0.025,
+      "center_tolerance_m": 0.25
+    },
+    "scene_anchor": {
+      "x": 2.4,
+      "y": -2,
+      "z": 0,
+      "yaw_deg": -22
+    },
+    "allowed_materials": [
+      "weathered_cedar",
+      "galvanized_steel",
+      "aged_red_brick",
+      "cast_iron_dark",
+      "limestone_coping",
+      "oxidized_copper",
+      "roof_membrane_slate",
+      "brushed_aluminum",
+      "terracotta_clay",
+      "dark_soil_foliage",
+      "frosted_skylight_glass",
+      "warm_lantern_glow"
+    ],
+    "limits": {
+      "min_triangles": 3000,
+      "max_triangles": 22000,
+      "max_textures": 24,
+      "max_texture_dim": 1024,
+      "max_bytes": 2097152,
+      "max_build_py_bytes": 65536,
+      "max_files": 3
+    },
+    "lookdev_preset": "golden_hour"
+  }
+}
