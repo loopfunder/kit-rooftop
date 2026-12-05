@@ -107,11 +107,17 @@ jobs:
           fi
           echo "slot=${SLOT}" >> "${GITHUB_OUTPUT}"
 
+      - name: Build Tier 1 sandbox image from trusted base Dockerfile
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Build strictly from base/tools/desk-check (trusted base.sha, pinned node:22-bookworm-slim digest; zero PR files in context).
+          docker build -f base/tools/desk-check/Dockerfile -t kit-rooftop-desk-check:base base/tools/desk-check
+
       - name: Run Tier 1 deterministic sandbox gate (no build.py execution, no Blender)
         shell: bash
         env:
           SLOT: ${{ steps.slot.outputs.slot }}
-          SANDBOX_IMAGE: ghcr.io/loopfunder/kit-rooftop-desk-check@sha256:PIN_ME_SANDBOX_IMAGE_DIGEST
         run: |
           set -euo pipefail
           if [[ ! "${SLOT}" =~ ^r[0-9]{3}$ ]]; then
@@ -132,5 +138,5 @@ jobs:
             -v "${GITHUB_WORKSPACE}/base:/work/base:ro" \
             -v "${GITHUB_WORKSPACE}/pr/parts/${SLOT}:/work/submission/${SLOT}:ro" \
             -e "DESK_SUBMISSION_DIR=/work/submission/${SLOT}" \
-            "${SANDBOX_IMAGE}" \
+            kit-rooftop-desk-check:base \
             node /work/base/tools/desk-check/sandbox-entry.mjs "/work/submission/${SLOT}"
