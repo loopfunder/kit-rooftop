@@ -116,6 +116,22 @@ def load_material(name: str) -> bpy.types.Material:
     return mat
 
 
+# Faces whose normal sits within float noise of a 45-degree diagonal must project
+# along the same axis on every CPU, or a rebuild on other hardware produces
+# different UVs. Ties inside BOX_UV_EPS resolve by fixed priority: z, then x, then y.
+BOX_UV_EPS = 1e-4
+
+
+def box_uv_axis(nx: float, ny: float, nz: float) -> str:
+    """Projection axis ('x', 'y' or 'z') for a face normal, stable under float noise."""
+    ax, ay, az = abs(nx), abs(ny), abs(nz)
+    if az + BOX_UV_EPS >= ax and az + BOX_UV_EPS >= ay:
+        return "z"
+    if ax + BOX_UV_EPS >= ay and ax + BOX_UV_EPS >= az:
+        return "x"
+    return "y"
+
+
 def apply_box_uv(mesh: bpy.types.Mesh, scale: float = 1.0):
     """Apply clean deterministic world-unit triplanar box UV projection to a mesh."""
     import bmesh
@@ -125,12 +141,12 @@ def apply_box_uv(mesh: bpy.types.Mesh, scale: float = 1.0):
     uv_layer = bm.loops.layers.uv.verify()
     for face in bm.faces:
         n = face.normal
-        ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+        axis = box_uv_axis(n.x, n.y, n.z)
         for loop in face.loops:
             co = loop.vert.co
-            if az >= ax and az >= ay:
+            if axis == "z":
                 u, v = co.x * scale, co.y * scale
-            elif ax >= ay and ax >= az:
+            elif axis == "x":
                 u, v = co.y * scale, co.z * scale
             else:
                 u, v = co.x * scale, co.z * scale

@@ -811,3 +811,38 @@ test('rebuild-compare still rejects a tampered normal or UV under permuted verte
     assert.ok(res.json.errors.some((e) => e.includes('NORMAL') || e.includes('TEXCOORD_0')), `${label}: ${JSON.stringify(res.json.errors)}`);
   }
 });
+
+// ---------- Box UV projection axis must not flip on near-45-degree faces across CPUs ----------
+
+test('apply_box_uv picks the same projection axis for normals within float noise of 45 degrees', () => {
+  const pyScript = `
+import json, math, sys, types
+bpy = types.ModuleType("bpy")
+bpy.types = types.SimpleNamespace(Image=object, Material=object, Mesh=object)
+bpy.data = types.SimpleNamespace()
+sys.modules["bpy"] = bpy
+sys.path.insert(0, sys.argv[1])
+from kit.lib.materials import box_uv_axis
+
+h = math.sqrt(0.5)
+out = {"clear": [box_uv_axis(0.0, 0.0, 1.0), box_uv_axis(-1.0, 0.0, 0.0), box_uv_axis(0.0, -1.0, 0.0)], "pairs": []}
+planes = {"zx": lambda a, b: (b, 0.0, a), "zy": lambda a, b: (0.0, b, a), "xy": lambda a, b: (a, b, 0.0)}
+for name, make in planes.items():
+    for d in (1e-7, 1e-6, 2e-5):
+        for sign in (1.0, -1.0):
+            lo = box_uv_axis(*[sign * c for c in make(h - d, h + d)])
+            eq = box_uv_axis(*[sign * c for c in make(h, h)])
+            hi = box_uv_axis(*[sign * c for c in make(h + d, h - d)])
+            out["pairs"].append([name, d, lo, eq, hi])
+# Three-way corner: all components equal within noise.
+t = 1.0 / math.sqrt(3.0)
+out["corner"] = sorted({box_uv_axis(t + a, t + b, t + c) for a in (-1e-7, 0, 1e-7) for b in (-1e-7, 0, 1e-7) for c in (-1e-7, 0, 1e-7)})
+print(json.dumps(out))
+`;
+  const out = JSON.parse(execFileSync('python3', ['-c', pyScript, ROOT], { encoding: 'utf8' }));
+  assert.deepEqual(out.clear, ['z', 'x', 'y']);
+  for (const [plane, d, lo, eq, hi] of out.pairs) {
+    assert.ok(lo === eq && eq === hi, `plane ${plane} +/-${d}: axis flipped (${lo}, ${eq}, ${hi})`);
+  }
+  assert.equal(out.corner.length, 1, `corner normal flipped between ${out.corner.join(', ')}`);
+});
