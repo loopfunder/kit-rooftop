@@ -16,6 +16,10 @@ _MANIFEST = json.loads(_MANIFEST_PATH.read_text(encoding="utf-8"))
 
 VALID_MATERIALS = tuple(_MANIFEST["materials"].keys())
 
+# Tracks materials actually constructed by load_material() in this process so we never
+# silently hand back a pre-existing bpy.data.materials entry created by untrusted code.
+_CREATED_MATERIALS = {}
+
 
 def _load_image_once(filename: str, colorspace: str) -> bpy.types.Image:
     full_path = (_MAT_DIR / filename).resolve()
@@ -40,6 +44,18 @@ def load_material(name: str) -> bpy.types.Material:
 
     existing = bpy.data.materials.get(name)
     if existing is not None:
+        tracked = _CREATED_MATERIALS.get(name)
+        is_ours = False
+        if tracked is not None:
+            try:
+                is_ours = (tracked == existing)
+            except ReferenceError:
+                is_ours = False
+        if not is_ours:
+            raise RuntimeError(
+                f"Refusing to return pre-existing bpy.data.materials['{name}'] "
+                "not created by kit.lib.materials in this process"
+            )
         return existing
 
     spec = _MANIFEST["materials"][name]
@@ -96,7 +112,24 @@ def load_material(name: str) -> bpy.types.Material:
             bsdf.inputs["Emission Color"].default_value = (col[0], col[1], col[2], 1.0)
             bsdf.inputs["Emission Strength"].default_value = float(props.get("emissive_strength", 2.0))
 
+    _CREATED_MATERIALS[name] = mat
     return mat
+
+
+# Faces whose normal sits within float noise of a 45-degree diagonal must project
+# along the same axis on every CPU, or a rebuild on other hardware produces
+# different UVs. Ties inside BOX_UV_EPS resolve by fixed priority: z, then x, then y.
+BOX_UV_EPS = 1e-4
+
+
+def box_uv_axis(nx: float, ny: float, nz: float) -> str:
+    """Projection axis ('x', 'y' or 'z') for a face normal, stable under float noise."""
+    ax, ay, az = abs(nx), abs(ny), abs(nz)
+    if az + BOX_UV_EPS >= ax and az + BOX_UV_EPS >= ay:
+        return "z"
+    if ax + BOX_UV_EPS >= ay and ax + BOX_UV_EPS >= az:
+        return "x"
+    return "y"
 
 
 def apply_box_uv(mesh: bpy.types.Mesh, scale: float = 1.0):
@@ -108,12 +141,12 @@ def apply_box_uv(mesh: bpy.types.Mesh, scale: float = 1.0):
     uv_layer = bm.loops.layers.uv.verify()
     for face in bm.faces:
         n = face.normal
-        ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+        axis = box_uv_axis(n.x, n.y, n.z)
         for loop in face.loops:
             co = loop.vert.co
-            if az >= ax and az >= ay:
+            if axis == "z":
                 u, v = co.x * scale, co.y * scale
-            elif ax >= ay and ax >= az:
+            elif axis == "x":
                 u, v = co.y * scale, co.z * scale
             else:
                 u, v = co.x * scale, co.z * scale

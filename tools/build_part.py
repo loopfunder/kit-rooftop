@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """
-Trusted Blender builder & embedded glTF 2.0 exporter for kit-rooftop.
+Blender builder & embedded glTF 2.0 exporter for kit-rooftop.
+
+SECURITY NOTE: This process executes contributor `build.py` (`mod.build()`).
+Once `mod.build()` runs, this entire Blender process is UNTRUSTED — its memory,
+scene state, and exported output cannot be trusted on their own. The output glTF
+MUST be re-validated outside this process by the trusted comparator
+(`tools/desk-check/rebuild-compare.py --rebuilt <path>`).
 
 Usage:
-  blender --background --factory-startup --python-exit-code 1 \
-    --python tools/build_part.py -- parts/r001 [--out /path/to/out.gltf]
+  blender --background --factory-startup --disable-autoexec --offline-mode \
+    --python-exit-code 1 --python tools/build_part.py -- parts/r001 [--out /path/to/out.gltf]
 """
 
 import base64
@@ -36,21 +42,46 @@ def parse_cli_args():
     return part_dir, out_path
 
 
+def _resolve_contained(base_dir: Path, rel_uri: str, kind: str) -> Path:
+    if not rel_uri or rel_uri.startswith("/") or "\\" in rel_uri:
+        raise ValueError(f"Disallowed {kind} URI: {rel_uri!r}")
+    resolved = (base_dir / rel_uri).resolve()
+    if not resolved.is_relative_to(base_dir):
+        raise ValueError(f"{kind.capitalize()} URI escapes export directory: {rel_uri!r}")
+    return resolved
+
+
+def _decode_data_uri(uri: str) -> bytes:
+    if not uri.startswith("data:") or ";base64," not in uri:
+        raise ValueError("Expected base64 data URI")
+    return base64.b64decode(uri.split(";base64,", 1)[1], validate=True)
+
+
 def inline_gltf(sep_gltf_path: Path, out_gltf_path: Path, allowed_sha256: dict):
     """Inline GLTF_SEPARATE .bin and .jpg files into a single self-contained embedded glTF 2.0 JSON."""
-    base_dir = sep_gltf_path.parent
+    base_dir = sep_gltf_path.parent.resolve()
     doc = json.loads(sep_gltf_path.read_text(encoding="utf-8"))
 
     for buf in doc.get("buffers", []):
         uri = buf.get("uri", "")
         if uri and not uri.startswith("data:"):
-            raw = (base_dir / uri).read_bytes()
+            buf_file = _resolve_contained(base_dir, uri, "buffer")
+            raw = buf_file.read_bytes()
             buf["uri"] = "data:application/octet-stream;base64," + base64.b64encode(raw).decode("ascii")
 
     for img in doc.get("images", []):
         uri = img.get("uri", "")
-        if uri and not uri.startswith("data:"):
-            img_file = base_dir / uri
+        if not uri:
+            raise RuntimeError("Exported image is missing a URI (bufferView images are disallowed)")
+        if uri.startswith("data:"):
+            raw = _decode_data_uri(uri)
+            sha = hashlib.sha256(raw).hexdigest()
+            if sha not in allowed_sha256:
+                raise RuntimeError(
+                    f"Embedded data: texture has SHA-256 {sha} which is NOT in kit/materials/manifest.json!"
+                )
+        else:
+            img_file = _resolve_contained(base_dir, uri, "image")
             raw = img_file.read_bytes()
             sha = hashlib.sha256(raw).hexdigest()
             if sha not in allowed_sha256:
@@ -83,7 +114,7 @@ def main():
     # Clean factory-empty scene
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
-    # Load and execute contributor build.py
+    # Load and execute contributor build.py (process is untrusted after this point)
     spec = importlib.util.spec_from_file_location("prop_build", str(build_py))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
