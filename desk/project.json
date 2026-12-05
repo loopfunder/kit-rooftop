@@ -4,9 +4,9 @@
   "check_name": "desk-check",
   "desk_bot_id": 363262555,
   "capability_rung": 1,
-  "status": "closed-sample",
+  "status": "paused-pending-sandbox-audit",
   "licence": "Apache-2.0 (code), CC0-1.0 (assets)",
-  "note": "Project C quality sample — cohesive 40-slot weathered urban rooftop prop kit styled to dress skyline-golf. Strictly closed/private until owner selection.",
+  "note": "Cohesive 40-slot weathered urban rooftop prop kit styled to dress skyline-golf. Public showcase live; external build.py submissions paused pending independent adversarial sandbox audit.",
   "join_signoff": "By sending this you confirm you or your agent made it and you can publish it under CC0.",
   "slots": [
     {

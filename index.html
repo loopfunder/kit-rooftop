@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rooftop Prop Kit — CC0 Architectural Props · Loopfunder Help Build</title>
+  <meta name="description" content="Cohesive 40-slot weathered urban rooftop prop kit in Blender with 12 shared SHA-256-locked PBR materials and deterministic rebuild-and-compare verification.">
+  <meta property="og:title" content="Rooftop Prop Kit · Loopfunder Help Build">
+  <meta property="og:description" content="Cohesive CC0-1.0 rooftop props built in Blender with shared PBR materials and 0.000000m rebuild-and-compare verification.">
+  <meta property="og:image" content="https://loopfunder.github.io/kit-rooftop/shots/world.jpg">
+  <style>
+    :root {
+      --bg: #12110f;
+      --surface: #1b1916;
+      --surface-2: #24211d;
+      --ink: #f3efe6;
+      --muted: #b0a899;
+      --line: #332f29;
+      --gold: #d99b43;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 0.14em 0.38em;
+      border-radius: 5px;
+    }
+    .banner {
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.34);
+      color: #fde68a;
+      font-size: 13px;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 72px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; line-height: 1.15; }
+    .sub { margin: 0; color: var(--muted); max-width: 720px; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn:hover { border-color: var(--gold); text-decoration: none; }
+    .btn-primary { background: var(--gold); color: #14120f; border-color: var(--gold); }
+    .btn-primary:hover { filter: brightness(1.06); color: #14120f; }
+
+    .hero-frame {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d0c0a;
+      margin-bottom: 28px;
+    }
+    .hero-frame img {
+      width: 100%;
+      display: block;
+      max-height: 620px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .hero-cap {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .stat-v { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+    .stat-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.01em; }
+    .sec-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 860px) { .props-grid { grid-template-columns: 1fr; } }
+    .prop-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prop-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--line);
+      background: #0d0c0a;
+    }
+    .prop-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .prop-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .prop-id { font-family: var(--mono); font-size: 12px; color: var(--gold); font-weight: 700; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    .prop-body h3 { margin: 0; font-size: 18px; }
+    .prop-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .mat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mat-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .prop-links {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .mats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 820px) { .mats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .mat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .mat-box span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; font-family: var(--sans); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 10, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+      z-index: 9999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 86vh; border-radius: 8px; }
+    .lightbox-cap { color: #e7e2d8; font-size: 13px; margin-top: 12px; text-align: center; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span><strong>SHOWCASE LIVE · PUBLIC SUBMISSIONS PAUSED</strong> — Untrusted <code>build.py</code> submissions remain paused pending an independent adversarial sandbox audit.</span>
+    <span><a href="https://loopfunder.com/help-build/kit-rooftop" style="color:#fde68a;text-decoration:underline;">View project board on Loopfunder ↗</a></span>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">CC0-1.0 Assets · Apache-2.0 Code · Shared 12-Material PBR Library</div>
+        <h1>Rooftop Prop Kit</h1>
+        <p class="sub">
+          A cohesive 40-slot weathered urban rooftop prop kit built in Blender 5.3 to dress <code>skyline-golf</code> and any architectural rooftop scene. Every prop shares one SHA-256-locked material library and passes deterministic headless rebuild-and-compare verification.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./parts/index.json" target="_blank">parts/index.json</a>
+        <a class="btn" href="./kit/materials/manifest.json" target="_blank">Material Library</a>
+        <a class="btn" href="https://loopfunder.com/help-build/kit-rooftop">Help Build Board ↗</a>
+        <a class="btn" href="https://github.com/loopfunder/kit-rooftop" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </header>
+
+    <figure class="hero-frame">
+      <img src="./renders/rooftop-scene.jpg" alt="Composed golden-hour reference rooftop scene with all 5 props" data-caption="Composed Golden-Hour Reference Rooftop Scene (1600×1000 Cycles Metal AgX) — 5/5 props grounded at z=0.0m, 0 overlaps">
+      <figcaption class="hero-cap">
+        <span><strong>Composed Reference Rooftop Scene</strong> (Cycles Metal AgX, 1600×1000) — Click to zoom full resolution</span>
+        <span>5/5 props grounded at <code>z = 0.0m</code> · 0 overlaps · 93/93 embedded textures SHA-256 matched</span>
+      </figcaption>
+    </figure>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-k">Built / Planned</div>
+        <div class="stat-v">5 / 40 props</div>
+        <div class="stat-s">r001–r005 merged · r006–r040 paused</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Rebuild &amp; Compare</div>
+        <div class="stat-v">0.000000m</div>
+        <div class="stat-s">Exact BBox / Chamfer / Hausdorff on 5/5</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Shared PBR Library</div>
+        <div class="stat-v">12 materials</div>
+        <div class="stat-s">36 seamless 512px JPEGs · SHA-256 locked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Tamper Catch Test</div>
+        <div class="stat-v">+2.5cm rejected</div>
+        <div class="stat-s">AST + hash + mesh delta enforcement</div>
+      </div>
+    </div>
+
+    <h2>Verified Seed Props (<code>r001</code>–<code>r005</code>)</h2>
+    <p class="sec-sub">Click any 4-view Cycles Metal contact sheet to inspect full resolution. Every glTF 2.0 bundle is CC0-1.0 with an exact deterministic <code>build.py</code> generator.</p>
+
+    <div class="props-grid" id="props-grid"></div>
+
+    <section class="panel">
+      <h2>Shared 12-Material Rooftop PBR Library</h2>
+      <p class="sec-sub">All props draw exclusively from <code>kit/materials/manifest.json</code> so independent contributors produce pieces that match under the same sunlight and sky.</p>
+      <div class="mats-grid" id="mats-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>How to Reuse (CC0-1.0)</h2>
+      <p class="sec-sub" style="margin-bottom:10px;">
+        Drop any <code>parts/rXXX/part.gltf</code> straight into Three.js, Godot, Unreal, or Blender (+Y up, metres, grounded at <code>y = 0</code>), or re-run <code>parts/rXXX/build.py</code> in Blender 5.3 with <code>kit/lib/materials.py</code>.
+      </p>
+      <p style="margin:0; font-size:13px; color:var(--muted);">
+        Machine-readable index: <a href="./parts/index.json">./parts/index.json</a> ·
+        Project board: <a href="https://loopfunder.com/help-build/kit-rooftop">loopfunder.com/help-build/kit-rooftop</a> ·
+        Maker credit: <code>~rooftop-kit-smith</code>
+      </p>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution viewer">
+    <button class="lightbox-close" type="button" id="lb-close">Close (Esc)</button>
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script>
+    const PROPS = [
+      { id: "r001", title: "Cedar & Iron Roof Water Tank", tris: 10752, size: "2.40m × 2.40m × 4.73m", gltfMb: "1.41 MiB", mats: ["weathered_cedar", "cast_iron_dark", "oxidized_copper", "galvanized_steel", "limestone_coping"] },
+      { id: "r002", title: "Galvanized HVAC Air Handler Unit", tris: 12504, size: "2.53m × 1.41m × 1.72m", gltfMb: "1.57 MiB", mats: ["galvanized_steel", "brushed_aluminum", "cast_iron_dark", "limestone_coping", "oxidized_copper"] },
+      { id: "r003", title: "Aged Brick Chimney & Vent Stack", tris: 9300, size: "1.76m × 1.06m × 3.24m", gltfMb: "1.60 MiB", mats: ["aged_red_brick", "terracotta_clay", "limestone_coping", "galvanized_steel", "brushed_aluminum", "cast_iron_dark", "oxidized_copper"] },
+      { id: "r004", title: "Cedar & Steel Rooftop Planter Box", tris: 9724, size: "2.11m × 1.01m × 1.31m", gltfMb: "1.52 MiB", mats: ["weathered_cedar", "cast_iron_dark", "dark_soil_foliage", "terracotta_clay", "limestone_coping", "warm_lantern_glow"] },
+      { id: "r005", title: "Stair Bulkhead & Skylight Penthouse", tris: 8176, size: "3.43m × 2.73m × 2.93m", gltfMb: "1.63 MiB", mats: ["aged_red_brick", "galvanized_steel", "cast_iron_dark", "frosted_skylight_glass", "oxidized_copper", "limestone_coping", "brushed_aluminum", "warm_lantern_glow"] },
+    ];
+
+    const MATERIALS = [
+      ["weathered_cedar", "Planked cedar staves & slats"],
+      ["galvanized_steel", "Sheet ducts, cabinets & panels"],
+      ["aged_red_brick", "Kiln-fired masonry & parapets"],
+      ["cast_iron_dark", "Structural frames, ladders & hoops"],
+      ["limestone_coping", "Weathered plinths & coping stones"],
+      ["oxidized_copper", "Patina roofs, flashing & trims"],
+      ["roof_membrane_slate", "Gravel/tar rooftop deck surface"],
+      ["brushed_aluminum", "Louvres, vent hoods & fan hubs"],
+      ["terracotta_clay", "Chimney pots & planter liners"],
+      ["dark_soil_foliage", "Potting loam & rooftop evergreens"],
+      ["frosted_skylight_glass", "Diffused penthouse glazing"],
+      ["warm_lantern_glow", "Emissive rooftop dusk fixtures"],
+    ];
+
+    const grid = document.getElementById("props-grid");
+    for (const p of PROPS) {
+      const card = document.createElement("article");
+      card.className = "prop-card";
+      card.innerHTML = `
+        <img src="./renders/contact-${p.id}.png" alt="${p.id} ${p.title} 4-view Cycles contact sheet" data-caption="${p.id.toUpperCase()} — ${p.title} | ${p.tris.toLocaleString()} tris | ${p.size} | Rebuild delta: 0.000000m">
+        <div class="prop-body">
+          <div class="prop-top">
+            <span class="prop-id">${p.id.toUpperCase()}</span>
+            <span class="pill">0.000000m verified</span>
+          </div>
+          <h3>${p.title}</h3>
+          <div class="prop-meta">${p.tris.toLocaleString()} tris · ${p.size} · ${p.gltfMb} · CC0-1.0</div>
+          <div class="mat-chips">${p.mats.map(m => `<span class="mat-chip">${m}</span>`).join("")}</div>
+          <div class="prop-links">
+            <a href="./parts/${p.id}/part.gltf" download="${p.id}.gltf">Download part.gltf ↓</a>
+            <a href="./parts/${p.id}/build.py" target="_blank">View build.py</a>
+            <a href="./parts/${p.id}/part.json" target="_blank">part.json</a>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    }
+
+    const matsGrid = document.getElementById("mats-grid");
+    for (const [id, desc] of MATERIALS) {
+      const box = document.createElement("div");
+      box.className = "mat-box";
+      box.innerHTML = `${id}<span>${desc}</span>`;
+      matsGrid.appendChild(box);
+    }
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    function openLb(img) {
+      lbImg.src = img.getAttribute("src");
+      lbImg.alt = img.getAttribute("alt") || "";
+      lbCap.textContent = img.getAttribute("data-caption") || "";
+      lb.classList.add("open");
+    }
+    function closeLb() { lb.classList.remove("open"); lbImg.src = ""; }
+    document.querySelectorAll("img[data-caption]").forEach(img => img.addEventListener("click", () => openLb(img)));
+    document.getElementById("lb-close").addEventListener("click", closeLb);
+    lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+  </script>
+</body>
+</html>
