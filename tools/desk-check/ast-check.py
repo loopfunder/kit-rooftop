@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """
-Static Python AST allowlist checker for kit-rooftop contributor build.py scripts.
+Static Python AST lint for kit-rooftop contributor build.py scripts.
 Runs purely on syntax trees (zero execution).
 
+NOTE: This is a lint that catches honest mistakes, NOT a security boundary.
+Untrusted contributor code isolation is the container's job.
+
 Allowed imports ONLY: bpy, bmesh, mathutils, math, kit.lib.materials
-Blocks forbidden builtins, dunder escapes, and Blender file/script I/O operators.
+Blocks forbidden builtins, dunder escapes, bpy aliasing/from-imports,
+unexpected kit.lib.materials symbols, and Blender file/script I/O operators.
 """
 
 import ast
@@ -18,6 +22,12 @@ ALLOWED_IMPORTS = {
     "mathutils",
     "math",
     "kit.lib.materials",
+}
+
+ALLOWED_KIT_MATERIAL_EXPORTS = {
+    "load_material",
+    "apply_box_uv",
+    "VALID_MATERIALS",
 }
 
 FORBIDDEN_CALL_NAMES = {
@@ -73,23 +83,37 @@ def check_source(source: str, filename: str = "build.py") -> dict:
     except SyntaxError as exc:
         return {"ok": False, "errors": [f"SyntaxError at line {exc.lineno}: {exc.msg}"]}
 
-    has_build_fn = False
+    has_build_fn = any(
+        isinstance(stmt, ast.FunctionDef) and stmt.name == "build"
+        for stmt in tree.body
+    )
 
     for node in ast.walk(tree):
-        if isinstance(node, ast.FunctionDef) and node.name == "build":
-            has_build_fn = True
-
         # 1. Import allowlist
         if isinstance(node, ast.Import):
             for alias in node.names:
                 if alias.name not in ALLOWED_IMPORTS:
                     errors.append(f"Line {node.lineno}: forbidden import '{alias.name}'")
+                elif alias.name == "bpy" and alias.asname is not None:
+                    errors.append(
+                        f"Line {node.lineno}: aliasing 'bpy' as '{alias.asname}' is forbidden"
+                    )
         elif isinstance(node, ast.ImportFrom):
             if node.level and node.level > 0:
                 errors.append(f"Line {node.lineno}: relative imports are forbidden")
             mod = node.module or ""
-            if mod not in ALLOWED_IMPORTS:
+            if mod == "bpy":
+                errors.append(
+                    f"Line {node.lineno}: 'from bpy import ...' is forbidden; use 'import bpy'"
+                )
+            elif mod not in ALLOWED_IMPORTS:
                 errors.append(f"Line {node.lineno}: forbidden from-import '{mod}'")
+            elif mod == "kit.lib.materials":
+                for alias in node.names:
+                    if alias.name not in ALLOWED_KIT_MATERIAL_EXPORTS:
+                        errors.append(
+                            f"Line {node.lineno}: forbidden import '{alias.name}' from 'kit.lib.materials'"
+                        )
 
         # 2. Forbidden direct builtin names & dunder identifier escapes
         elif isinstance(node, ast.Name):

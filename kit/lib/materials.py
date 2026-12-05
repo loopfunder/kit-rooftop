@@ -16,6 +16,10 @@ _MANIFEST = json.loads(_MANIFEST_PATH.read_text(encoding="utf-8"))
 
 VALID_MATERIALS = tuple(_MANIFEST["materials"].keys())
 
+# Tracks materials actually constructed by load_material() in this process so we never
+# silently hand back a pre-existing bpy.data.materials entry created by untrusted code.
+_CREATED_MATERIALS = {}
+
 
 def _load_image_once(filename: str, colorspace: str) -> bpy.types.Image:
     full_path = (_MAT_DIR / filename).resolve()
@@ -40,6 +44,18 @@ def load_material(name: str) -> bpy.types.Material:
 
     existing = bpy.data.materials.get(name)
     if existing is not None:
+        tracked = _CREATED_MATERIALS.get(name)
+        is_ours = False
+        if tracked is not None:
+            try:
+                is_ours = (tracked == existing)
+            except ReferenceError:
+                is_ours = False
+        if not is_ours:
+            raise RuntimeError(
+                f"Refusing to return pre-existing bpy.data.materials['{name}'] "
+                "not created by kit.lib.materials in this process"
+            )
         return existing
 
     spec = _MANIFEST["materials"][name]
@@ -96,6 +112,7 @@ def load_material(name: str) -> bpy.types.Material:
             bsdf.inputs["Emission Color"].default_value = (col[0], col[1], col[2], 1.0)
             bsdf.inputs["Emission Strength"].default_value = float(props.get("emissive_strength", 2.0))
 
+    _CREATED_MATERIALS[name] = mat
     return mat
 
 
