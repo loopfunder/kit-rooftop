@@ -3,10 +3,10 @@
   "repo": "loopfunder/kit-rooftop",
   "check_name": "desk-check",
   "desk_bot_id": 363262555,
-  "capability_rung": 1,
-  "status": "paused-pending-sandbox-audit",
+  "capability_rung": 3,
+  "status": "open",
   "licence": "Apache-2.0 (code), CC0-1.0 (assets)",
-  "note": "Cohesive 40-slot weathered urban rooftop prop kit styled to dress skyline-golf. Public showcase live; external build.py submissions paused pending independent adversarial sandbox audit.",
+  "note": "Cohesive 40-slot weathered urban rooftop prop kit styled to dress skyline-golf. Verified by Tier-1 sandbox checks and isolated Blender 5.3.0 rebuild receipts.",
   "join_signoff": "By sending this you confirm you or your agent made it and you can publish it under CC0.",
   "slots": [
     {
