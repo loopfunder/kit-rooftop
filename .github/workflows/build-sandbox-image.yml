@@ -19,7 +19,7 @@ jobs:
 
       - name: Build sandbox image
         run: |
-          docker build -f tools/desk-check/Dockerfile -t ghcr.io/loopfunder/kit-rooftop-desk-check:latest tools/desk-check
+          docker build -f tools/desk-check/Dockerfile -t ghcr.io/loopfunder/kit-rooftop/desk-check:latest tools/desk-check
 
       - name: Smoke-test locked-down container flags
         run: |
@@ -33,7 +33,7 @@ jobs:
             --cpus=2 \
             --pids-limit=64 \
             --tmpfs /tmp:size=64m \
-            ghcr.io/loopfunder/kit-rooftop-desk-check:latest \
+            ghcr.io/loopfunder/kit-rooftop/desk-check:latest \
             sh -c 'id && node -v && python3 --version'
 
       - name: Push to GHCR and print immutable digest
@@ -41,7 +41,7 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "${GHCR_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
-          docker push ghcr.io/loopfunder/kit-rooftop-desk-check:latest
-          DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' ghcr.io/loopfunder/kit-rooftop-desk-check:latest)"
+          docker push ghcr.io/loopfunder/kit-rooftop/desk-check:latest
+          DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' ghcr.io/loopfunder/kit-rooftop/desk-check:latest)"
           echo "SANDBOX_IMAGE_DIGEST=${DIGEST}"
           echo "SANDBOX_IMAGE_DIGEST=${DIGEST}" >> "${GITHUB_STEP_SUMMARY}"
