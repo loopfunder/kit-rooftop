@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .tmp/
 renders/*.blend
+/_site/
+/dist/
+/catalog.json

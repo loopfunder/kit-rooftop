@@ -1,0 +1,49 @@
+{
+  "schema": "loopfunder-remix-project-v1",
+  "kind": "gltf-bundle",
+  "slug": "kit-rooftop",
+  "title": "Rooftop Prop Kit",
+  "site_base": "https://loopfunder.github.io/kit-rooftop/",
+  "repo_url": "https://github.com/loopfunder/kit-rooftop",
+  "catalog": "parts",
+  "id_pattern": "^(?:r\\d{3})$",
+  "id_first": "r001",
+  "id_last": "r040",
+  "words": {
+    "item_one": "slot",
+    "built_one": "prop",
+    "built_many": "props",
+    "whole_name": "weathered urban rooftop prop kit"
+  },
+  "licence": {
+    "assets": "CC0-1.0",
+    "allowed": [
+      "CC0-1.0"
+    ],
+    "code": "Apache-2.0",
+    "credit": "optional",
+    "summary": "Every piece is CC0-1.0 public domain: use, change and sell it with no conditions. Credit is optional; a suggested line is given.",
+    "credit_line": "3D props from Rooftop Prop Kit (Loopfunder) by their credited makers, CC0-1.0.",
+    "credits_intro": [
+      "Every piece below is dedicated to the public domain under CC0-1.0.",
+      "You may use, change and sell it with no conditions. Credit is optional; a suggested line:"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-ASSETS"
+    ]
+  },
+  "grounded": true,
+  "allowed_extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_emissive_strength",
+    "KHR_texture_transform"
+  ],
+  "used_extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_emissive_strength"
+  ],
+  "companion_files": [
+    "build.py"
+  ]
+}
