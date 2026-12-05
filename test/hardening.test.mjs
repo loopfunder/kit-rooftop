@@ -734,3 +734,80 @@ test('B.4 rebuild-compare.py compares node names, material names, normals, UVs, 
   expectRejected('submitted animations', (d) => { d.animations = [{ channels: [], samplers: [] }]; });
   expectRejected('submitted skins', (d) => { d.skins = [{ joints: [0] }]; });
 });
+
+// ---------- Cross-platform rebuilds: vertex order and float noise must not matter ----------
+
+// Rewrites every primitive's vertex data in place. `order(n)` gives the new position of each old vertex;
+// `noise(i, c)` is added to component c of vertex i; `tamper` may edit the typed arrays afterwards.
+function rewriteVertices(doc, { order, noise = () => 0, tamper = null }) {
+  const buf = Buffer.from(doc.buffers[0].uri.split(';base64,')[1], 'base64');
+  const view = (accIdx) => {
+    const acc = doc.accessors[accIdx];
+    const bv = doc.bufferViews[acc.bufferView];
+    const off = buf.byteOffset + (bv.byteOffset || 0) + (acc.byteOffset || 0);
+    const comps = { SCALAR: 1, VEC2: 2, VEC3: 3 }[acc.type];
+    const Typed = { 5126: Float32Array, 5123: Uint16Array, 5125: Uint32Array }[acc.componentType];
+    assert.equal(off % Typed.BYTES_PER_ELEMENT, 0, 'seed buffers are aligned');
+    return { arr: new Typed(buf.buffer, off, acc.count * comps), comps, acc };
+  };
+  const seen = new Set();
+  doc.meshes.forEach((mesh, m) => mesh.primitives.forEach((prim, p) => {
+    const key = prim.attributes.POSITION;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const n = doc.accessors[key].count;
+    const map = order(n);
+    for (const name of ['POSITION', 'NORMAL', 'TEXCOORD_0']) {
+      const { arr, comps, acc } = view(prim.attributes[name]);
+      const src = Float32Array.from(arr);
+      for (let i = 0; i < n; i++) for (let c = 0; c < comps; c++) arr[map[i] * comps + c] = src[i * comps + c] + noise(i, c);
+      delete acc.min;
+      delete acc.max;
+      if (name === 'POSITION') {
+        const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+        for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { min[c] = Math.min(min[c], arr[i * 3 + c]); max[c] = Math.max(max[c], arr[i * 3 + c]); }
+        acc.min = min; acc.max = max;
+      }
+      if (tamper && m === 0 && p === 0) tamper(name, arr, comps);
+    }
+    const idx = view(prim.indices).arr;
+    for (let i = 0; i < idx.length; i++) idx[i] = map[idx[i]];
+  }));
+  doc.buffers[0].uri = `data:application/octet-stream;base64,${buf.toString('base64')}`;
+}
+
+const reversed = (n) => Array.from({ length: n }, (_, i) => n - 1 - i);
+// Deterministic sub-micron jitter, the size of float differences between a macOS and a Linux Blender build.
+const jitter = (i, c) => (((i * 7 + c * 3) % 5) - 2) * 4e-7;
+
+function compareAgainstSeed(slot, mutate) {
+  const partDir = join(ROOT, 'parts', slot);
+  const rebPath = join(partDir, 'part.gltf');
+  const tmp = mkdtempSync(join(tmpdir(), 'kit-rc-perm-'));
+  try {
+    const doc = JSON.parse(readFileSync(rebPath, 'utf8'));
+    mutate(doc);
+    const subPath = join(tmp, 'sub.gltf');
+    writeFileSync(subPath, JSON.stringify(doc), 'utf8');
+    return runRebuildCompare([partDir, '--submitted', subPath, '--rebuilt', rebPath, '--json']);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+test('rebuild-compare accepts permuted vertex order with cross-platform float noise', () => {
+  for (const slot of ['r001', 'r004']) {
+    const res = compareAgainstSeed(slot, (doc) => rewriteVertices(doc, { order: reversed, noise: jitter }));
+    assert.equal(res.json.status, 'ACCEPTED', `${slot}: ${JSON.stringify(res.json.errors)}`);
+  }
+});
+
+test('rebuild-compare still rejects a tampered normal or UV under permuted vertex order', () => {
+  const flipNormal = (name, arr) => { if (name === 'NORMAL') { arr[0] = -arr[0]; arr[1] = -arr[1]; arr[2] = -arr[2]; } };
+  const shiftUv = (name, arr) => { if (name === 'TEXCOORD_0') { arr[0] += 0.01; } };
+  for (const [label, tamper] of [['normal', flipNormal], ['uv', shiftUv]]) {
+    const res = compareAgainstSeed('r001', (doc) => rewriteVertices(doc, { order: reversed, noise: jitter, tamper }));
+    assert.equal(res.json.status, 'REJECTED', `${label}: expected REJECTED`);
+    assert.ok(res.json.errors.some((e) => e.includes('NORMAL') || e.includes('TEXCOORD_0')), `${label}: ${JSON.stringify(res.json.errors)}`);
+  }
+});

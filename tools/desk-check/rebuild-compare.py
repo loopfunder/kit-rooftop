@@ -53,6 +53,7 @@ MAX_NODES = 256
 MAX_VERTICES = 200_000
 MAX_TRIANGLES = 200_000
 ATTR_TOL = 1e-4
+ATTR_MAX_WINDOW = 4096
 MAT_SCALAR_TOL = 1e-4
 
 DEFAULT_TOLERANCES = {
@@ -734,54 +735,63 @@ def directed_point_to_mesh_dists(pts: np.ndarray, verts: np.ndarray, tris: np.nd
     return out
 
 
-def _sort_attr_rows(rows: np.ndarray, decimals: int = 4, shift: float = 0.0) -> np.ndarray:
-    if len(rows) == 0:
-        return rows
-    rounded = np.round(rows + shift, decimals)
-    keys = [rows[:, c] for c in range(rows.shape[1] - 1, -1, -1)]
-    keys += [rounded[:, c] for c in range(rows.shape[1] - 1, -1, -1)]
-    order = np.lexsort(tuple(keys))
-    return rows[order]
+def _directed_attr_delta(a_rows: np.ndarray, b_rows: np.ndarray, tol: float) -> float:
+    """
+    For each row of a_rows, the L-inf distance to its nearest row in b_rows; returns the largest.
+
+    Rows are matched by value, never by array index or sort position, so the result does not change when
+    Blender emits the same vertices in a different order (bmesh bevel order differs across platforms and
+    hash seeds) or when floats differ by rounding noise. Candidates are found through a 1-D projection:
+    two rows within `tol` in every component are within `tol * sum(|w|)` along any direction w, so only
+    rows inside that window can match and each window is checked exactly.
+    """
+    dims = a_rows.shape[1]
+    rng = np.random.default_rng(20261205)
+    w = rng.uniform(0.5, 1.0, size=dims) * rng.choice([-1.0, 1.0], size=dims)
+    window = tol * float(np.abs(w).sum()) * 1.0001 + 1e-12
+
+    b_proj = b_rows @ w
+    order = np.argsort(b_proj, kind="stable")
+    b_sorted = b_rows[order]
+    b_proj = b_proj[order]
+    a_proj = a_rows @ w
+    lo = np.searchsorted(b_proj, a_proj - window, side="left")
+    hi = np.searchsorted(b_proj, a_proj + window, side="right")
+
+    best = np.full(len(a_rows), np.inf, dtype=np.float64)
+    # A row with an empty window has no possible match; report its distance to the nearest row by projection.
+    empty = hi <= lo
+    if np.any(empty):
+        near = np.clip(np.searchsorted(b_proj, a_proj[empty]), 0, len(b_rows) - 1)
+        best[empty] = np.max(np.abs(a_rows[empty] - b_sorted[near]), axis=1)
+    width = int((hi - lo).max()) if len(a_rows) else 0
+    if width > ATTR_MAX_WINDOW:
+        # Thousands of near-identical vertices: not something a real part has, and unbounded work to check.
+        return float("inf")
+    for j in range(width):
+        idx = lo + j
+        live = idx < hi
+        if not np.any(live):
+            break
+        d = np.max(np.abs(a_rows[live] - b_sorted[idx[live]]), axis=1)
+        best[live] = np.minimum(best[live], d)
+    return float(best.max())
 
 
 def _compare_primitive_attrs(sp: dict, rp: dict, tol: float = ATTR_TOL) -> float:
-    """Order-independent comparison of [pos | normal | uv] rows; returns max L-inf delta."""
-    s_rows = np.hstack([sp["pos"], sp["norm"], sp["uv"]])
-    r_rows = np.hstack([rp["pos"], rp["norm"], rp["uv"]])
+    """
+    Vertex-order-independent comparison of [pos | normal | uv] rows. Returns the largest distance from any
+    vertex on either side to its nearest counterpart on the other (L-inf over all 8 components), so a
+    vertex whose normal or UV was changed has no counterpart and is reported, while a pure reordering of
+    the same vertices is 0.
+    """
+    s_rows = np.hstack([sp["pos"], sp["norm"], sp["uv"]]).astype(np.float64)
+    r_rows = np.hstack([rp["pos"], rp["norm"], rp["uv"]]).astype(np.float64)
     if len(s_rows) == 0 and len(r_rows) == 0:
         return 0.0
     if len(s_rows) != len(r_rows):
         return float("inf")
-
-    s_sorted = _sort_attr_rows(s_rows, decimals=4, shift=0.0)
-    r_sorted = _sort_attr_rows(r_rows, decimals=4, shift=0.0)
-    row_diffs = np.max(np.abs(s_sorted - r_sorted), axis=1)
-    max_diff = float(row_diffs.max())
-    if max_diff <= tol:
-        return max_diff
-
-    # Fallback on only mismatched rows in case a float sat right on a 1e-4 rounding boundary
-    mask = row_diffs > tol
-    s_rem = s_sorted[mask]
-    r_rem = r_sorted[mask]
-    s_rem2 = _sort_attr_rows(s_rem, decimals=4, shift=0.5 * tol)
-    r_rem2 = _sort_attr_rows(r_rem, decimals=4, shift=0.5 * tol)
-    rem_diffs = np.max(np.abs(s_rem2 - r_rem2), axis=1)
-    rem_max = float(rem_diffs.max())
-    if rem_max <= tol:
-        return max(float(row_diffs[~mask].max()) if np.any(~mask) else 0.0, rem_max)
-
-    # Final exact bidirectional L-inf check for small residual sets
-    mask2 = rem_diffs > tol
-    s_fin = s_rem2[mask2]
-    r_fin = r_rem2[mask2]
-    if len(s_fin) <= 256:
-        # Pairwise L-inf distance (M, M)
-        dist = np.max(np.abs(s_fin[:, None, :] - r_fin[None, :, :]), axis=2)
-        bi_max = float(max(dist.min(axis=1).max(), dist.min(axis=0).max()))
-        return max(float(rem_diffs[~mask2].max()) if np.any(~mask2) else 0.0, bi_max)
-
-    return rem_max
+    return max(_directed_attr_delta(s_rows, r_rows, tol), _directed_attr_delta(r_rows, s_rows, tol))
 
 
 def _values_match(a, b, tol: float = MAT_SCALAR_TOL) -> bool:
