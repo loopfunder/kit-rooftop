@@ -160,8 +160,10 @@
       display: flex;
       flex-direction: column;
     }
+    .sheet-link { display: block; }
     .prop-card img {
       width: 100%;
+      height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       display: block;
@@ -314,7 +316,7 @@
     </div>
 
     <h2>Verified Props (<code>r001</code>–<code>r020</code>)</h2>
-    <p class="sec-sub">Click any 4-view Cycles Metal contact sheet to inspect full resolution. Every glTF 2.0 bundle is CC0-1.0 with an exact deterministic <code>build.py</code> generator.</p>
+    <p class="sec-sub">Click any 4-view Cycles Metal contact sheet to open it at full resolution (about 2.4 MB each). Every glTF 2.0 bundle is CC0-1.0 with an exact deterministic <code>build.py</code> generator.</p>
 
     <div class="props-grid" id="props-grid"></div>
 
@@ -382,34 +384,65 @@
       ["warm_lantern_glow", "Emissive rooftop dusk fixtures"],
     ];
 
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function link(href, text, attrs = {}) {
+      const a = el("a", "", text);
+      a.href = href;
+      for (const [k, v] of Object.entries(attrs)) a.setAttribute(k, v);
+      return a;
+    }
+
+    // Each card shows a 640 px preview (about 60 KB, renders/previews/, made by
+    // tools/make-sheet-previews.py), loaded lazily. The full 1600 px sheet (about 2.4 MB) is
+    // fetched only when a visitor opens it.
     const grid = document.getElementById("props-grid");
     for (const p of PROPS) {
-      const card = document.createElement("article");
-      card.className = "prop-card";
-      card.innerHTML = `
-        <img src="./renders/contact-${p.id}.png" alt="${p.id} ${p.title} 4-view Cycles contact sheet" data-caption="${p.id.toUpperCase()} — ${p.title} | ${p.tris.toLocaleString()} tris | ${p.size} | Rebuild delta: 0.000000m">
-        <div class="prop-body">
-          <div class="prop-top">
-            <span class="prop-id">${p.id.toUpperCase()}</span>
-            <span class="pill">0.000000m verified</span>
-          </div>
-          <h3>${p.title}</h3>
-          <div class="prop-meta">${p.tris.toLocaleString()} tris · ${p.size} · ${p.gltfMb} · CC0-1.0</div>
-          <div class="mat-chips">${p.mats.map(m => `<span class="mat-chip">${m}</span>`).join("")}</div>
-          <div class="prop-links">
-            <a href="./parts/${p.id}/part.gltf" download="${p.id}.gltf">Download part.gltf ↓</a>
-            <a href="./parts/${p.id}/build.py" target="_blank">View build.py</a>
-            <a href="./parts/${p.id}/part.json" target="_blank">part.json</a>
-          </div>
-        </div>`;
+      const card = el("article", "prop-card");
+      const caption = `${p.id.toUpperCase()} — ${p.title} | ${p.tris.toLocaleString()} tris | ${p.size} | Rebuild delta: 0.000000m`;
+      const sheetLink = el("a", "sheet-link");
+      sheetLink.href = `./renders/contact-${p.id}.png`;
+      sheetLink.setAttribute("aria-label", `Open the full ${p.id.toUpperCase()} check sheet (about 2.4 MB)`);
+      const img = el("img");
+      img.src = `./renders/previews/contact-${p.id}.jpg`;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.width = 640;
+      img.height = 502;
+      img.alt = `${p.id} ${p.title} 4-view Cycles contact sheet`;
+      img.setAttribute("data-caption", caption);
+      img.setAttribute("data-full", `./renders/contact-${p.id}.png`);
+      sheetLink.appendChild(img);
+      card.appendChild(sheetLink);
+
+      const body = el("div", "prop-body");
+      const top = el("div", "prop-top");
+      top.append(el("span", "prop-id", p.id.toUpperCase()), el("span", "pill", "0.000000m verified"));
+      body.append(top, el("h3", "", p.title));
+      body.appendChild(el("div", "prop-meta", `${p.tris.toLocaleString()} tris · ${p.size} · ${p.gltfMb} · CC0-1.0`));
+      const chips = el("div", "mat-chips");
+      for (const m of p.mats) chips.appendChild(el("span", "mat-chip", m));
+      body.appendChild(chips);
+      const links = el("div", "prop-links");
+      links.append(
+        link(`./parts/${p.id}/part.gltf`, "Download part.gltf ↓", { download: `${p.id}.gltf` }),
+        link(`./parts/${p.id}/build.py`, "View build.py", { target: "_blank" }),
+        link(`./parts/${p.id}/part.json`, "part.json", { target: "_blank" }),
+        link(`./renders/contact-${p.id}.png`, "Full sheet (2.4 MB)", { target: "_blank" }),
+      );
+      body.appendChild(links);
+      card.appendChild(body);
       grid.appendChild(card);
     }
 
     const matsGrid = document.getElementById("mats-grid");
     for (const [id, desc] of MATERIALS) {
-      const box = document.createElement("div");
-      box.className = "mat-box";
-      box.innerHTML = `${id}<span>${desc}</span>`;
+      const box = el("div", "mat-box", id);
+      box.appendChild(el("span", "", desc));
       matsGrid.appendChild(box);
     }
 
@@ -417,13 +450,16 @@
     const lbImg = document.getElementById("lb-img");
     const lbCap = document.getElementById("lb-cap");
     function openLb(img) {
-      lbImg.src = img.getAttribute("src");
+      lbImg.src = img.getAttribute("data-full") || img.getAttribute("src");
       lbImg.alt = img.getAttribute("alt") || "";
       lbCap.textContent = img.getAttribute("data-caption") || "";
       lb.classList.add("open");
     }
     function closeLb() { lb.classList.remove("open"); lbImg.src = ""; }
-    document.querySelectorAll("img[data-caption]").forEach(img => img.addEventListener("click", () => openLb(img)));
+    document.querySelectorAll("img[data-caption]").forEach(img => img.addEventListener("click", (e) => {
+      e.preventDefault();
+      openLb(img);
+    }));
     document.getElementById("lb-close").addEventListener("click", closeLb);
     lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });

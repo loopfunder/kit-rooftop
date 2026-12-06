@@ -10,6 +10,8 @@
     "index:build": "node tools/build-parts-index.mjs",
     "materials:generate": "python3 tools/generate-materials.py",
     "formats": "node tools/remix/build-formats.mjs --out dist/formats --usdz --verify",
-    "release": "node tools/remix/build-release.mjs --usdz --verify"
+    "release": "node tools/remix/build-release.mjs --usdz --verify",
+    "previews": "python3 tools/make-sheet-previews.py",
+    "previews:check": "python3 tools/make-sheet-previews.py --check"
   }
 }
