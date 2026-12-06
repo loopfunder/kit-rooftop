@@ -1,0 +1,349 @@
+{
+ "_note": "Trimmed copy of https://loopfunder.com/catalog/kit-rooftop.json taken 2026-12-06, for the live-scene layout tests (no network in tests).",
+ "project": {
+  "slug": "kit-rooftop",
+  "title": "Rooftop Prop Kit"
+ },
+ "pieces": [
+  {
+   "item_id": "r001",
+   "title": "Cedar & Iron Roof Water Tank",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r001",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r001.jpg",
+   "size_m": [
+    2.4032,
+    4.73,
+    2.4039
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r001/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r002",
+   "title": "Galvanized HVAC Air Handler Unit",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r002",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r002.jpg",
+   "size_m": [
+    2.529,
+    1.7201,
+    1.407
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r002/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r003",
+   "title": "Aged Brick Chimney & Vent Stack",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r003",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r003.jpg",
+   "size_m": [
+    1.7615,
+    3.24,
+    1.06
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r003/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r004",
+   "title": "Cedar & Steel Rooftop Planter Box",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r004",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r004.jpg",
+   "size_m": [
+    2.111,
+    1.3059,
+    1.0096
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r004/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r005",
+   "title": "Stair Bulkhead & Skylight Penthouse",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r005",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r005.jpg",
+   "size_m": [
+    3.4274,
+    2.927,
+    2.7262
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r005/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r006",
+   "title": "Parabolic Satellite Dish Mount",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r006",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r006.jpg",
+   "size_m": [
+    1.48,
+    2.0099,
+    1.48
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r006/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r007",
+   "title": "Cast-Iron String Light Stanchion",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r007",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r007.jpg",
+   "size_m": [
+    0.74,
+    2.9,
+    0.62
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r007/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r008",
+   "title": "Slatted Cedar Rooftop Deck Chair",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r008",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r008.jpg",
+   "size_m": [
+    0.86,
+    0.862,
+    0.9355
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r008/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r009",
+   "title": "Cedar & Louver Solar Pergola Canopy",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r009",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r009.jpg",
+   "size_m": [
+    4,
+    2.768,
+    3.18
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r009/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r010",
+   "title": "Galvanized Fire Escape Roof Hatch",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r010",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r010.jpg",
+   "size_m": [
+    1.38,
+    0.858,
+    1.38
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r010/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r011",
+   "title": "Spun Aluminum Mushroom Exhaust Fan",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r011",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r011.jpg",
+   "size_m": [
+    1.08,
+    0.99,
+    1.08
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r011/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r012",
+   "title": "Weatherproof Conduit Junction Box",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r012",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r012.jpg",
+   "size_m": [
+    0.78,
+    1.34,
+    0.54
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r012/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r013",
+   "title": "Copper Lightning Rod Arrestor Mast",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r013",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r013.jpg",
+   "size_m": [
+    0.644,
+    2.72,
+    0.64
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r013/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r014",
+   "title": "Steel Crossover Catwalk Bridge",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r014",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r014.jpg",
+   "size_m": [
+    2.48,
+    1.443,
+    1.06
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r014/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r015",
+   "title": "Cedar & Iron Bistro Rooftop Table",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r015",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r015.jpg",
+   "size_m": [
+    1.04,
+    0.786,
+    1.04
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r015/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r016",
+   "title": "Red Iron Rooftop Fire Standpipe",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r016",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r016.jpg",
+   "size_m": [
+    0.7241,
+    1.215,
+    0.7
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r016/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r017",
+   "title": "Weathered Timber Parapet Bench",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r017",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r017.jpg",
+   "size_m": [
+    2.092,
+    0.6484,
+    0.6004
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r017/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r018",
+   "title": "Brick Parapet Corner Pier & Lamp",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r018",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r018.jpg",
+   "size_m": [
+    1.02,
+    1.95,
+    1.02
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r018/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r019",
+   "title": "Galvanized Spiral Ductwork Run",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r019",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r019.jpg",
+   "size_m": [
+    2.92,
+    1.09,
+    0.82
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r019/part.glb"
+    }
+   }
+  },
+  {
+   "item_id": "r020",
+   "title": "Cast-Iron Rooftop Bollard Lantern",
+   "maker": "~rooftop-kit-smith",
+   "piece_url": "https://loopfunder.com/help-build/kit-rooftop/piece/r020",
+   "thumbnail_url": "https://loopfunder.github.io/kit-rooftop/thumbs/r020.jpg",
+   "size_m": [
+    0.4,
+    1.045,
+    0.4
+   ],
+   "files": {
+    "glb": {
+     "url": "https://loopfunder.github.io/kit-rooftop/parts/r020/part.glb"
+    }
+   }
+  }
+ ]
+}

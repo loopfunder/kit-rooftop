@@ -113,6 +113,37 @@
       object-fit: cover;
       cursor: zoom-in;
     }
+    .scene-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 900px) { .scene-pair { grid-template-columns: 1fr; } }
+    .scene-pair .hero-frame { margin: 0; display: flex; flex-direction: column; }
+    .scene-pair .hero-frame img { aspect-ratio: 16 / 10; height: auto; }
+    .live-stage { position: relative; aspect-ratio: 16 / 10; flex: 1 0 auto; background: #0d0c0a; }
+    .live-scene { position: absolute; inset: 0; }
+    /* The viewer's own box is at least 240 px tall; keep the stage at least that tall too. */
+    @media (max-width: 600px) { .live-stage { aspect-ratio: 4 / 3; min-height: 240px; } }
+    .live-start {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 20px 24px;
+      background: linear-gradient(180deg, rgba(27, 25, 22, 0.92), rgba(18, 17, 15, 0.96));
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .live-start[hidden] { display: none; }
+    .live-start p { margin: 0; max-width: 46ch; }
+    .live-start .btn { cursor: pointer; font-family: inherit; }
+    .live-note { font-size: 12px; color: var(--muted); }
+    .scene-pair .hero-cap { margin-top: auto; }
     .hero-cap {
       padding: 12px 16px;
       display: flex;
@@ -284,13 +315,29 @@
       </div>
     </header>
 
-    <figure class="hero-frame">
-      <img src="./renders/rooftop-scene.jpg" alt="Composed golden-hour reference rooftop scene with all 5 props" data-caption="Composed Golden-Hour Reference Rooftop Scene (1600×1000 Cycles Metal AgX) — 5/5 props grounded at z=0.0m, 0 overlaps">
-      <figcaption class="hero-cap">
-        <span><strong>Composed Reference Rooftop Scene</strong> (Cycles Metal AgX, 1600×1000) — Click to zoom full resolution</span>
-        <span>5/5 props grounded at <code>z = 0.0m</code> · 0 overlaps · 93/93 embedded textures SHA-256 matched</span>
-      </figcaption>
-    </figure>
+    <section class="scene-pair" aria-label="The rooftop as a rendered still and as a live 3D scene">
+      <figure class="hero-frame">
+        <img src="./renders/rooftop-scene.jpg" alt="Composed golden-hour reference rooftop scene with all 5 props" data-caption="Composed Golden-Hour Reference Rooftop Scene (1600×1000 Cycles Metal AgX) — 5/5 props grounded at z=0.0m, 0 overlaps">
+        <figcaption class="hero-cap">
+          <span><strong>Rendered still</strong> of the first five props (Cycles, 1600×1000). Click to zoom.</span>
+          <span>5/5 props grounded at <code>z = 0.0m</code> · 0 overlaps · 93/93 embedded textures SHA-256 matched</span>
+        </figcaption>
+      </figure>
+      <figure class="hero-frame live-frame">
+        <div class="live-stage">
+          <div id="live-scene" class="live-scene"></div>
+          <div class="live-start" id="live-start-panel">
+            <p>Every built piece in one live 3D scene: the first five where the still puts them, the rest in rows behind them. Drag to turn, scroll or pinch to zoom, tap a piece to see who built it.</p>
+            <button type="button" class="btn btn-primary" id="live-start">Load the live scene</button>
+            <p class="live-note" id="live-note">Downloads the viewer and the ten nearest pieces, about 8 MB.</p>
+          </div>
+        </div>
+        <figcaption class="hero-cap">
+          <span><strong>Live scene</strong>, drawn in your browser by the shared Loopfunder viewer.</span>
+          <span>Pieces and builders come from the <a href="https://loopfunder.com/catalog/kit-rooftop.json">desk catalogue</a>.</span>
+        </figcaption>
+      </figure>
+    </section>
 
     <div class="stats">
       <div class="stat">
@@ -463,6 +510,206 @@
     document.getElementById("lb-close").addEventListener("click", closeLb);
     lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+  </script>
+  <script type="module">
+    /* rooftop-layout:start */
+    // Where each piece stands in the live scene. The first five use the scene anchors the rendered
+    // still was made from (renders/scene-check.json, written by tools/render_scene.py). Pieces with
+    // no anchor are packed in rows behind the rear parapet, inside the deck width, shortest row
+    // first so taller pieces show behind them.
+    // Blender is Z-up; the viewer is Y-up: (x, y, z) -> (x, z, -y), yaw about the same axis.
+
+    export const STILL_CAMERA = { position: [-0.65, -10.5, 2.95], target: [-0.1, 1.1, 1.75] };
+    export const STILL_VIEWER_CAMERA = { azimuth: -3, elevation: 12, distance: 11.7, target: [-0.1, 1.75, -1.1], fov: 39 };
+    export const PRIORITY_IDS = ['r001', 'r002', 'r003', 'r004', 'r005'];
+    export const PARAPET_REAR_Z = -5.0;
+    // Stepping pavers from tools/render_scene.py (Blender x, y -> viewer x, -y)
+    export const PAVER_POINTS = [
+      [1.8, -0.3],
+      [0.7, -0.7],
+      [-0.4, -1.1],
+      [-0.4, -2.2],
+      [0.6, -2.8],
+    ];
+
+    const ROW_GAP = 0.6;
+    const TERRACE_GAP = 0.9;
+    const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+    const idOf = (piece, i) => String(piece?.item_id || piece?.id || `item-${i}`);
+
+    export function anchorPlacement(anchor) {
+      return {
+        position: [num(anchor.x), num(anchor.z), 0 - num(anchor.y)],
+        rotationY: (num(anchor.yaw_deg) * Math.PI) / 180,
+        scale: 1,
+      };
+    }
+
+    export function stillAzimuth() {
+      const [cx, cy] = STILL_CAMERA.position;
+      const [tx, ty] = STILL_CAMERA.target;
+      // Viewer z is -Blender y.
+      return Math.atan2(cx - tx, (0 - cy) - (0 - ty));
+    }
+
+    function footprint(piece) {
+      const s = Array.isArray(piece?.size_m) ? piece.size_m : [];
+      const w = num(s[0]) > 0 ? num(s[0]) : 1.5;
+      const h = num(s[1]) > 0 ? num(s[1]) : 1.5;
+      const d = num(s[2]) > 0 ? num(s[2]) : 1.5;
+      return { w, h, d };
+    }
+
+    export function layoutRooftop(pieces, sceneCheck, options = {}) {
+      const list = Array.isArray(pieces) ? pieces : [];
+      const placed = Array.isArray(sceneCheck?.placements) ? sceneCheck.placements : [];
+      const theta = Number.isFinite(options.theta) ? options.theta : 0;
+      const deckX = Array.isArray(sceneCheck?.deck_interior_m?.x) ? sceneCheck.deck_interior_m.x.map(num) : [-6.7, 6.7];
+      const deckWidth = deckX[1] - deckX[0];
+      const deckCenter = (deckX[0] + deckX[1]) / 2;
+
+      const anchors = new Map();
+      let composedBack = 0;
+      for (const p of placed) {
+        if (!p || typeof p.slot !== 'string' || !p.anchor) continue;
+        anchors.set(p.slot, anchorPlacement(p.anchor));
+        if (Array.isArray(p.world_max)) composedBack = Math.min(composedBack, 0 - num(p.world_max[1]));
+      }
+
+      const flat = new Map();
+      const extras = [];
+      list.forEach((piece, i) => {
+        const id = idOf(piece, i);
+        if (anchors.has(id)) flat.set(id, anchors.get(id));
+        else extras.push({ id, ...footprint(piece) });
+      });
+      extras.sort((a, b) => a.h - b.h || a.id.localeCompare(b.id));
+
+      // Shelf packing behind the rear parapet wall inside the deck width.
+      const rows = [];
+      for (const item of extras) {
+        const row = rows[rows.length - 1];
+        if (row && row.width + ROW_GAP + item.w <= deckWidth) {
+          row.items.push(item);
+          row.width += ROW_GAP + item.w;
+          row.depth = Math.max(row.depth, item.d);
+        } else {
+          rows.push({ items: [item], width: item.w, depth: item.d });
+        }
+      }
+      let z = Math.min(composedBack - TERRACE_GAP, PARAPET_REAR_Z - 0.8);
+      for (const row of rows) {
+        let x = deckCenter - row.width / 2;
+        for (const item of row.items) {
+          flat.set(item.id, { position: [x + item.w / 2, 0, z - item.d / 2], rotationY: 0, scale: 1 });
+          x += item.w + ROW_GAP;
+        }
+        z -= row.depth + ROW_GAP;
+      }
+
+      if (theta === 0) return flat;
+
+      const c = Math.cos(theta);
+      const s = Math.sin(theta);
+      const out = new Map();
+      for (const [id, p] of flat) {
+        const [x, y, zz] = p.position;
+        out.set(id, {
+          position: [x * c + zz * s, y, -x * s + zz * c],
+          rotationY: p.rotationY + theta,
+          scale: p.scale,
+        });
+      }
+      return out;
+    }
+
+    export function makePlace(layout) {
+      return (piece, index) => layout.get(idOf(piece, index));
+    }
+
+    // Site-owned brick perimeter parapet, limestone coping, and five stepping pavers matching tools/render_scene.py.
+    export function buildRooftopExtras(THREE) {
+      const group = new THREE.Group();
+      group.name = 'kit-rooftop-parapet-and-pavers';
+      const brickMat = new THREE.MeshStandardMaterial({ color: 0x8a422e, roughness: 0.9, metalness: 0.02 });
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0xc9c2b4, roughness: 0.88, metalness: 0.02 });
+
+      const addBox = (sx, sy, sz, px, py, pz, mat, cast = true) => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
+        mesh.position.set(px, py, pz);
+        mesh.castShadow = cast;
+        mesh.receiveShadow = true;
+        group.add(mesh);
+      };
+
+      const halfX = 7.0;
+      const halfZ = 5.0;
+      const wallT = 0.42;
+      const wallH = 0.96;
+
+      // Brick parapet walls (rear, left, right, and low front curb) + rear corner piers
+      addBox(halfX * 2 + wallT, wallH, wallT, 0, wallH * 0.5, -halfZ, brickMat);
+      addBox(wallT, wallH, halfZ * 2, -halfX, wallH * 0.5, 0, brickMat);
+      addBox(wallT, wallH, halfZ * 2, halfX, wallH * 0.5, 0, brickMat);
+      addBox(halfX * 2 + wallT, 0.38, wallT, 0, 0.19, halfZ, brickMat);
+      for (const sx of [-1, 1]) {
+        addBox(0.64, wallH + 0.24, 0.64, sx * halfX, (wallH + 0.24) * 0.5, -halfZ, brickMat);
+      }
+
+      // Honed limestone coping caps on parapet walls and corner piers
+      addBox(halfX * 2 + 0.56, 0.11, wallT + 0.12, 0, wallH + 0.055, -halfZ, stoneMat);
+      addBox(wallT + 0.12, 0.11, halfZ * 2 + 0.12, -halfX, wallH + 0.055, 0, stoneMat);
+      addBox(wallT + 0.12, 0.11, halfZ * 2 + 0.12, halfX, wallH + 0.055, 0, stoneMat);
+      addBox(halfX * 2 + 0.56, 0.09, wallT + 0.12, 0, 0.42, halfZ, stoneMat);
+      for (const sx of [-1, 1]) {
+        addBox(0.74, 0.12, 0.74, sx * halfX, wallH + 0.30, -halfZ, stoneMat);
+      }
+
+      // Five limestone stepping pavers from the stair bulkhead toward the foreground terrace
+      for (const [px, py] of PAVER_POINTS) {
+        addBox(0.78, 0.028, 0.58, px, 0.014, -py, stoneMat, false);
+      }
+
+      return group;
+    }
+    /* rooftop-layout:end */
+
+    const CATALOG_URL = "https://loopfunder.com/catalog/kit-rooftop.json";
+    const startBtn = document.getElementById("live-start");
+    const panel = document.getElementById("live-start-panel");
+    const note = document.getElementById("live-note");
+    const stage = document.getElementById("live-scene");
+
+    async function startLiveScene() {
+      startBtn.disabled = true;
+      note.textContent = "Loading…";
+      try {
+        const [catalog, sceneCheck] = await Promise.all([
+          fetch(CATALOG_URL).then((r) => { if (!r.ok) throw new Error(`catalogue ${r.status}`); return r.json(); }),
+          fetch("./renders/scene-check.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        ]);
+        const pieces = Array.isArray(catalog?.pieces) ? catalog.pieces : [];
+        const layout = layoutRooftop(pieces, sceneCheck);
+        const { mount } = await import("https://loopfunder.com/js/hb-viewer/v1/hb-viewer.js");
+        panel.hidden = true;
+        await mount(stage, {
+          catalog,
+          mode: "scene",
+          look: "day",
+          ground: { kind: "slate" },
+          placeholder: "footprint",
+          priority: PRIORITY_IDS,
+          camera: STILL_VIEWER_CAMERA,
+          extras: buildRooftopExtras,
+          place: makePlace(layout),
+        });
+      } catch (err) {
+        startBtn.disabled = false;
+        panel.hidden = false;
+        note.textContent = "The live scene could not load. The still and the check sheets below show every piece.";
+      }
+    }
+    startBtn.addEventListener("click", startLiveScene, { once: false });
   </script>
 </body>
 </html>
