@@ -290,6 +290,261 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    /* Mode switcher & Rooftop Kitbash Playground */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .mode-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab[aria-selected="true"] {
+      background: var(--gold);
+      color: #14120f;
+      border-color: var(--gold);
+    }
+    .mode-pill {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(20, 18, 15, 0.22);
+    }
+    .mode-tab[aria-selected="false"] .mode-pill {
+      background: rgba(217, 155, 67, 0.16);
+      color: var(--gold);
+    }
+    .pg-section { margin-bottom: 32px; }
+    .pg-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pg-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .pg-tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pg-toolbar .btn, .pg-inspector .btn, .pg-palette .btn { cursor: pointer; font-family: inherit; }
+    .pg-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--gold);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .pg-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pg-workspace {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 268px;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .pg-workspace { grid-template-columns: minmax(0, 1fr); }
+    }
+    .pg-palette, .pg-inspector {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pg-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pg-placed-head {
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .pg-search {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .pg-palette-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    @media (max-width: 1060px) {
+      .pg-palette-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        max-height: 290px;
+      }
+    }
+    .pg-prop-item {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 8px;
+      padding: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      align-items: center;
+    }
+    .pg-prop-thumb {
+      width: 56px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #0d0c0a;
+      display: block;
+    }
+    .pg-prop-info { min-width: 0; }
+    .pg-prop-id { font-family: var(--mono); font-size: 10px; color: var(--gold); font-weight: 700; }
+    .pg-prop-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pg-prop-btns {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 6px;
+    }
+    .pg-mini-btn {
+      padding: 5px 8px;
+      font-size: 12px;
+      flex: 1;
+      justify-content: center;
+      border-radius: 7px;
+    }
+    .pg-danger { color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+    .pg-danger:hover { border-color: #f87171; }
+    .pg-stage-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pg-stage {
+      width: 100%;
+      height: 540px;
+      min-height: 360px;
+      background: #0d0c0a;
+      position: relative;
+    }
+    @media (max-width: 680px) {
+      .pg-stage { height: 380px; min-height: 300px; }
+    }
+    .pg-status {
+      padding: 9px 14px;
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--ink);
+      background: var(--surface-2);
+      border-top: 1px solid var(--line);
+    }
+    .pg-hint {
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .pg-inspector-body { display: flex; flex-direction: column; gap: 10px; }
+    .pg-sel-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .pg-sel-coords { font-family: var(--mono); font-size: 11px; color: var(--gold); }
+    .pg-ctrl { display: flex; flex-direction: column; gap: 5px; }
+    .pg-ctrl-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pg-ctrl input[type="range"] { width: 100%; accent-color: var(--gold); }
+    .pg-nudge-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .pg-mono { font-family: var(--mono); color: var(--ink); }
+    .pg-muted { font-size: 12px; color: var(--muted); margin: 0; }
+    .pg-placed-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .pg-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pg-chip.active {
+      border-color: var(--gold);
+      color: var(--ink);
+      background: rgba(217, 155, 67, 0.18);
+    }
   </style>
 </head>
 <body>
@@ -315,6 +570,20 @@
       </div>
     </header>
 
+    <div class="mode-tabs" role="tablist" aria-label="View mode">
+      <button type="button" role="tab" id="tab-showcase" class="mode-tab" aria-selected="true" aria-controls="showcase-view">
+        Showcase &amp; Catalogue
+      </button>
+      <button type="button" role="tab" id="tab-playground" class="mode-tab" aria-selected="false" aria-controls="playground-view">
+        Kitbash Playground <span class="mode-pill">GLB · USDZ · STL</span>
+      </button>
+    </div>
+
+    <section id="playground-view" class="pg-section" role="tabpanel" aria-labelledby="tab-playground" hidden>
+      <div id="playground-root"></div>
+    </section>
+
+    <div id="showcase-view" role="tabpanel" aria-labelledby="tab-showcase">
     <section class="scene-pair" aria-label="The rooftop as a rendered still and as a live 3D scene">
       <figure class="hero-frame">
         <img src="./renders/rooftop-scene.jpg" alt="Composed golden-hour reference rooftop scene with all 5 props" data-caption="Composed Golden-Hour Reference Rooftop Scene (1600×1000 Cycles Metal AgX) — 5/5 props grounded at z=0.0m, 0 overlaps">
@@ -384,6 +653,7 @@
         Maker credit: <code>~rooftop-kit-smith</code>
       </p>
     </section>
+    </div>
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution viewer">
@@ -415,6 +685,7 @@
       { id: "r019", title: "Galvanized Spiral Ductwork Run", tris: 7980, size: "2.92m × 0.82m × 1.09m", gltfMb: "1.19 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
       { id: "r020", title: "Cast-Iron Rooftop Bollard Lantern", tris: 3036, size: "0.40m × 0.40m × 1.04m", gltfMb: "0.73 MiB", mats: ["brushed_aluminum", "frosted_skylight_glass", "cast_iron_dark", "limestone_coping", "warm_lantern_glow"] },
     ];
+    window.__ROOFTOP_PROPS = PROPS;
 
     const MATERIALS = [
       ["weathered_cedar", "Planked cedar staves & slats"],
@@ -711,6 +982,39 @@
       }
     }
     startBtn.addEventListener("click", startLiveScene, { once: false });
+
+    const tabShowcase = document.getElementById("tab-showcase");
+    const tabPlayground = document.getElementById("tab-playground");
+    const showcaseView = document.getElementById("showcase-view");
+    const playgroundView = document.getElementById("playground-view");
+    const playgroundRoot = document.getElementById("playground-root");
+    let playgroundApp = null;
+
+    async function setViewMode(mode) {
+      const isPg = mode === "playground";
+      tabShowcase.setAttribute("aria-selected", String(!isPg));
+      tabPlayground.setAttribute("aria-selected", String(isPg));
+      showcaseView.hidden = isPg;
+      playgroundView.hidden = !isPg;
+      if (isPg) {
+        if (!playgroundApp) {
+          const { createRooftopPlayground } = await import("./kit/playground/playground.js");
+          playgroundApp = createRooftopPlayground({
+            container: playgroundRoot,
+            propsList: window.__ROOFTOP_PROPS || [],
+          });
+          window.__rooftopPlayground = playgroundApp;
+        }
+        await playgroundApp.open();
+      }
+    }
+
+    tabShowcase.addEventListener("click", () => void setViewMode("showcase"));
+    tabPlayground.addEventListener("click", () => void setViewMode("playground"));
+
+    if (new URLSearchParams(location.search).get("mode") === "playground" || location.hash === "#playground") {
+      void setViewMode("playground");
+    }
   </script>
 </body>
 </html>
