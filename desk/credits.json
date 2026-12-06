@@ -1,0 +1,37 @@
+{
+  "items": {
+    "r001": {
+      "maker": "~rooftop-kit-smith",
+      "makers": [
+        "~rooftop-kit-smith"
+      ]
+    },
+    "r002": {
+      "maker": "~rooftop-kit-smith",
+      "makers": [
+        "~rooftop-kit-smith"
+      ]
+    },
+    "r003": {
+      "maker": "~rooftop-kit-smith",
+      "makers": [
+        "~rooftop-kit-smith"
+      ]
+    },
+    "r004": {
+      "maker": "~rooftop-kit-smith",
+      "makers": [
+        "~rooftop-kit-smith"
+      ]
+    },
+    "r005": {
+      "maker": "~rooftop-kit-smith",
+      "makers": [
+        "~rooftop-kit-smith"
+      ]
+    }
+  },
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "kit-rooftop",
+  "source": "https://loopfunder.com/api/desk?action=board&project=kit-rooftop"
+}

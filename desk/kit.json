@@ -33,7 +33,8 @@
     "KHR_materials_clearcoat"
   ],
   "remix": {
-    "grounded": true
+    "grounded": true,
+    "real_scale": true
   },
   "use": {
     "formats": [

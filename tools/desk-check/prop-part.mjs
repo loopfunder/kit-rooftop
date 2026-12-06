@@ -410,7 +410,7 @@ function checkPropBundleInner(partDirInput, slotId) {
     if (!ALLOWED_LICENCES.includes(partMeta.licence)) {
       errors.push(`Invalid licence '${partMeta.licence}'. Allowed: ${ALLOWED_LICENCES.join(', ')}`);
     }
-    if (typeof partMeta.handle !== 'string' || !/^[a-z0-9][a-z0-9_-]{1,38}$/i.test(partMeta.handle)) {
+    if (typeof partMeta.handle !== 'string' || !/^~?[a-z0-9][a-z0-9_-]{1,38}$/i.test(partMeta.handle)) {
       errors.push(`Invalid or missing maker handle '${partMeta.handle}'`);
     }
     if (partMeta.attested_original !== true) {
