@@ -1,0 +1,189 @@
+"""
+r011 — Spun Aluminum Mushroom Exhaust Fan
+Deterministic Blender builder using only bpy, bmesh, mathutils, math, and kit.lib.materials.
+Origin at base center (0, 0, 0), +Z up in Blender (exported +Y up in glTF), real-world meters.
+"""
+
+import math
+import bpy
+import bmesh
+from mathutils import Matrix, Vector
+from kit.lib.materials import load_material, apply_box_uv
+
+
+def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    if smooth:
+        for p in mesh.polygons:
+            p.use_smooth = True
+    apply_box_uv(mesh, scale=uv_scale)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(load_material(mat_name))
+    return obj
+
+
+def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
+    sx, sy, sz = size
+    mat = Matrix.Translation(Vector(center))
+    if rot_mat is not None:
+        mat = mat @ rot_mat
+    mat = mat @ Matrix.Diagonal((sx, sy, sz, 1.0))
+    res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
+    if bevel > 0.0:
+        verts = res["verts"]
+        edges = list({e for v in verts for e in v.link_edges})
+        bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
+
+
+def _add_cyl(bm, p0, p1, r0, r1=None, segs=18, cap=True):
+    if r1 is None:
+        r1 = r0
+    v0, v1 = Vector(p0), Vector(p1)
+    diff = v1 - v0
+    length = diff.length
+    if length < 1e-6:
+        return
+    rot = Vector((0.0, 0.0, 1.0)).rotation_difference(diff.normalized()).to_matrix().to_4x4()
+    mat = Matrix.Translation((v0 + v1) * 0.5) @ rot
+    bmesh.ops.create_cone(
+        bm,
+        cap_ends=cap,
+        cap_tris=False,
+        segments=segs,
+        radius1=r0,
+        radius2=r1,
+        depth=length,
+        matrix=mat,
+    )
+
+
+def _add_revolved_profile(bm, profile_rz, segs=40):
+    """Revolve a closed 2D (r, z) polygon profile around the Z axis."""
+    n = len(profile_rz)
+    rings = []
+    for k in range(segs):
+        a = (2.0 * math.pi * k) / segs
+        ca, sa = math.cos(a), math.sin(a)
+        rings.append([bm.verts.new((r * ca, r * sa, z)) for r, z in profile_rz])
+    for k in range(segs):
+        kn = (k + 1) % segs
+        for i in range(n):
+            inext = (i + 1) % n
+            bm.faces.new((rings[k][i], rings[kn][i], rings[kn][inext], rings[k][inext]))
+
+
+def build():
+    # 1. Grounded Chamfered Limestone Roof Curb Base (z = 0.0 .. 0.10)
+    bm_stone = bmesh.new()
+    _add_box(bm_stone, (0.0, 0.0, 0.05), (1.06, 1.06, 0.10), bevel=0.012)
+    _link_mesh("r011_limestone_curb_base", bm_stone, "limestone_coping", uv_scale=1.2)
+
+    # 2. Galvanized Insulated Duct Curb, Flashing Skirt & Throat Collar (z = 0.10 .. 0.55)
+    bm_galv = bmesh.new()
+    # Insulated square roof curb box with slight inward taper
+    _add_box(bm_galv, (0.0, 0.0, 0.25), (0.86, 0.86, 0.30), bevel=0.010)
+    # Base flashing apron
+    _add_box(bm_galv, (0.0, 0.0, 0.115), (0.98, 0.98, 0.03), bevel=0.004)
+    # Corner seam cleats
+    for sx in (-0.43, 0.43):
+        for sy in (-0.43, 0.43):
+            _add_box(bm_galv, (sx, sy, 0.25), (0.035, 0.035, 0.30), bevel=0.003)
+    # Top curb counter-flashing cap apron
+    _add_box(bm_galv, (0.0, 0.0, 0.415), (0.92, 0.92, 0.035), bevel=0.006)
+    # Circular transition throat collar (z = 0.43 .. 0.56)
+    _add_cyl(bm_galv, (0.0, 0.0, 0.43), (0.0, 0.0, 0.56), 0.34, 0.31, segs=32)
+    # Lower inlet baffle ring
+    _add_cyl(bm_galv, (0.0, 0.0, 0.54), (0.0, 0.0, 0.57), 0.36, 0.36, segs=32)
+    _link_mesh("r011_galvanized_curb_skirt", bm_galv, "galvanized_steel", uv_scale=1.25)
+
+    # 3. Spun Aluminum Mushroom Dome Cowl, Bird-Screen Intake Louvers & Impeller Blades
+    bm_alu = bmesh.new()
+    # Upper spun-aluminum mushroom shroud (hollow solid shell profile, z = 0.62 .. 0.96)
+    cowl_profile = [
+        (0.52, 0.63),
+        (0.54, 0.65),
+        (0.50, 0.78),
+        (0.38, 0.89),
+        (0.21, 0.95),
+        (0.18, 0.93),
+        (0.18, 0.91),
+        (0.36, 0.86),
+        (0.47, 0.76),
+        (0.50, 0.64),
+    ]
+    _add_revolved_profile(bm_alu, cowl_profile, segs=40)
+
+    # Recessed top spun aluminum louver cap (z = 0.92 .. 0.99)
+    cap_profile = [
+        (0.02, 0.99),
+        (0.18, 0.98),
+        (0.23, 0.95),
+        (0.22, 0.93),
+        (0.02, 0.95),
+    ]
+    _add_revolved_profile(bm_alu, cap_profile, segs=32)
+
+    # Lower bellmouth spun drip apron ring (z = 0.54 .. 0.61)
+    apron_profile = [
+        (0.31, 0.56),
+        (0.46, 0.54),
+        (0.48, 0.56),
+        (0.45, 0.58),
+        (0.32, 0.59),
+    ]
+    _add_revolved_profile(bm_alu, apron_profile, segs=36)
+
+    # 20 vertical bird-screen guard bars around perimeter between apron and mushroom skirt
+    for k in range(20):
+        a = (2.0 * math.pi * k) / 20.0
+        ca, sa = math.cos(a), math.sin(a)
+        _add_cyl(bm_alu, (0.43 * ca, 0.43 * sa, 0.56), (0.47 * ca, 0.47 * sa, 0.64), 0.006, 0.006, segs=6)
+    # 10 radial backward-inclined centrifugal impeller blades inside intake gap
+    for k in range(10):
+        a = (2.0 * math.pi * k) / 10.0
+        rot_b = Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(math.radians(24.0), 4, "Z") @ Matrix.Rotation(math.radians(15.0), 4, "X")
+        bx = 0.24 * math.cos(a)
+        by = 0.24 * math.sin(a)
+        _add_box(bm_alu, (bx, by, 0.62), (0.18, 0.012, 0.11), rot_mat=rot_b, bevel=0.002)
+
+    _link_mesh("r011_aluminum_mushroom_cowl", bm_alu, "brushed_aluminum", uv_scale=1.5, smooth=True)
+
+    # 4. Cast-Iron Motor Bell Housing, Support Struts, Flange Bolts & NEMA Disconnect Box
+    bm_iron = bmesh.new()
+    # Center motor hub & cooling fins
+    _add_cyl(bm_iron, (0.0, 0.0, 0.56), (0.0, 0.0, 0.88), 0.11, 0.10, segs=20)
+    for fz in (0.64, 0.68, 0.72, 0.76):
+        _add_cyl(bm_iron, (0.0, 0.0, fz), (0.0, 0.0, fz + 0.010), 0.128, 0.128, segs=20)
+    # 4 heavy cast-iron cowl support struts
+    for k in range(4):
+        a = k * math.pi * 0.5 + math.radians(45.0)
+        ca, sa = math.cos(a), math.sin(a)
+        _add_cyl(bm_iron, (0.29 * ca, 0.29 * sa, 0.56), (0.36 * ca, 0.36 * sa, 0.82), 0.015, 0.015, segs=8)
+    # Curb mounting perimeter anchor bolts
+    for i in range(4):
+        off = -0.33 + i * 0.22
+        for sy in (-0.46, 0.46):
+            _add_cyl(bm_iron, (off, sy, 0.125), (off, sy, 0.15), 0.009, 0.009, segs=6)
+        for sx in (-0.46, 0.46):
+            _add_cyl(bm_iron, (sx, off, 0.125), (sx, off, 0.15), 0.009, 0.009, segs=6)
+    # Side-mounted weatherproof NEMA disconnect switch box (on -Y curb wall)
+    _add_box(bm_iron, (0.18, -0.46, 0.26), (0.16, 0.08, 0.20), bevel=0.006)
+    _add_box(bm_iron, (0.18, -0.505, 0.26), (0.13, 0.015, 0.17), bevel=0.003)
+    # Rotary switch handle
+    _add_box(bm_iron, (0.28, -0.46, 0.29), (0.035, 0.04, 0.07), rot_mat=Matrix.Rotation(math.radians(-25.0), 4, "X"), bevel=0.003)
+    _link_mesh("r011_iron_motor_disconnect", bm_iron, "cast_iron_dark", uv_scale=1.6)
+
+    # 5. Oxidized Copper Conduit & Grounding Strap
+    bm_cu = bmesh.new()
+    _add_cyl(bm_cu, (0.18, -0.46, 0.36), (0.18, -0.46, 0.44), 0.013, 0.013, segs=10)
+    _add_cyl(bm_cu, (0.18, -0.46, 0.44), (0.18, -0.32, 0.44), 0.013, 0.013, segs=10)
+    _add_box(bm_cu, (-0.18, -0.44, 0.16), (0.05, 0.03, 0.07), bevel=0.003)
+    _link_mesh("r011_copper_ground_conduit", bm_cu, "oxidized_copper", uv_scale=2.0)
+
+
+if __name__ == "__main__":
+    build()

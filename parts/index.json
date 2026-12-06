@@ -4,7 +4,7 @@
   "licence": "CC0-1.0",
   "material_manifest": "kit/materials/manifest.json",
   "total_slots": 40,
-  "built_slots": 5,
+  "built_slots": 20,
   "slots": [
     {
       "id": "r001",
@@ -205,195 +205,495 @@
       "id": "r006",
       "title": "Parabolic Satellite Dish Mount",
       "tier": "standard",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1.8,
         "max_depth_z": 1.8,
         "max_height_y": 2.2,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r006/build.py",
+          "bytes": 11096,
+          "sha256": "d1cc6b9fc87389b2bef393b8b5b9b778f7cca7717e174e7a7ea38277ece10789"
+        },
+        "part_gltf": {
+          "path": "parts/r006/part.gltf",
+          "bytes": 1018176,
+          "sha256": "dcb86df22983076f82a1c98d94786827d474f32c737d006231286208600b6601"
+        },
+        "part_json": {
+          "path": "parts/r006/part.json",
+          "bytes": 153,
+          "sha256": "ebd988663b219fb70a6994c6a8cb6d9d0f72061ad5b31b89fc4eed60a2848efe"
+        }
       }
     },
     {
       "id": "r007",
       "title": "Cast-Iron String Light Stanchion",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 0.8,
         "max_depth_z": 0.8,
         "max_height_y": 3,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r007/build.py",
+          "bytes": 7998,
+          "sha256": "93d5fa65c2baebab7017004abde986157c080ecffcae1b01075adae8900ed33f"
+        },
+        "part_gltf": {
+          "path": "parts/r007/part.gltf",
+          "bytes": 1157335,
+          "sha256": "fe71299e6cd0e158ed0cfb52b7e2bc497ff4f809b7fe41e5940510f383ba9e89"
+        },
+        "part_json": {
+          "path": "parts/r007/part.json",
+          "bytes": 155,
+          "sha256": "30c60d24cdc72f976825eb6bfca486c4a61239825f47c5c62bd128958b4926b5"
+        }
       }
     },
     {
       "id": "r008",
       "title": "Slatted Cedar Rooftop Deck Chair",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1,
         "max_depth_z": 1.1,
         "max_height_y": 1,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r008/build.py",
+          "bytes": 6728,
+          "sha256": "9b8687f1baa67573dc6b1ce0c9d69ec8c4822eb74bd63a0d6c66cb5a442617c3"
+        },
+        "part_gltf": {
+          "path": "parts/r008/part.gltf",
+          "bytes": 849499,
+          "sha256": "5fc3b978c87602e967a993209d442eae74115382714b5d1050590639899ecf50"
+        },
+        "part_json": {
+          "path": "parts/r008/part.json",
+          "bytes": 155,
+          "sha256": "c762cc43faf8909787bb8e001441dbf10915a3c78efe1459b68d09e9b23b0441"
+        }
       }
     },
     {
       "id": "r009",
       "title": "Cedar & Louver Solar Pergola Canopy",
       "tier": "hero",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 4.2,
         "max_depth_z": 3.4,
         "max_height_y": 3,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r009/build.py",
+          "bytes": 7379,
+          "sha256": "637784b48a0af68f8d0a5076c0f3237c6e6562438053822daaad83a60735b8e9"
+        },
+        "part_gltf": {
+          "path": "parts/r009/part.gltf",
+          "bytes": 1311024,
+          "sha256": "d77fb24a0645ee2e3060da3c75c9e34688dc9ac0652081e0299a433b27736d37"
+        },
+        "part_json": {
+          "path": "parts/r009/part.json",
+          "bytes": 158,
+          "sha256": "539917405dc6f034dcdf1c9c6bee2d26c23a9a242ad2d5015292d9036cc228f0"
+        }
       }
     },
     {
       "id": "r010",
       "title": "Galvanized Fire Escape Roof Hatch",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1.5,
         "max_depth_z": 1.5,
         "max_height_y": 0.9,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r010/build.py",
+          "bytes": 8313,
+          "sha256": "4dc9275e4524a31bd6d62291f609be684a2dc1fc0ab939b9107d3410941f7191"
+        },
+        "part_gltf": {
+          "path": "parts/r010/part.gltf",
+          "bytes": 923492,
+          "sha256": "e81b2f319d50b22b2712831e3af7acc54fe081817e41f8587d2c4458018462f7"
+        },
+        "part_json": {
+          "path": "parts/r010/part.json",
+          "bytes": 156,
+          "sha256": "4f2fc54eadfe02a231bc3ccf3e9852e1b6f8ac7f32814ec8a98ef24d0b30c3b5"
+        }
       }
     },
     {
       "id": "r011",
       "title": "Spun Aluminum Mushroom Exhaust Fan",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1.2,
         "max_depth_z": 1.2,
         "max_height_y": 1.1,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r011/build.py",
+          "bytes": 7498,
+          "sha256": "dcb4704a5b02348a26794438eb4e5a87b3f810716ab994134d12707b77208c05"
+        },
+        "part_gltf": {
+          "path": "parts/r011/part.gltf",
+          "bytes": 928022,
+          "sha256": "263a5682f8b41ac0082453b80888d07cc08445bef4c163d8d81d9b5fa929e873"
+        },
+        "part_json": {
+          "path": "parts/r011/part.json",
+          "bytes": 157,
+          "sha256": "b589296842f98c9a52a062c306d5c6fba6f08eef0c48f7afeb6048af51da1a7a"
+        }
       }
     },
     {
       "id": "r012",
       "title": "Weatherproof Conduit Junction Box",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 0.9,
         "max_depth_z": 0.7,
         "max_height_y": 1.4,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r012/build.py",
+          "bytes": 7888,
+          "sha256": "a59c1bef0593881da65a8f82baec3053d8eeebe401363c8abbe56ef97fa07e03"
+        },
+        "part_gltf": {
+          "path": "parts/r012/part.gltf",
+          "bytes": 877517,
+          "sha256": "66a5b24cbba4dc4fcfdf282cb1921147328662347162fbcdbee1824e001564b3"
+        },
+        "part_json": {
+          "path": "parts/r012/part.json",
+          "bytes": 156,
+          "sha256": "e38ecb385cf05a9f648a711b70be08a49d2db3635facd10ed8b0530685bac49f"
+        }
       }
     },
     {
       "id": "r013",
       "title": "Copper Lightning Rod Arrestor Mast",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 0.8,
         "max_depth_z": 0.8,
         "max_height_y": 2.8,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r013/build.py",
+          "bytes": 7038,
+          "sha256": "e4d75d9c214de0fa7d189d0dc6eafdd23ec76aa73ccec5027ade7d8ec8aef8ca"
+        },
+        "part_gltf": {
+          "path": "parts/r013/part.gltf",
+          "bytes": 954027,
+          "sha256": "45d62bdedb5acc8b12e957ffb8f5d922c5917d4a5270c17a0d78eda688ba1fb5"
+        },
+        "part_json": {
+          "path": "parts/r013/part.json",
+          "bytes": 157,
+          "sha256": "f31d5b66bbb862f94866cce2bbb9b28a9e0cebd7c4c497cc4bfc1390c7180c22"
+        }
       }
     },
     {
       "id": "r014",
       "title": "Steel Crossover Catwalk Bridge",
       "tier": "standard",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 2.6,
         "max_depth_z": 1.2,
         "max_height_y": 1.5,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r014/build.py",
+          "bytes": 7649,
+          "sha256": "0eb82a4b8e160af6bd270a59715bc40599cbd2617e72afd3317e91836c2ea496"
+        },
+        "part_gltf": {
+          "path": "parts/r014/part.gltf",
+          "bytes": 1240433,
+          "sha256": "7b75586735ebd2a620fc65bf1ecd632ab570d9e1dd502b55a34067d8b4945e06"
+        },
+        "part_json": {
+          "path": "parts/r014/part.json",
+          "bytes": 153,
+          "sha256": "d49ee1048a84bd5426123140851487d605136dbf029b3a66b07b28ca59ac1041"
+        }
       }
     },
     {
       "id": "r015",
       "title": "Cedar & Iron Bistro Rooftop Table",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1.2,
         "max_depth_z": 1.2,
         "max_height_y": 0.9,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r015/build.py",
+          "bytes": 7143,
+          "sha256": "7161a5177b186362ea0543371baae57b71a6cd8abe2286b90593bce8e643d374"
+        },
+        "part_gltf": {
+          "path": "parts/r015/part.gltf",
+          "bytes": 935557,
+          "sha256": "d0a836ad05c1b3e8b641886e35ad109578dec5f3695c1252a0b92e1ca921fb9d"
+        },
+        "part_json": {
+          "path": "parts/r015/part.json",
+          "bytes": 156,
+          "sha256": "6264b7dd0d5c30f166778ba06d722ad44589edb33f386c3f18d0352aacc9b6d0"
+        }
       }
     },
     {
       "id": "r016",
       "title": "Red Iron Rooftop Fire Standpipe",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 0.9,
         "max_depth_z": 0.9,
         "max_height_y": 1.3,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r016/build.py",
+          "bytes": 7797,
+          "sha256": "2fac865c0ad2cacdf793632b60a2d6bc9153cc012dc1baba8cffc83c29f3a9c5"
+        },
+        "part_gltf": {
+          "path": "parts/r016/part.gltf",
+          "bytes": 857023,
+          "sha256": "0c52ca1453c984836355d3e8f967af14aed39aabaa53ca3c69e4bd29cf081785"
+        },
+        "part_json": {
+          "path": "parts/r016/part.json",
+          "bytes": 154,
+          "sha256": "b57d84ec972afedd22ce02868109522c5a6a80c3fa693789cef2b057e2d32111"
+        }
       }
     },
     {
       "id": "r017",
       "title": "Weathered Timber Parapet Bench",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 2.2,
         "max_depth_z": 0.8,
         "max_height_y": 0.7,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r017/build.py",
+          "bytes": 6121,
+          "sha256": "ec96dbeca37825cb7402059c80719631aa8537dde5d33c12791fbcc2c7a19a64"
+        },
+        "part_gltf": {
+          "path": "parts/r017/part.gltf",
+          "bytes": 904074,
+          "sha256": "717d05fc6f9b9cb05288875da24d7765698c4562442f344636f5769cc988986b"
+        },
+        "part_json": {
+          "path": "parts/r017/part.json",
+          "bytes": 153,
+          "sha256": "ab83b01cd1ff995553c9ecaff1c3fbd9468c813af029ea07669689cc00ba5fa7"
+        }
       }
     },
     {
       "id": "r018",
       "title": "Brick Parapet Corner Pier & Lamp",
       "tier": "standard",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1.2,
         "max_depth_z": 1.2,
         "max_height_y": 2,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r018/build.py",
+          "bytes": 6441,
+          "sha256": "561c5dde6cb677930cebd883a02352e7d20f68bf953ae8233c623ae4ec51f824"
+        },
+        "part_gltf": {
+          "path": "parts/r018/part.gltf",
+          "bytes": 1019898,
+          "sha256": "2f79d8c9c86f92ff84c2a05cac845e1c7d1564a3cf92d2936288a54dbb507de9"
+        },
+        "part_json": {
+          "path": "parts/r018/part.json",
+          "bytes": 155,
+          "sha256": "1fc12ec21d13cf765763b5bfd76cbeb8a466ce4b639c0ba68328a5ac362992d6"
+        }
       }
     },
     {
       "id": "r019",
       "title": "Galvanized Spiral Ductwork Run",
       "tier": "standard",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 3.2,
         "max_depth_z": 1,
         "max_height_y": 1.2,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r019/build.py",
+          "bytes": 7924,
+          "sha256": "7bccbc2b6d385a9224f47696f8cc55b5fa76b7e2178d81e2db9fb56205d71f0c"
+        },
+        "part_gltf": {
+          "path": "parts/r019/part.gltf",
+          "bytes": 1400469,
+          "sha256": "bffb8b29d15a8d637a88c95acaf22e86eff717e0f317457cdef7b28a49e3be48"
+        },
+        "part_json": {
+          "path": "parts/r019/part.json",
+          "bytes": 153,
+          "sha256": "40552b8b61a596d1ab296d94fae057795fe5cfd3ef6dae846e6fa059dffbc834"
+        }
       }
     },
     {
       "id": "r020",
       "title": "Cast-Iron Rooftop Bollard Lantern",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 0.5,
         "max_depth_z": 0.5,
         "max_height_y": 1.1,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~rooftop-kit-smith",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r020/build.py",
+          "bytes": 6462,
+          "sha256": "baca179d319796ca66bc5e478c4faadb85b64b3795ac59bf7e715a5790780422"
+        },
+        "part_gltf": {
+          "path": "parts/r020/part.gltf",
+          "bytes": 770034,
+          "sha256": "d0f6b38cd096a07edf92db21775f6ef01e864e0916ac365ead06622984260866"
+        },
+        "part_json": {
+          "path": "parts/r020/part.json",
+          "bytes": 156,
+          "sha256": "40aa4620231351195605d926ebba3ef9a8b01912a71ba0cd8f8612a0d282b7ee"
+        }
       }
     },
     {
