@@ -201,6 +201,7 @@ test('the viewer is mounted with the desk catalogue, slate ground, still camera,
   assert.match(HTML, /placeholder:\s*["']footprint["']/);
   assert.match(HTML, /priority:\s*PRIORITY_IDS/);
   assert.match(HTML, /camera:\s*STILL_VIEWER_CAMERA/);
+  assert.match(HTML, /labels:\s*true/);
   assert.match(HTML, /extras:\s*buildRooftopExtras/);
   assert.match(HTML, /mode:\s*["']scene["']/);
 });
