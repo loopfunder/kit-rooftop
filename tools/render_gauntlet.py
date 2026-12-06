@@ -134,7 +134,7 @@ def add_lookdev_plinth(radius: float, repo_root: Path):
     apply_box_uv(mesh, scale=0.45)
     obj = bpy.data.objects.new("_gauntlet_deck", mesh)
     bpy.context.collection.objects.link(obj)
-    obj.data.materials.append(load_material("roof_membrane_slate"))
+    obj.data.materials.append(bpy.data.materials.get("roof_membrane_slate") or load_material("roof_membrane_slate"))
 
     # Subtle dark slate reference pad framed by honed limestone coping border (flush at z=-0.002)
     pad = max(1.6, radius * 1.45)
@@ -146,7 +146,7 @@ def add_lookdev_plinth(radius: float, repo_root: Path):
     apply_box_uv(mp, scale=0.55)
     op = bpy.data.objects.new("_gauntlet_pad", mp)
     bpy.context.collection.objects.link(op)
-    op.data.materials.append(load_material("limestone_coping"))
+    op.data.materials.append(bpy.data.materials.get("limestone_coping") or load_material("limestone_coping"))
 
 
 def compute_prop_bounds(objs):

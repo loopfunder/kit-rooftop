@@ -293,13 +293,13 @@
     <div class="stats">
       <div class="stat">
         <div class="stat-k">Built / Planned</div>
-        <div class="stat-v">5 / 40 props</div>
-        <div class="stat-s">r001–r005 merged · r006–r040 open</div>
+        <div class="stat-v">20 / 40 props</div>
+        <div class="stat-s">r001–r020 built · r021–r040 open</div>
       </div>
       <div class="stat">
         <div class="stat-k">Rebuild &amp; Compare</div>
         <div class="stat-v">0.000000m</div>
-        <div class="stat-s">Exact BBox / Chamfer / Hausdorff on 5/5</div>
+        <div class="stat-s">Exact BBox / Chamfer / Hausdorff on 20/20</div>
       </div>
       <div class="stat">
         <div class="stat-k">Shared PBR Library</div>
@@ -313,7 +313,7 @@
       </div>
     </div>
 
-    <h2>Verified Seed Props (<code>r001</code>–<code>r005</code>)</h2>
+    <h2>Verified Props (<code>r001</code>–<code>r020</code>)</h2>
     <p class="sec-sub">Click any 4-view Cycles Metal contact sheet to inspect full resolution. Every glTF 2.0 bundle is CC0-1.0 with an exact deterministic <code>build.py</code> generator.</p>
 
     <div class="props-grid" id="props-grid"></div>
@@ -345,11 +345,26 @@
 
   <script>
     const PROPS = [
-      { id: "r001", title: "Cedar & Iron Roof Water Tank", tris: 10752, size: "2.40m × 2.40m × 4.73m", gltfMb: "1.41 MiB", mats: ["weathered_cedar", "cast_iron_dark", "oxidized_copper", "galvanized_steel", "limestone_coping"] },
+      { id: "r001", title: "Cedar & Iron Roof Water Tank", tris: 10872, size: "2.40m × 2.40m × 4.73m", gltfMb: "1.41 MiB", mats: ["weathered_cedar", "cast_iron_dark", "oxidized_copper", "galvanized_steel", "limestone_coping"] },
       { id: "r002", title: "Galvanized HVAC Air Handler Unit", tris: 12504, size: "2.53m × 1.41m × 1.72m", gltfMb: "1.57 MiB", mats: ["galvanized_steel", "brushed_aluminum", "cast_iron_dark", "limestone_coping", "oxidized_copper"] },
-      { id: "r003", title: "Aged Brick Chimney & Vent Stack", tris: 9300, size: "1.76m × 1.06m × 3.24m", gltfMb: "1.60 MiB", mats: ["aged_red_brick", "terracotta_clay", "limestone_coping", "galvanized_steel", "brushed_aluminum", "cast_iron_dark", "oxidized_copper"] },
-      { id: "r004", title: "Cedar & Steel Rooftop Planter Box", tris: 9724, size: "2.11m × 1.01m × 1.31m", gltfMb: "1.52 MiB", mats: ["weathered_cedar", "cast_iron_dark", "dark_soil_foliage", "terracotta_clay", "limestone_coping", "warm_lantern_glow"] },
+      { id: "r003", title: "Aged Brick Chimney & Vent Stack", tris: 7056, size: "1.76m × 1.06m × 3.24m", gltfMb: "1.42 MiB", mats: ["aged_red_brick", "terracotta_clay", "limestone_coping", "galvanized_steel", "brushed_aluminum", "cast_iron_dark", "oxidized_copper"] },
+      { id: "r004", title: "Cedar & Steel Rooftop Planter Box", tris: 10060, size: "2.11m × 1.01m × 1.31m", gltfMb: "1.54 MiB", mats: ["weathered_cedar", "cast_iron_dark", "dark_soil_foliage", "terracotta_clay", "limestone_coping", "warm_lantern_glow"] },
       { id: "r005", title: "Stair Bulkhead & Skylight Penthouse", tris: 8176, size: "3.43m × 2.73m × 2.93m", gltfMb: "1.63 MiB", mats: ["aged_red_brick", "galvanized_steel", "cast_iron_dark", "frosted_skylight_glass", "oxidized_copper", "limestone_coping", "brushed_aluminum", "warm_lantern_glow"] },
+      { id: "r006", title: "Parabolic Satellite Dish Mount", tris: 6524, size: "1.48m × 1.48m × 2.01m", gltfMb: "0.97 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
+      { id: "r007", title: "Cast-Iron String Light Stanchion", tris: 7136, size: "0.74m × 0.62m × 2.90m", gltfMb: "1.11 MiB", mats: ["brushed_aluminum", "frosted_skylight_glass", "cast_iron_dark", "limestone_coping", "warm_lantern_glow"] },
+      { id: "r008", title: "Slatted Cedar Rooftop Deck Chair", tris: 3308, size: "0.86m × 0.94m × 0.86m", gltfMb: "0.81 MiB", mats: ["brushed_aluminum", "weathered_cedar", "oxidized_copper", "cast_iron_dark", "limestone_coping"] },
+      { id: "r009", title: "Cedar & Louver Solar Pergola Canopy", tris: 7420, size: "4.00m × 3.18m × 2.77m", gltfMb: "1.25 MiB", mats: ["brushed_aluminum", "weathered_cedar", "oxidized_copper", "cast_iron_dark", "limestone_coping", "warm_lantern_glow"] },
+      { id: "r010", title: "Galvanized Fire Escape Roof Hatch", tris: 3552, size: "1.38m × 1.38m × 0.86m", gltfMb: "0.88 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
+      { id: "r011", title: "Spun Aluminum Mushroom Exhaust Fan", tris: 4332, size: "1.08m × 1.08m × 0.99m", gltfMb: "0.88 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
+      { id: "r012", title: "Weatherproof Conduit Junction Box", tris: 3244, size: "0.78m × 0.54m × 1.34m", gltfMb: "0.84 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
+      { id: "r013", title: "Copper Lightning Rod Arrestor Mast", tris: 5000, size: "0.64m × 0.64m × 2.72m", gltfMb: "0.91 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
+      { id: "r014", title: "Steel Crossover Catwalk Bridge", tris: 7228, size: "2.48m × 1.06m × 1.44m", gltfMb: "1.18 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
+      { id: "r015", title: "Cedar & Iron Bistro Rooftop Table", tris: 4520, size: "1.04m × 1.04m × 0.79m", gltfMb: "0.90 MiB", mats: ["brushed_aluminum", "weathered_cedar", "oxidized_copper", "cast_iron_dark", "limestone_coping"] },
+      { id: "r016", title: "Red Iron Rooftop Fire Standpipe", tris: 3552, size: "0.72m × 0.70m × 1.22m", gltfMb: "0.80 MiB", mats: ["brushed_aluminum", "oxidized_copper", "cast_iron_dark", "limestone_coping", "terracotta_clay"] },
+      { id: "r017", title: "Weathered Timber Parapet Bench", tris: 3960, size: "2.09m × 0.60m × 0.65m", gltfMb: "0.86 MiB", mats: ["brushed_aluminum", "weathered_cedar", "oxidized_copper", "cast_iron_dark", "limestone_coping"] },
+      { id: "r018", title: "Brick Parapet Corner Pier & Lamp", tris: 3256, size: "1.02m × 1.02m × 1.95m", gltfMb: "0.98 MiB", mats: ["aged_red_brick", "oxidized_copper", "frosted_skylight_glass", "cast_iron_dark", "limestone_coping", "warm_lantern_glow"] },
+      { id: "r019", title: "Galvanized Spiral Ductwork Run", tris: 7980, size: "2.92m × 0.82m × 1.09m", gltfMb: "1.19 MiB", mats: ["brushed_aluminum", "oxidized_copper", "galvanized_steel", "cast_iron_dark", "limestone_coping"] },
+      { id: "r020", title: "Cast-Iron Rooftop Bollard Lantern", tris: 3036, size: "0.40m × 0.40m × 1.04m", gltfMb: "0.73 MiB", mats: ["brushed_aluminum", "frosted_skylight_glass", "cast_iron_dark", "limestone_coping", "warm_lantern_glow"] },
     ];
 
     const MATERIALS = [

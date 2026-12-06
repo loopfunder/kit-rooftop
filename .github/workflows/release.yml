@@ -1,0 +1,89 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (default: v0.1-<commit12>)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache Blender for USDZ export
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-4.2.9-linux-x64
+          key: blender-linux-x64-4.2.9-dfbc127a7d28
+
+      - name: Install Blender 4.2.9 LTS
+        run: |
+          set -euo pipefail
+          BLENDER_DIR="/tmp/blender-4.2.9-linux-x64"
+          BLENDER_BIN="$BLENDER_DIR/blender"
+          BLENDER_URL="https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz"
+          BLENDER_SHA="dfbc127a7d28f9c2175b23bf9d6701b2855f31eedfb391f9a6e60adb24572846"
+          if [ ! -x "$BLENDER_BIN" ]; then
+            curl -fsSL --retry 2 --max-time 180 "$BLENDER_URL" -o /tmp/blender.tar.xz
+            echo "$BLENDER_SHA  /tmp/blender.tar.xz" | sha256sum -c -
+            tar -xf /tmp/blender.tar.xz -C /tmp
+            rm -f /tmp/blender.tar.xz
+          fi
+
+      - name: Fetch Desk credits and build release bundle
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          node tools/remix/fetch-desk-credits.mjs --out dist/credits.json || cp desk/credits.json dist/credits.json
+          node tools/remix/build-release.mjs \
+            --out dist \
+            --commit "${GITHUB_SHA}" \
+            --credits dist/credits.json \
+            --usdz \
+            --verify \
+            --blender /tmp/blender-4.2.9-linux-x64/blender
+
+      - name: Determine release tag and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          SHORT12="${GITHUB_SHA:0:12}"
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" != "push" ]; then
+            TAG="${INPUT_TAG:-v0.1-${SHORT12}}"
+          fi
+          ZIP="dist/kit-rooftop-${SHORT12}.zip"
+          test -f "$ZIP"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --target "$GITHUB_SHA" \
+              --title "Rooftop Prop Kit ${TAG}" \
+              --notes "Automated release bundle built from commit ${GITHUB_SHA} (glTF, GLB, USDZ, catalog.json, CREDITS.txt, use.txt, and licences)."
+          fi

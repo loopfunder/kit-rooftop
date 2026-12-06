@@ -124,7 +124,7 @@ def build():
         v0 = Vector(p0)
         v1 = Vector(p1)
         out_dir = Vector((p0[0], p0[1], 0.0)).normalized() * 0.035
-        _add_cyl(bm_iron, v0 + out_dir, v1 + out_dir * 0.8, 0.022, 0.022, segs=6)
+        _add_cyl(bm_iron, v0 + out_dir, v1 + out_dir, 0.022, 0.022, segs=6)
 
     # Perimeter tie-beams at mid-height & top + diagonal X-bracing on all 4 bays
     bay_pairs = [(0, 1), (1, 3), (3, 2), (2, 0)]
@@ -208,7 +208,7 @@ def build():
             p_out = lad_dir * lad_r + lad_tan * (side * rail_w)
             p_in = lad_dir * (lad_r - 0.24) + lad_tan * (side * rail_w)
             _add_cyl(bm_iron, (p_out.x, p_out.y, bz), (p_in.x, p_in.y, bz), 0.014, 0.014, segs=6)
-    # 3 Curved ladder safety-cage hoops (upper section)
+    # 3 Curved ladder safety-cage hoops (upper section) + horizontal tie returns into ladder rails
     for cz in (2.35, 3.05, 3.72):
         cage_segs = 14
         cage_r = 0.30
@@ -219,6 +219,11 @@ def build():
             pts.append(Vector((cage_center.x + cage_r * math.cos(a), cage_center.y + cage_r * math.sin(a), cz)))
         for k in range(cage_segs):
             _add_cyl(bm_iron, pts[k], pts[k + 1], 0.011, 0.011, segs=6)
+        # Connect left and right hoop endpoints solidly into the ladder side rails
+        rail_l = lad_dir * lad_r - lad_tan * rail_w
+        rail_r = lad_dir * lad_r + lad_tan * rail_w
+        _add_cyl(bm_iron, (rail_l.x, rail_l.y, cz), pts[0], 0.011, 0.011, segs=6)
+        _add_cyl(bm_iron, (rail_r.x, rail_r.y, cz), pts[-1], 0.011, 0.011, segs=6)
     # 3 vertical cage straps tying hoops
     for a_off in (-0.75, 0.0, 0.75):
         a = lad_ang + a_off

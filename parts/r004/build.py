@@ -94,6 +94,15 @@ def _add_leaf_blade(bm, base_pt, az, elev, length, width, arch=0.55):
 def _add_evergreen_rosette(bm, center, radius, leaf_count, seed_idx):
     """Add a layered architectural boxwood/agave/rosemary botanical rosette made of crisp leaves."""
     cx, cy, cz = center
+    # Central woody stem/foliage core anchoring all leaf bases solidly into the rosette
+    _add_cyl(
+        bm,
+        (cx, cy, cz - 0.04),
+        (cx, cy, cz + radius * 0.24),
+        radius * 0.16,
+        radius * 0.06,
+        segs=8,
+    )
     golden = 2.39996323
     for k in range(leaf_count):
         frac = k / float(max(1, leaf_count - 1))
