@@ -30,13 +30,13 @@
       "files": {
         "build_py": {
           "path": "parts/r001/build.py",
-          "bytes": 15967,
-          "sha256": "16eeab2c695862edaa723b12c439439d7cdee061ed4ead37a6a57a89bc85cb37"
+          "bytes": 15961,
+          "sha256": "7e2f431f9a2f814d99589d4caafc46b0d14d4b77bd557e7aec4741ceb91b69e0"
         },
         "part_gltf": {
           "path": "parts/r001/part.gltf",
           "bytes": 1483149,
-          "sha256": "6c4a3ca12f0a07914a4b23fabfa19a009aeb037227bef84839a72eb0ff64f65d"
+          "sha256": "a5aa73774bec5a585e0470a4354c339cb85cd356e2c9dcc5a4f7fac7c6b8ccb5"
         },
         "part_json": {
           "path": "parts/r001/part.json",
@@ -108,13 +108,13 @@
       "files": {
         "build_py": {
           "path": "parts/r003/build.py",
-          "bytes": 11639,
-          "sha256": "34095b77cc41444b8dc65b00784d8d610296fc94c2a4f7590ca533967be27a6a"
+          "bytes": 11288,
+          "sha256": "94d4b619b2bf4977ff614fb0c6d516a0b3f2c4de19ea8a3b2fa9f69b10171287"
         },
         "part_gltf": {
           "path": "parts/r003/part.gltf",
-          "bytes": 1813434,
-          "sha256": "8b25b2b8c0d445eee83b2b5aed45cc4581f65a83eba4efd72930fbadb594c0e4"
+          "bytes": 1484167,
+          "sha256": "4d36a66c235a59801edcecd4a08e15921001384c87abd07e53dc483b78f191dd"
         },
         "part_json": {
           "path": "parts/r003/part.json",
@@ -219,13 +219,13 @@
       "files": {
         "build_py": {
           "path": "parts/r006/build.py",
-          "bytes": 11116,
-          "sha256": "dba8106d78bf921a7ea294f161461dae4eee2d45b19ee86f8bb2bb549dace909"
+          "bytes": 11295,
+          "sha256": "6b908cbe32837b1306e5c27bfaaf32b176f954bb3909b45f55b70d014bb66a96"
         },
         "part_gltf": {
           "path": "parts/r006/part.gltf",
-          "bytes": 1012031,
-          "sha256": "1499dd18940c380cc6e07476206de42fc89e699bd59744b3e44dd54b8b370275"
+          "bytes": 1013408,
+          "sha256": "2b8f8cf64dc3f492409a56f708a0761fd3204800f83e46b07fad0891552bb30c"
         },
         "part_json": {
           "path": "parts/r006/part.json",
@@ -648,13 +648,13 @@
       "files": {
         "build_py": {
           "path": "parts/r019/build.py",
-          "bytes": 7924,
-          "sha256": "7bccbc2b6d385a9224f47696f8cc55b5fa76b7e2178d81e2db9fb56205d71f0c"
+          "bytes": 7920,
+          "sha256": "4221d5a74bf5fb99110bf6d11eb2ad3276c036e617772ef0c84dd9c3400ba9f7"
         },
         "part_gltf": {
           "path": "parts/r019/part.gltf",
-          "bytes": 1400469,
-          "sha256": "bffb8b29d15a8d637a88c95acaf22e86eff717e0f317457cdef7b28a49e3be48"
+          "bytes": 1243817,
+          "sha256": "a49f8b042c004816af0d71f5f6cef38a91d677bb35f833998e322920f56d94af"
         },
         "part_json": {
           "path": "parts/r019/part.json",

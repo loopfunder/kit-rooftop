@@ -72,7 +72,7 @@ def _add_spiral_rib(bm, x0, x1, cz, radius, pitch=0.16, tube_r=0.009, segs_per_t
         ang = 2.0 * math.pi * turns * t
         pts.append(Vector((x, radius * math.cos(ang), cz + radius * math.sin(ang))))
     for i in range(steps):
-        _add_cyl(bm, pts[i], pts[i + 1], tube_r, tube_r, segs=6)
+        _add_cyl(bm, pts[i], pts[i + 1], tube_r, tube_r, segs=6, cap=False)
 
 
 def build():
@@ -136,7 +136,7 @@ def build():
         pts.append((bend_cx + bend_r * math.cos(ang), 0.0, bend_cz + bend_r * math.sin(ang)))
     for i in range(gore_steps):
         _add_cyl(bm_galv, pts[i], pts[i + 1], duct_r, duct_r, segs=24)
-        bmesh.ops.create_uvsphere(bm_galv, u_segments=20, v_segments=12, radius=duct_r, matrix=Matrix.Translation(pts[i]))
+        bmesh.ops.create_icosphere(bm_galv, subdivisions=2, radius=duct_r, matrix=Matrix.Translation(pts[i]))
 
     # Vertical drop into square galvanized roof curb (z = 0.13 .. 0.38)
     _add_cyl(bm_galv, (1.20, 0.0, 0.24), (1.20, 0.0, 0.39), duct_r, duct_r, segs=24)
@@ -154,7 +154,7 @@ def build():
             _add_cyl(bm_alu, (fx - 0.032, by, bz), (fx + 0.032, by, bz), 0.008, 0.008, segs=6)
     # Volume damper quadrant & lever handle on -Y duct side at x = -0.90
     _add_cyl(bm_alu, (-0.90, -duct_r + 0.01, duct_z), (-0.90, -duct_r - 0.04, duct_z), 0.055, 0.055, segs=14)
-    _add_box(bm_alu, (-0.84, -duct_r - 0.045, duct_z + 0.04), (0.14, 0.016, 0.024), rot_mat=Matrix.Rotation(math.radians(32.0), 4, "Y"), bevel=0.002)
+    _add_box(bm_alu, (-0.84, -duct_r - 0.045, duct_z + 0.04), (0.14, 0.016, 0.024), rot_mat=Matrix.Rotation(math.radians(32.0), 4, "Y"), bevel=0.0)
     # Rectangular airflow access door + latches at x = 0.02
     _add_box(bm_alu, (0.02, -duct_r - 0.012, duct_z), (0.28, 0.018, 0.18), bevel=0.004)
     _link_mesh("r019_aluminum_flange_hardware", bm_alu, "brushed_aluminum", uv_scale=1.9)

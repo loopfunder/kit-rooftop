@@ -170,7 +170,7 @@ def build():
         _add_box(bm_iron, (sx, -0.01, 1.33), (0.045, 0.14, 0.14), bevel=0.005)
     _add_cyl(bm_iron, (-0.17, -0.01, 1.32), (0.17, -0.01, 1.32), 0.018, 0.018, segs=12)
     # Elevation actuator strut behind dish
-    act_p0 = Vector((0.0, 0.10, 1.06))
+    act_p0 = Vector((0.0, 0.12, 1.04))
     act_p1 = dish_origin + dish_rot3 @ Vector((0.0, 0.24, -0.08))
     _add_cyl(bm_iron, act_p0, (act_p0 + act_p1) * 0.5, 0.022, 0.022, segs=12)
     _add_cyl(bm_iron, (act_p0 + act_p1) * 0.5, act_p1, 0.014, 0.014, segs=10)
@@ -179,7 +179,7 @@ def build():
     hub_back = dish_origin + dish_rot3 @ Vector((0.0, 0.0, -0.08))
     _add_cyl(bm_iron, dish_origin + dish_rot3 @ Vector((0.0, 0.0, -0.01)), hub_back, 0.14, 0.11, segs=20)
     for k in range(6):
-        a = (2.0 * math.pi * k) / 6.0
+        a = (2.0 * math.pi * k) / 6.0 + 0.12
         p_rib_end = dish_origin + dish_rot3 @ Vector((0.46 * math.cos(a), 0.46 * math.sin(a), 0.095))
         _add_cyl(bm_iron, hub_back, p_rib_end, 0.016, 0.012, segs=8)
 
@@ -215,11 +215,13 @@ def build():
     _add_box(bm_galv, (0.14, 0.08, 0.26), (0.14, 0.11, 0.18), bevel=0.006)
     p_c0 = lnb_focus + dish_rot3 @ Vector((0.025, -0.02, -0.03))
     p_c1 = boom_elbow + dish_rot3 @ Vector((0.025, -0.01, -0.01))
-    p_c2 = Vector((0.08, 0.05, 0.92))
+    p_c2 = Vector((0.08, 0.07, 0.92))
     p_c3 = Vector((0.14, 0.08, 0.35))
-    _add_cyl(bm_galv, p_c0, p_c1, 0.011, 0.011, segs=10)
-    _add_cyl(bm_galv, p_c1, p_c2, 0.011, 0.011, segs=10)
-    _add_cyl(bm_galv, p_c2, p_c3, 0.012, 0.012, segs=10)
+    _add_cyl(bm_galv, p_c0, p_c1, 0.011, 0.011, segs=10, cap=False)
+    _add_cyl(bm_galv, p_c1, p_c2, 0.011, 0.011, segs=10, cap=False)
+    _add_cyl(bm_galv, p_c2, p_c3, 0.012, 0.012, segs=10, cap=False)
+    for jp in (p_c0, p_c1, p_c2):
+        bmesh.ops.create_icosphere(bm_galv, subdivisions=1, radius=0.014, matrix=Matrix.Translation(jp))
     for cz in (0.48, 0.72, 0.92):
         _add_cyl(bm_galv, (0.0, 0.0, cz - 0.012), (0.0, 0.0, cz + 0.012), 0.084, 0.084, segs=16)
     _link_mesh("r006_galvanized_conduit", bm_galv, "galvanized_steel", uv_scale=1.8, smooth=True)

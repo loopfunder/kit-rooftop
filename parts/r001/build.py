@@ -124,7 +124,7 @@ def build():
         v0 = Vector(p0)
         v1 = Vector(p1)
         out_dir = Vector((p0[0], p0[1], 0.0)).normalized() * 0.035
-        _add_cyl(bm_iron, v0 + out_dir, v1 + out_dir * 0.8, 0.022, 0.022, segs=6)
+        _add_cyl(bm_iron, v0 + out_dir, v1 + out_dir, 0.022, 0.022, segs=6)
 
     # Perimeter tie-beams at mid-height & top + diagonal X-bracing on all 4 bays
     bay_pairs = [(0, 1), (1, 3), (3, 2), (2, 0)]
