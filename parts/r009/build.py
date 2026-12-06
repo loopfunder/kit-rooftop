@@ -154,7 +154,7 @@ def build():
     bm_glow = bmesh.new()
     for sx in (-1, 1):
         for sy in (-1, 1):
-            lx, ly = sx * (px - 0.112), sy * (py - 0.112)
+            lx, ly = sx * (px - 0.116), sy * (py - 0.116)
             _add_box(bm_glow, (lx, ly, 2.08), (0.048, 0.048, 0.19), rot_mat=Matrix.Rotation(math.radians(45.0), 4, "Z"), bevel=0.003)
     _link_mesh("r009_warm_underbeam_lights", bm_glow, "warm_lantern_glow", uv_scale=2.2)
 

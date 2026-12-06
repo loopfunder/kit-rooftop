@@ -197,13 +197,15 @@ def build():
 
     # 6. Brushed Aluminum Multi-Vane Whirlybird Turbine Ventilator Dome (z = 2.62 .. 3.06)
     bm_alu = bmesh.new()
-    # Neck ring & base rotor collar
+    # Neck ring, base rotor collar & central vertical rotor spindle connecting to top dome cap
     _add_cyl(bm_alu, (vx, vy, 2.62), (vx, vy, 2.68), 0.125, 0.145, segs=24)
+    _add_cyl(bm_alu, (vx, vy, 2.62), (vx, vy, 3.04), 0.024, 0.024, segs=16)
     # 16 curved pitched turbine airfoil vanes forming an onion dome
     num_vanes = 16
     for i in range(num_vanes):
         a0 = (2.0 * math.pi * i) / num_vanes
-        # Build each curved vane from 4 stacked tilted blades along dome arc
+        # Build each curved vane from 4 stacked tilted blades along dome arc + spine rib
+        vane_pts = []
         for step in range(4):
             t0 = step / 4.0
             t1 = (step + 1) / 4.0
@@ -214,7 +216,12 @@ def build():
             rot = Matrix.Rotation(ang + 0.55, 4, "Z") @ Matrix.Rotation(0.35 * (0.5 - tm), 4, "Y")
             px = vx + rad * math.cos(ang)
             py = vy + rad * math.sin(ang)
+            vane_pts.append((px, py, z_mid))
             _add_box(bm_alu, (px, py, z_mid), (0.048, 0.008, 0.092), rot_mat=rot, bevel=0.001)
+        for k in range(len(vane_pts) - 1):
+            _add_cyl(bm_alu, vane_pts[k], vane_pts[k + 1], 0.005, 0.005, segs=6)
+        _add_cyl(bm_alu, (vx + 0.135 * math.cos(a0), vy + 0.135 * math.sin(a0), 2.665), vane_pts[0], 0.005, 0.005, segs=6)
+        _add_cyl(bm_alu, vane_pts[-1], (vx + 0.125 * math.cos(a0 + 0.42), vy + 0.125 * math.sin(a0 + 0.42), 2.995), 0.005, 0.005, segs=6)
     # Top spinning dome cap & bearing finial
     _add_cyl(bm_alu, (vx, vy, 2.98), (vx, vy, 3.04), 0.135, 0.045, segs=24)
     _add_cyl(bm_alu, (vx, vy, 3.04), (vx, vy, 3.07), 0.045, 0.025, segs=16)

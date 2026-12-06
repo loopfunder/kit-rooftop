@@ -102,7 +102,7 @@ def build():
         for step_i in range(3):
             tx = side * (deck_half_x + (step_i + 0.5) * stair_dx)
             tz = deck_z - (step_i + 0.65) * stair_dz
-            _add_box(bm_galv, (tx, 0.0, tz), (0.21, walk_w, 0.032), bevel=0.004)
+            _add_box(bm_galv, (tx, 0.0, tz), (0.21, walk_w + 0.020, 0.032), bevel=0.004)
             # Traction ribs on tread
             for ry in (-0.26, 0.0, 0.26):
                 _add_box(bm_galv, (tx, ry, tz + 0.018), (0.14, 0.18, 0.006), bevel=0.001)

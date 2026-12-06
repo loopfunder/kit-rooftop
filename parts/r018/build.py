@@ -86,9 +86,9 @@ def build():
     # Upper projecting dentil brick course below coping (z = 1.18)
     for k in range(5):
         off = -0.24 + k * 0.12
-        for sy in (-0.375, 0.375):
+        for sy in (-0.365, 0.365):
             _add_box(bm_brick, (off, sy, 1.18), (0.065, 0.045, 0.08), bevel=0.004)
-        for sx in (-0.375, 0.375):
+        for sx in (-0.365, 0.365):
             _add_box(bm_brick, (sx, off, 1.18), (0.045, 0.065, 0.08), bevel=0.004)
     _link_mesh("r018_aged_brick_pier", bm_brick, "aged_red_brick", uv_scale=1.15)
 
@@ -98,7 +98,7 @@ def build():
     _add_box(bm_cu, (0.0, 0.0, 0.265), (0.81, 0.81, 0.05), bevel=0.004)
     # Tiered pyramidal copper lantern roof hood (z = 1.72 .. 1.94)
     _add_box(bm_cu, (0.0, 0.0, 1.725), (0.42, 0.42, 0.028), bevel=0.004)
-    _add_cyl(bm_cu, (0.0, 0.0, 1.74), (0.0, 0.0, 1.84), 0.26, 0.07, segs=4)
+    _add_cyl(bm_cu, (0.0, 0.0, 1.732), (0.0, 0.0, 1.84), 0.26, 0.07, segs=4)
     _add_cyl(bm_cu, (0.0, 0.0, 1.84), (0.0, 0.0, 1.88), 0.065, 0.050, segs=12)
     _add_cyl(bm_cu, (0.0, 0.0, 1.88), (0.0, 0.0, 1.95), 0.024, 0.005, segs=12)
     _link_mesh("r018_copper_flashing_hood", bm_cu, "oxidized_copper", uv_scale=1.5)
@@ -110,8 +110,9 @@ def build():
     for sx in (-0.145, 0.145):
         for sy in (-0.145, 0.145):
             _add_cyl(bm_iron, (sx, sy, 1.445), (sx, sy, 1.475), 0.010, 0.010, segs=6)
-    # Tapered pedestal neck & lower gallery frame
+    # Tapered pedestal neck & lower gallery frame + internal lantern socket stem
     _add_box(bm_iron, (0.0, 0.0, 1.47), (0.28, 0.28, 0.045), bevel=0.006)
+    _add_cyl(bm_iron, (0.0, 0.0, 1.47), (0.0, 0.0, 1.53), 0.028, 0.028, segs=12)
     # 4 splayed corner mullions from gallery (0.125) to hood (0.165)
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):

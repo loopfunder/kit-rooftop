@@ -125,7 +125,7 @@ def build():
     for sx in (-1.0, 1.0):
         _add_cyl(bm_iron, (0.0, 0.0, 2.08), (sx * 0.27, 0.0, 2.33), 0.014, 0.014, segs=10)
         # Tension guy eyelet rings at cross-arm tips
-        _add_torus_ring(bm_iron, (sx * 0.31, 0.0, 2.28), 0.026, 0.008, maj_segs=18, min_segs=8, axis="Y")
+        _add_torus_ring(bm_iron, (sx * 0.31, 0.0, 2.292), 0.026, 0.008, maj_segs=18, min_segs=8, axis="Y")
         # Decorative scrolled finial tip
         _add_cyl(bm_iron, (sx * 0.34, 0.0, 2.34), (sx * 0.37, 0.0, 2.34), 0.022, 0.006, segs=10)
 
@@ -142,9 +142,10 @@ def build():
         ca, sa = math.cos(a), math.sin(a)
         _add_cyl(bm_iron, (0.125 * ca, 0.125 * sa, 2.50), (0.142 * ca, 0.142 * sa, 2.63), 0.008, 0.008, segs=8)
         _add_cyl(bm_iron, (0.142 * ca, 0.142 * sa, 2.63), (0.115 * ca, 0.115 * sa, 2.75), 0.008, 0.008, segs=8)
-    # Lantern conical weather cap & finial spire
+    # Lantern conical weather cap, finial spire & internal pendant socket stem
     _add_cyl(bm_iron, (0.0, 0.0, 2.74), (0.0, 0.0, 2.83), 0.155, 0.045, segs=24)
     _add_cyl(bm_iron, (0.0, 0.0, 2.83), (0.0, 0.0, 2.90), 0.028, 0.006, segs=14)
+    _add_cyl(bm_iron, (0.0, 0.0, 2.685), (0.0, 0.0, 2.755), 0.022, 0.022, segs=12)
     _link_mesh("r007_iron_stanchion_post", bm_iron, "cast_iron_dark", uv_scale=1.5)
 
     # 3. Brushed Aluminum Weatherproof Junction Box, Conduit Glands & Reflector Ring
