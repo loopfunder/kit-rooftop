@@ -24,7 +24,7 @@
         "z": 0,
         "yaw_deg": 18
       },
-      "handle": "neon-seed",
+      "handle": "~rooftop-kit-smith",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
@@ -35,13 +35,13 @@
         },
         "part_gltf": {
           "path": "parts/r001/part.gltf",
-          "bytes": 1473997,
-          "sha256": "e97f4ff8ffac98abd9ca87f6b7d757567a91ec80e75da79766580213305bfe58"
+          "bytes": 1472973,
+          "sha256": "5dacf3c8a2dc8608291e539301557be579e87912b48d64a30cf3ad024ebe87b4"
         },
         "part_json": {
           "path": "parts/r001/part.json",
-          "bytes": 142,
-          "sha256": "d0139888bb9e639bba89046a631c52e628dfa3c44b8095aaddbbcddf25d7ebcc"
+          "bytes": 151,
+          "sha256": "9816a7f3ff846019343c8a3811576aa338255007a2a2dfa8a1a4f1ce13e250ba"
         }
       }
     },
@@ -63,7 +63,7 @@
         "z": 0,
         "yaw_deg": 8
       },
-      "handle": "neon-seed",
+      "handle": "~rooftop-kit-smith",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
@@ -75,12 +75,12 @@
         "part_gltf": {
           "path": "parts/r002/part.gltf",
           "bytes": 1644904,
-          "sha256": "f830e326e8109d7d47f567be69d84327f9e01dd4eaca696130a4a634efd7f070"
+          "sha256": "daa08e966d7c3ff86770024baa7293ddc737ea319bce9446823ba1efce365515"
         },
         "part_json": {
           "path": "parts/r002/part.json",
-          "bytes": 146,
-          "sha256": "b767d04c8f9d6d4b50f19dadd29f1f9b690340291991ce26156f90e6976de981"
+          "bytes": 155,
+          "sha256": "1471c6b6a23569dc0a875b32e4484eefbc81fba63728b90b4d45d7a2f6870fd6"
         }
       }
     },
@@ -102,7 +102,7 @@
         "z": 0,
         "yaw_deg": 5
       },
-      "handle": "neon-seed",
+      "handle": "~rooftop-kit-smith",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
@@ -114,12 +114,12 @@
         "part_gltf": {
           "path": "parts/r003/part.gltf",
           "bytes": 1673173,
-          "sha256": "9ebc7f4a5b52bcc54e8c7aa3a0e947cd36b921f2e13d3cc8176b0eca31d108b2"
+          "sha256": "607ffa933b268fa7df2f429b9b8b24755582a98af7ae05fe2ec3cb0181d2918d"
         },
         "part_json": {
           "path": "parts/r003/part.json",
-          "bytes": 145,
-          "sha256": "a0222da09b3881f434c6e35f3cac78beb56fc06dcc412a0b565585a1bf69a129"
+          "bytes": 154,
+          "sha256": "7de629e98de55eec25637ef0f578ccb172946f3b5a51d3699e33ed7ce8f054db"
         }
       }
     },
@@ -141,7 +141,7 @@
         "z": 0,
         "yaw_deg": -22
       },
-      "handle": "neon-seed",
+      "handle": "~rooftop-kit-smith",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
@@ -153,12 +153,12 @@
         "part_gltf": {
           "path": "parts/r004/part.gltf",
           "bytes": 1591349,
-          "sha256": "09d88f8c3ae2077401b1a4e704cf7dcd0471304741d9456fcf7be8c90bb4e445"
+          "sha256": "b9d33e11c51f42b9b944c6ffa2d2310def51a654ba884bfee5344601949fe2f0"
         },
         "part_json": {
           "path": "parts/r004/part.json",
-          "bytes": 147,
-          "sha256": "03a1c5ac51e36ff9d81863763486c20f241a5a78cb8994881da1e148f6de22bf"
+          "bytes": 156,
+          "sha256": "82db72e993c9b58f9ef56041d11ac3aa366e2cb5d3ae8fa63dbb00d178c56ddd"
         }
       }
     },
@@ -180,7 +180,7 @@
         "z": 0,
         "yaw_deg": -12
       },
-      "handle": "neon-seed",
+      "handle": "~rooftop-kit-smith",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
@@ -192,12 +192,12 @@
         "part_gltf": {
           "path": "parts/r005/part.gltf",
           "bytes": 1706357,
-          "sha256": "fe581bc1a399aada5d0251fb67c6969d9c240e60a9ca7ca4f64eb8e0022974a1"
+          "sha256": "efc019f682a56791e64da99c1d7bcf321c5884ce7e6ca10506b3655efdf8ad80"
         },
         "part_json": {
           "path": "parts/r005/part.json",
-          "bytes": 149,
-          "sha256": "41c6f5ec9508fda68b56a8c01bd73a429c6b6a132c46c450470cef9a3ab801fa"
+          "bytes": 158,
+          "sha256": "5d8c8afda110ae1555de1672810c8d37d312d8fe75eefa85b8f2e72b1eae2c18"
         }
       }
     },
