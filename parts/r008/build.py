@@ -93,14 +93,14 @@ def build():
         # Angled backrest side stringer bar
         _add_box(bm_iron, (sx * 0.90, 0.33, 0.57), (0.028, 0.62, 0.042), rot_mat=rot_back, bevel=0.004)
 
-    # Cross-stretchers joining left and right frames
+    # Cross-stretchers joining left and right frames & stringers
     _add_box(bm_iron, (0.0, -0.35, 0.12), (0.72, 0.032, 0.032), bevel=0.004)
     _add_box(bm_iron, (0.0, 0.25, 0.12), (0.72, 0.032, 0.032), bevel=0.004)
-    _add_box(bm_iron, (0.0, 0.22, 0.34), (0.68, 0.030, 0.030), bevel=0.004)
-    # Reclining ratchet notched brace bar behind backrest
-    _add_cyl(bm_iron, (-0.30, 0.42, 0.05), (-0.30, 0.36, 0.48), 0.011, 0.011, segs=8)
-    _add_cyl(bm_iron, (0.30, 0.42, 0.05), (0.30, 0.36, 0.48), 0.011, 0.011, segs=8)
-    _add_cyl(bm_iron, (-0.31, 0.36, 0.48), (0.31, 0.36, 0.48), 0.012, 0.012, segs=10)
+    _add_box(bm_iron, (0.0, 0.22, 0.34), (0.72, 0.030, 0.030), bevel=0.004)
+    # Reclining ratchet notched brace bar behind backrest (anchored to sled runners & backrest stringers)
+    _add_cyl(bm_iron, (-0.36, 0.42, 0.044), (-0.324, 0.292, 0.48), 0.011, 0.011, segs=8)
+    _add_cyl(bm_iron, (0.36, 0.42, 0.044), (0.324, 0.292, 0.48), 0.011, 0.011, segs=8)
+    _add_cyl(bm_iron, (-0.335, 0.292, 0.48), (0.335, 0.292, 0.48), 0.012, 0.012, segs=10)
     _link_mesh("r008_iron_sled_frame", bm_iron, "cast_iron_dark", uv_scale=1.5)
 
     # 3. Weathered Cedar Contoured Seat Slats, Backrest Slats & Wide Armrests
@@ -134,16 +134,21 @@ def build():
     bm_alu = bmesh.new()
     for i in range(7):
         off = -0.27 + i * 0.088
-        p = seat_center + seat_fwd * off + seat_up * 0.013
+        drop = -0.024 if i == 0 else (-0.008 if i == 1 else 0.0)
+        slat_rot3 = (rot_seat @ (Matrix.Rotation(math.radians(-18.0), 4, "X") if i == 0 else Matrix.Identity(4))).to_3x3()
+        p = seat_center + seat_fwd * off + seat_up * drop
+        bolt_n = slat_rot3 @ Vector((0.0, 0.0, 1.0))
+        p_b0 = p + bolt_n * 0.008
+        p_b1 = p + bolt_n * 0.020
         for sx in (-0.30, 0.30):
-            _add_cyl(bm_alu, p + Vector((sx, 0.0, 0.0)), p + Vector((sx, 0.0, 0.010)), 0.009, 0.007, segs=8)
+            _add_cyl(bm_alu, p_b0 + Vector((sx, 0.0, 0.0)), p_b1 + Vector((sx, 0.0, 0.0)), 0.009, 0.007, segs=8)
     for i in range(8):
         off = -0.24 + i * 0.074
         p = back_center + back_up_dir * off - back_norm * 0.031
         for sx in (-0.29, 0.29):
             _add_cyl(bm_alu, p + Vector((sx, 0.0, 0.0)), p + Vector((sx, -0.010, 0.004)), 0.008, 0.006, segs=8)
     for sx in (-0.385, 0.385):
-        _add_cyl(bm_alu, (sx, 0.25, 0.28), (sx * 0.88, 0.25, 0.28), 0.012, 0.012, segs=10)
+        _add_cyl(bm_alu, (sx, 0.25, 0.28), (sx * 0.82, 0.25, 0.28), 0.012, 0.012, segs=10)
     _link_mesh("r008_aluminum_fasteners", bm_alu, "brushed_aluminum", uv_scale=2.0)
 
     # 5. Oxidized Copper Armrest Tip Caps

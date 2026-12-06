@@ -117,13 +117,13 @@ def build():
     ]
     _add_revolved_profile(bm_alu, cowl_profile, segs=40)
 
-    # Recessed top spun aluminum louver cap (z = 0.92 .. 0.99)
+    # Recessed top spun aluminum louver cap (z = 0.925 .. 0.99, seated solidly onto cowl top rim)
     cap_profile = [
         (0.02, 0.99),
         (0.18, 0.98),
         (0.23, 0.95),
-        (0.22, 0.93),
-        (0.02, 0.95),
+        (0.21, 0.925),
+        (0.02, 0.935),
     ]
     _add_revolved_profile(bm_alu, cap_profile, segs=32)
 
@@ -137,11 +137,11 @@ def build():
     ]
     _add_revolved_profile(bm_alu, apron_profile, segs=36)
 
-    # 20 vertical bird-screen guard bars around perimeter between apron and mushroom skirt
+    # 20 vertical bird-screen guard bars around perimeter anchored between apron and cowl rim
     for k in range(20):
         a = (2.0 * math.pi * k) / 20.0
         ca, sa = math.cos(a), math.sin(a)
-        _add_cyl(bm_alu, (0.43 * ca, 0.43 * sa, 0.56), (0.47 * ca, 0.47 * sa, 0.64), 0.006, 0.006, segs=6)
+        _add_cyl(bm_alu, (0.43 * ca, 0.43 * sa, 0.56), (0.505 * ca, 0.505 * sa, 0.66), 0.006, 0.006, segs=6)
     # 10 radial backward-inclined centrifugal impeller blades inside intake gap
     for k in range(10):
         a = (2.0 * math.pi * k) / 10.0
@@ -158,11 +158,11 @@ def build():
     _add_cyl(bm_iron, (0.0, 0.0, 0.56), (0.0, 0.0, 0.88), 0.11, 0.10, segs=20)
     for fz in (0.64, 0.68, 0.72, 0.76):
         _add_cyl(bm_iron, (0.0, 0.0, fz), (0.0, 0.0, fz + 0.010), 0.128, 0.128, segs=20)
-    # 4 heavy cast-iron cowl support struts
+    # 4 heavy cast-iron cowl support struts anchored from apron into cowl wall
     for k in range(4):
         a = k * math.pi * 0.5 + math.radians(45.0)
         ca, sa = math.cos(a), math.sin(a)
-        _add_cyl(bm_iron, (0.29 * ca, 0.29 * sa, 0.56), (0.36 * ca, 0.36 * sa, 0.82), 0.015, 0.015, segs=8)
+        _add_cyl(bm_iron, (0.32 * ca, 0.32 * sa, 0.56), (0.395 * ca, 0.395 * sa, 0.85), 0.015, 0.015, segs=8)
     # Curb mounting perimeter anchor bolts
     for i in range(4):
         off = -0.33 + i * 0.22

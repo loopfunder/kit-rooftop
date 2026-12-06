@@ -189,12 +189,12 @@ def build():
     bm_alu = bmesh.new()
     _add_parabolic_dish(bm_alu, dish_origin, dish_rot3, dish_r=0.58, focal_len=0.42, thick=0.018, rings=14, segs=40)
 
-    # 24 perforated/riveted rim stiffening gusset tabs around dish perimeter
-    rim_z = (0.58 * 0.58) / (4.0 * 0.42) - 0.012
+    # 24 perforated/riveted rim stiffening gusset tabs embedded around dish perimeter (r = 0.54)
+    rim_z = (0.54 * 0.54) / (4.0 * 0.42) - 0.006
     for k in range(24):
         a = (2.0 * math.pi * k) / 24.0
         p_stud = dish_origin + dish_rot3 @ Vector((0.54 * math.cos(a), 0.54 * math.sin(a), rim_z))
-        p_stud_up = dish_origin + dish_rot3 @ Vector((0.54 * math.cos(a), 0.54 * math.sin(a), rim_z + 0.020))
+        p_stud_up = dish_origin + dish_rot3 @ Vector((0.54 * math.cos(a), 0.54 * math.sin(a), rim_z + 0.016))
         _add_cyl(bm_alu, p_stud, p_stud_up, 0.012, 0.010, segs=8)
 
     # Lower cantilevered LNB feed boom arm + twin upper side stabilizer struts

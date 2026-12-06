@@ -99,48 +99,51 @@ def build():
         # Tapered curved-feel two-segment leg strut
         _add_cyl(bm_iron, (0.42 * ca, 0.42 * sa, 0.025), (0.24 * ca, 0.24 * sa, 0.12), 0.024, 0.032, segs=10)
         _add_cyl(bm_iron, (0.24 * ca, 0.24 * sa, 0.12), (0.07 * ca, 0.07 * sa, 0.20), 0.032, 0.038, segs=10)
-        # Under-table spider mounting arm
-        _add_box(bm_iron, (0.24 * ca, 0.24 * sa, 0.705), (0.44, 0.036, 0.032), rot_mat=rot_z, bevel=0.004)
+        # Under-table spider mounting arm (reaches out to perimeter apron & overlaps tabletop underside)
+        _add_box(bm_iron, (0.28 * ca, 0.28 * sa, 0.716), (0.56, 0.036, 0.036), rot_mat=rot_z, bevel=0.004)
 
-    # Fluted central pedestal column (z = 0.055 .. 0.71)
+    # Fluted central pedestal column (z = 0.055 .. 0.715, overlapping spider hub)
     _add_cyl(bm_iron, (0.0, 0.0, 0.055), (0.0, 0.0, 0.22), 0.10, 0.082, segs=20)
-    _add_cyl(bm_iron, (0.0, 0.0, 0.22), (0.0, 0.0, 0.68), 0.064, 0.056, segs=20)
+    _add_cyl(bm_iron, (0.0, 0.0, 0.22), (0.0, 0.0, 0.715), 0.064, 0.056, segs=20)
     for k in range(10):
         a = (2.0 * math.pi * k) / 10.0
         _add_cyl(bm_iron, (0.064 * math.cos(a), 0.064 * math.sin(a), 0.24), (0.057 * math.cos(a), 0.057 * math.sin(a), 0.65), 0.009, 0.008, segs=6)
-    for cz, rm in ((0.22, 0.088), (0.44, 0.068), (0.67, 0.078)):
+    for cz, rm in ((0.22, 0.088), (0.44, 0.068), (0.67, 0.066)):
         _add_torus_ring(bm_iron, (0.0, 0.0, cz), rm, 0.014, maj_segs=24, min_segs=10)
-    # Spider hub plate
-    _add_box(bm_iron, (0.0, 0.0, 0.70), (0.24, 0.24, 0.035), bevel=0.005)
-    # Perimeter under-frame steel apron rails
-    for sy in (-0.43, 0.43):
-        _add_box(bm_iron, (0.0, sy, 0.705), (0.90, 0.030, 0.028), bevel=0.003)
-    for sx in (-0.43, 0.43):
-        _add_box(bm_iron, (sx, 0.0, 0.705), (0.030, 0.84, 0.028), bevel=0.003)
+    # Spider hub plate (overlaps column top and tabletop underside)
+    _add_box(bm_iron, (0.0, 0.0, 0.712), (0.24, 0.24, 0.040), bevel=0.005)
+    # Perimeter under-frame steel apron rails (overlapping outer cedar frame underside)
+    for sy in (-0.44, 0.44):
+        _add_box(bm_iron, (0.0, sy, 0.716), (0.91, 0.032, 0.036), bevel=0.003)
+    for sx in (-0.44, 0.44):
+        _add_box(bm_iron, (sx, 0.0, 0.716), (0.032, 0.85, 0.036), bevel=0.003)
+    # Two underside cast-iron battens bridging all 7 slats solidly to the outer frame
+    for by in (-0.26, 0.26):
+        _add_box(bm_iron, (0.0, by, 0.722), (0.94, 0.042, 0.024), bevel=0.003)
     _link_mesh("r015_iron_pedestal_spider", bm_iron, "cast_iron_dark", uv_scale=1.5)
 
-    # 3. Weathered Cedar Square Plank Tabletop (1.04 x 1.04m, z = 0.72 .. 0.78)
+    # 3. Weathered Cedar Square Plank Tabletop (1.04 x 1.04m, z = 0.724 .. 0.776)
     bm_cedar = bmesh.new()
     # Mitered outer picture-frame apron slats
     _add_box(bm_cedar, (0.0, -0.475, 0.750), (1.04, 0.09, 0.052), bevel=0.006)
     _add_box(bm_cedar, (0.0, 0.475, 0.750), (1.04, 0.09, 0.052), bevel=0.006)
     _add_box(bm_cedar, (-0.475, 0.0, 0.750), (0.09, 0.84, 0.052), bevel=0.006)
     _add_box(bm_cedar, (0.475, 0.0, 0.750), (0.09, 0.84, 0.052), bevel=0.006)
-    # 7 Inner weathered cedar slats with drainage gaps
+    # 7 Inner weathered cedar slats with drainage gaps (rest solidly on underside battens)
     for i in range(7):
         sx = -0.36 + i * 0.12
         if i == 3:
-            # Split middle slat around center umbrella grommet
-            _add_box(bm_cedar, (sx, -0.23, 0.752), (0.104, 0.36, 0.044), bevel=0.005)
-            _add_box(bm_cedar, (sx, 0.23, 0.752), (0.104, 0.36, 0.044), bevel=0.005)
+            # Split middle slat around center umbrella grommet (anchored into grommet collar)
+            _add_box(bm_cedar, (sx, -0.225, 0.752), (0.104, 0.37, 0.044), bevel=0.005)
+            _add_box(bm_cedar, (sx, 0.225, 0.752), (0.104, 0.37, 0.044), bevel=0.005)
         else:
             _add_box(bm_cedar, (sx, 0.0, 0.752), (0.104, 0.82, 0.044), bevel=0.005)
     _link_mesh("r015_cedar_plank_top", bm_cedar, "weathered_cedar", uv_scale=1.15)
 
     # 4. Oxidized Copper Center Umbrella Grommet & Corner Splines
     bm_cu = bmesh.new()
-    _add_cyl(bm_cu, (0.0, 0.0, 0.725), (0.0, 0.0, 0.780), 0.042, 0.042, segs=20)
-    _add_cyl(bm_cu, (0.0, 0.0, 0.778), (0.0, 0.0, 0.786), 0.054, 0.050, segs=20)
+    _add_cyl(bm_cu, (0.0, 0.0, 0.720), (0.0, 0.0, 0.780), 0.045, 0.045, segs=20)
+    _add_cyl(bm_cu, (0.0, 0.0, 0.776), (0.0, 0.0, 0.786), 0.054, 0.050, segs=20)
     for sx in (-0.475, 0.475):
         for sy in (-0.475, 0.475):
             _add_box(bm_cu, (sx, sy, 0.777), (0.055, 0.055, 0.008), rot_mat=Matrix.Rotation(math.radians(45.0), 4, "Z"), bevel=0.002)
@@ -148,13 +151,13 @@ def build():
 
     # 5. Brushed Aluminum Under-Table Corner Brackets & Bolts
     bm_alu = bmesh.new()
-    for sx in (-0.40, 0.40):
-        for sy in (-0.40, 0.40):
-            _add_box(bm_alu, (sx, sy, 0.715), (0.065, 0.065, 0.016), bevel=0.002)
-            _add_cyl(bm_alu, (sx, sy, 0.700), (sx, sy, 0.720), 0.009, 0.009, segs=6)
+    for sx in (-0.42, 0.42):
+        for sy in (-0.42, 0.42):
+            _add_box(bm_alu, (sx, sy, 0.722), (0.075, 0.075, 0.024), bevel=0.002)
+            _add_cyl(bm_alu, (sx, sy, 0.702), (sx, sy, 0.736), 0.009, 0.009, segs=6)
     for k in range(4):
         a = k * math.pi * 0.5 + math.radians(45.0)
-        _add_cyl(bm_alu, (0.34 * math.cos(a), 0.34 * math.sin(a), 0.688), (0.34 * math.cos(a), 0.34 * math.sin(a), 0.712), 0.009, 0.009, segs=6)
+        _add_cyl(bm_alu, (0.34 * math.cos(a), 0.34 * math.sin(a), 0.694), (0.34 * math.cos(a), 0.34 * math.sin(a), 0.736), 0.009, 0.009, segs=6)
     _link_mesh("r015_aluminum_fasteners", bm_alu, "brushed_aluminum", uv_scale=2.2)
 
 

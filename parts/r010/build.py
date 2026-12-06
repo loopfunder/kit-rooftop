@@ -123,9 +123,11 @@ def build():
         p_top = lid_pt(sx, 0.05, 0.01)
         _add_cyl(bm_iron, p_base, (p_base + p_top) * 0.55, 0.028, 0.028, segs=14)
         _add_cyl(bm_iron, (p_base + p_top) * 0.55, p_top, 0.016, 0.016, segs=10)
-        # Latch hold-open arm on left
+        # Latch hold-open arm anchored solidly from left curb wall to underside of tilted lid
         if sx < 0:
-            _add_box(bm_iron, (sx + 0.04, -0.18, 0.40), (0.016, 0.38, 0.024), rot_mat=Matrix.Rotation(math.radians(-42.0), 4, "X"), bevel=0.002)
+            p_arm_bot = Vector((-0.445, -0.02, 0.32))
+            p_arm_top = lid_pt(-0.42, -0.25, 0.035)
+            _add_cyl(bm_iron, p_arm_bot, p_arm_top, 0.011, 0.011, segs=8)
 
     # Exterior padlock latch hasp & staple at front (-Y)
     _add_box(bm_iron, (0.0, -0.55, 0.32), (0.12, 0.03, 0.10), bevel=0.004)

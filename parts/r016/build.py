@@ -145,13 +145,21 @@ def build():
         for ls in (-1.0, 1.0):
             lp = p_neck + dir_v * 0.025 + perp * (ls * 0.082)
             _add_box(bm_cu, lp, (0.024, 0.024, 0.024), bevel=0.003)
-        # Hanging retaining chain loop from cap tip down to manifold collar
+        # Hanging retaining tether loop from cap tip down to manifold collar (continuous connected segments)
         p_hook = Vector((sx * 0.10, -0.05, 0.56))
-        for ci in range(7):
-            t = (ci + 0.5) / 7.0
+        p_cap_lug = p_cap - dir_v * 0.010
+        _add_cyl(bm_cu, p_cap - dir_v * 0.018, p_cap + dir_v * 0.012, 0.010, 0.008, segs=8)
+        _add_box(bm_cu, p_hook, (0.022, 0.022, 0.022), bevel=0.002)
+        n_segs = 10
+        pts = []
+        for ci in range(n_segs + 1):
+            t = ci / n_segs
             sag = -0.09 * math.sin(t * math.pi)
-            cp = p_cap.lerp(p_hook, t) + Vector((0.0, -0.02, sag))
-            _add_box(bm_cu, cp, (0.014, 0.014, 0.024), rot_mat=Matrix.Rotation(ci * 0.7, 4, "Z"), bevel=0.002)
+            y_bow = -0.025 * math.sin(t * math.pi)
+            pts.append(p_cap_lug.lerp(p_hook, t) + Vector((0.0, y_bow, sag)))
+        for ci in range(n_segs):
+            seg_dir = (pts[ci + 1] - pts[ci]).normalized()
+            _add_cyl(bm_cu, pts[ci] - seg_dir * 0.003, pts[ci + 1] + seg_dir * 0.003, 0.0055, 0.0055, segs=8)
     # Valve stem nut at very top
     _add_cyl(bm_cu, (0.0, 0.0, 1.17), (0.0, 0.0, 1.215), 0.022, 0.020, segs=6)
     _link_mesh("r016_copper_hose_caps", bm_cu, "oxidized_copper", uv_scale=2.0, smooth=True)
