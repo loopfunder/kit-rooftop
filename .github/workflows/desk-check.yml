@@ -14,7 +14,7 @@ permissions: {}
 jobs:
   desk-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout base (trusted tools and specs)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -58,12 +58,9 @@ jobs:
                   rel_dir = dp.relative_to(root)
                   for name in sorted(dirnames):
                       p = dp / name
-                      rel = (rel_dir / name).as_posix()
-                      st = os.lstat(p)
                       if os.path.islink(p):
+                          rel = (rel_dir / name).as_posix()
                           out[rel] = ("symlink", os.readlink(p))
-                      else:
-                          out[rel] = ("dir", None)
                   for name in sorted(filenames):
                       p = dp / name
                       rel = (rel_dir / name).as_posix()
@@ -140,3 +137,87 @@ jobs:
             -e "DESK_SUBMISSION_DIR=/work/submission/${SLOT}" \
             kit-rooftop-desk-check:base \
             node /work/base/tools/desk-check/sandbox-entry.mjs "/work/submission/${SLOT}"
+
+      - name: Cache Blender 5.3.0 for isolated Tier 2 rebuild
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-5.3.0-linux-x64
+          key: blender-linux-x64-5.3.0-dacb8264197a
+
+      - name: Ensure pinned Blender 5.3.0 binary is present
+        shell: bash
+        run: |
+          set -euo pipefail
+          BLENDER_DIR="/tmp/blender-5.3.0-linux-x64"
+          BLENDER_BIN="$BLENDER_DIR/blender"
+          BLENDER_URL="https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz"
+          BLENDER_SHA="dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05"
+          if [ ! -x "$BLENDER_BIN" ]; then
+            curl -fsSL --retry 2 --max-time 180 "$BLENDER_URL" -o /tmp/blender.tar.xz
+            echo "$BLENDER_SHA  /tmp/blender.tar.xz" | sha256sum -c -
+            tar -xf /tmp/blender.tar.xz -C /tmp
+            rm -f /tmp/blender.tar.xz
+          fi
+
+      - name: Run Tier 2 isolated Blender rebuild (network-free, read-only rootfs)
+        shell: bash
+        env:
+          SLOT: ${{ steps.slot.outputs.slot }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${SLOT}" =~ ^r[0-9]{3}$ ]]; then
+            echo "Invalid slot '${SLOT}'" >&2
+            exit 1
+          fi
+          OUT_DIR="${RUNNER_TEMP}/rebuilt-${SLOT}"
+          rm -rf "${OUT_DIR}"
+          mkdir -p "${OUT_DIR}"
+          chmod 777 "${OUT_DIR}"
+          timeout 180 docker run --rm \
+            --network=none \
+            --read-only \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --user 65532:65532 \
+            --memory=2g \
+            --cpus=2 \
+            --pids-limit=128 \
+            --tmpfs /tmp:size=256m \
+            -e HOME=/tmp \
+            -e TMPDIR=/tmp \
+            -v "/tmp/blender-5.3.0-linux-x64:/opt/blender:ro" \
+            -v "${GITHUB_WORKSPACE}/base:/work/base:ro" \
+            -v "${GITHUB_WORKSPACE}/pr/parts/${SLOT}:/work/submission/${SLOT}:ro" \
+            -v "${OUT_DIR}:/work/out:rw" \
+            kit-rooftop-desk-check:base \
+            /opt/blender/blender --background --factory-startup --disable-autoexec --offline-mode \
+              --python-exit-code 1 --python /work/base/tools/build_part.py -- \
+              "/work/submission/${SLOT}" --out /work/out/rebuilt.gltf
+
+      - name: Run Tier 3 deterministic rebuild comparator (no Blender launch)
+        shell: bash
+        env:
+          SLOT: ${{ steps.slot.outputs.slot }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${SLOT}" =~ ^r[0-9]{3}$ ]]; then
+            echo "Invalid slot '${SLOT}'" >&2
+            exit 1
+          fi
+          OUT_DIR="${RUNNER_TEMP}/rebuilt-${SLOT}"
+          timeout 60 docker run --rm \
+            --network=none \
+            --read-only \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --user 65532:65532 \
+            --memory=1g \
+            --cpus=2 \
+            --pids-limit=64 \
+            --tmpfs /tmp:size=64m \
+            -v "${GITHUB_WORKSPACE}/base:/work/base:ro" \
+            -v "${GITHUB_WORKSPACE}/pr/parts/${SLOT}:/work/submission/${SLOT}:ro" \
+            -v "${OUT_DIR}:/work/rebuilt:ro" \
+            kit-rooftop-desk-check:base \
+            python3 /work/base/tools/desk-check/rebuild-compare.py \
+              "/work/submission/${SLOT}" --rebuilt /work/rebuilt/rebuilt.gltf --json
