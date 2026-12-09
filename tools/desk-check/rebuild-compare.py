@@ -36,6 +36,7 @@ import base64
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -1007,6 +1008,10 @@ def _emit_and_exit(verdict: dict, json_mode: bool):
 
 
 def _find_blender() -> tuple[str, str]:
+    env_bin = os.environ.get("BLENDER_BIN")
+    if env_bin and Path(env_bin).is_file():
+        resolved = Path(env_bin).resolve()
+        return str(resolved), str(resolved.parent)
     found = shutil.which("blender")
     if found:
         resolved = Path(found).resolve()

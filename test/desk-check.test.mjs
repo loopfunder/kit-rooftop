@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
@@ -153,5 +153,44 @@ test('Rebuild-and-compare catches tampered part.gltf geometry forgery', () => {
     assert.ok(parsed.errors.some((e) => e.includes('Hausdorff') || e.includes('Bounding box')));
   } finally {
     rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test('desk-check.yml snapshot() accepts a brand-new slot directory and rejects symlinks/top-level edits', () => {
+  const wf = readFileSync(join(ROOT, '.github/workflows/desk-check.yml'), 'utf8');
+  const m = wf.match(/python3 - <<'PY'\n([\s\S]*?)\n\s+PY/);
+  assert.ok(m, 'Could not find embedded Python slot derivation script in desk-check.yml');
+  const rawLines = m[1].split('\n');
+  const indent = rawLines.find((l) => l.trim()).match(/^ */)[0].length;
+  const pyScript = rawLines.map((l) => l.slice(indent)).join('\n');
+
+  const tmp = mkdtempSync(join(tmpdir(), 'kit-rooftop-wf-snap-'));
+  try {
+    mkdirSync(join(tmp, 'base/parts/r001'), { recursive: true });
+    writeFileSync(join(tmp, 'base/parts/r001/part.json'), '{}');
+    cpSync(join(tmp, 'base/parts'), join(tmp, 'pr/parts'), { recursive: true });
+
+    // Brand-new slot directory r021 must succeed
+    mkdirSync(join(tmp, 'pr/parts/r021'), { recursive: true });
+    writeFileSync(join(tmp, 'pr/parts/r021/build.py'), 'def build(): pass\n');
+    writeFileSync(join(tmp, 'pr/parts/r021/part.gltf'), '{}');
+    writeFileSync(join(tmp, 'pr/parts/r021/part.json'), '{}');
+    const ok = spawnSync('python3', ['-c', pyScript], { cwd: tmp, encoding: 'utf8' });
+    assert.equal(ok.status, 0, `Expected new slot r021 to pass, stderr=${ok.stderr}`);
+    assert.equal(ok.stdout.trim(), 'r021');
+
+    // Symlink slot directory must be rejected
+    rmSync(join(tmp, 'pr/parts/r021'), { recursive: true, force: true });
+    symlinkSync(join(tmp, 'base/parts/r001'), join(tmp, 'pr/parts/r021'));
+    const badSym = spawnSync('python3', ['-c', pyScript], { cwd: tmp, encoding: 'utf8' });
+    assert.notEqual(badSym.status, 0, 'Symlink slot directory must be rejected');
+
+    // Top-level file edit under parts/ must be rejected
+    rmSync(join(tmp, 'pr/parts/r021'), { force: true });
+    writeFileSync(join(tmp, 'pr/parts/index.json'), '{}');
+    const badTop = spawnSync('python3', ['-c', pyScript], { cwd: tmp, encoding: 'utf8' });
+    assert.notEqual(badTop.status, 0, 'Top-level file under parts/ must be rejected');
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
   }
 });
