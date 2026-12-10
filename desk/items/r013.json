@@ -1,7 +1,7 @@
 {
   "item_id": "r013",
   "title": "Copper Lightning Rod Arrestor Mast",
-  "points": 3,
+  "points": 10,
   "slot_path": "parts/r013",
   "detail": {
     "summary": "Oxidized copper air-terminal spire on a limestone base block with braided grounding strap and standoffs.",
@@ -43,7 +43,7 @@
       "max_triangles": 12000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

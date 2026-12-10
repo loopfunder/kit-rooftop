@@ -13,10 +13,10 @@
       "pattern": "^parts/(?<item>r\\d{3})/(?<rel>build\\.py|part\\.gltf|part\\.json)$",
       "item_id": "{item}",
       "kind": "bundle",
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_files": 3,
       "max_build_py_bytes": 65536,
-      "description": "One Rooftop Prop Kit Blender bundle under parts/r001/ through parts/r040/ containing build.py (<= 64 KiB), part.gltf, and part.json (3 UTF-8 files, at most 2 MiB total)."
+      "description": "One Rooftop Prop Kit Blender bundle under parts/r001/ through parts/r040/ containing build.py (<= 64 KiB), part.gltf, and part.json (3 UTF-8 files, at most 8 MiB total)."
     }
   ],
   "sandbox": {

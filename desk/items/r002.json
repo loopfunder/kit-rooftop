@@ -1,7 +1,7 @@
 {
   "item_id": "r002",
   "title": "Galvanized HVAC Air Handler Unit",
-  "points": 12,
+  "points": 10,
   "slot_path": "parts/r002",
   "detail": {
     "summary": "Commercial rooftop air handler unit with louvered intake plenum, twin exhaust fan shrouds with visible blades, insulated roof-curb ducts, vibration rails, and electrical conduit.",
@@ -49,7 +49,7 @@
       "max_triangles": 24000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

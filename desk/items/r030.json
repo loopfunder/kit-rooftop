@@ -1,7 +1,7 @@
 {
   "item_id": "r030",
   "title": "Cedar & Limestone Terrace Bar Counter",
-  "points": 6,
+  "points": 10,
   "slot_path": "parts/r030",
   "detail": {
     "summary": "Slatted cedar outdoor counter topped with honed limestone slab, cast-iron footrail, and copper under-bar trim.",
@@ -43,7 +43,7 @@
       "max_triangles": 18000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

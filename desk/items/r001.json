@@ -1,7 +1,7 @@
 {
   "item_id": "r001",
   "title": "Cedar & Iron Roof Water Tank",
-  "points": 12,
+  "points": 10,
   "slot_path": "parts/r001",
   "detail": {
     "summary": "Classic urban staved cedar barrel water tank on braced cast-iron trestle legs with conical copper cap, tensioned iron hoops, overflow pipe, and caged access ladder.",
@@ -49,7 +49,7 @@
       "max_triangles": 26000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

@@ -1,7 +1,7 @@
 {
   "item_id": "r034",
   "title": "Trellis Cedar Planter with Climbing Ivy",
-  "points": 6,
+  "points": 10,
   "slot_path": "parts/r034",
   "detail": {
     "summary": "Weathered cedar trough planter integrated with a steel-and-cedar lattice trellis draped in dark evergreen vines.",
@@ -43,7 +43,7 @@
       "max_triangles": 20000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

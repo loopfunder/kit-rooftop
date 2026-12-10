@@ -1,21 +1,20 @@
 # Rooftop Prop Kit (`kit-rooftop`)
 
-> **Status:** Closed/private quality sample for Loopfunder Help Build (Project C). Not yet open on the live public Desk.
-
-A cohesive **40-slot weathered urban architectural rooftop prop kit** designed to compose into one unified golden-hour rooftop scene and dress `skyline-golf`.
+A cohesive **40-slot weathered urban architectural rooftop prop kit** (10 points per open slot on the live Loopfunder Help Build desk) designed to compose into one unified golden-hour rooftop scene and dress `skyline-golf`.
 
 ## Key Architecture
 
 1. **Shared Cohesive PBR Material Library (`kit/materials/` + `kit/lib/materials.py`)**
    - 12 deterministically baked architectural PBR materials (albedo, packed metallic-roughness, tangent-space normal maps = 36 seamless JPEG textures) with exact SHA-256 hashes recorded in `kit/materials/manifest.json`.
    - Zero flat single-color primitives, zero pastel washout, and zero unverified textures.
-2. **3-File Text Bundle Format (`parts/<id>/`)**
-   - `build.py` (`<= 64 KiB`): deterministic Blender Python script using **only** `bpy`, `bmesh`, `mathutils`, `math`, and the trusted repo helper `kit.lib.materials`.
+2. **3-File Text Bundle Format (`parts/<id>/`, <= 8 MiB total)**
+   - `build.py` (`<= 64 KiB`): deterministic Blender 5.3.0 Python script using **only** `bpy`, `bmesh`, `mathutils`, `math`, and the trusted repo helper `kit.lib.materials`.
    - `part.gltf`: self-contained embedded glTF 2.0 export (origin at base center `(0,0,0)`, `+Y` up in glTF / `+Z` up in Blender, real-world metres, textures verified by exact SHA-256 against `kit/materials/manifest.json`).
    - `part.json`: metadata (`slot`, `title`, `licence: "CC0-1.0"`, `handle`, `"attested_original": true`).
-3. **Two-Layer Deterministic Gate (`tools/desk-check/`)**
-   - `prop-part.mjs`: enforces `CC0-1.0` only, `"attested_original": true`, exact 3-file bundle, `build.py <= 64 KiB`, Python AST static import/builtin allowlist, glTF bounds/grounding/triangles/node-naming, and exact SHA-256 match for every embedded texture image.
-   - `rebuild-compare.py`: executes `build.py` in headless Blender (`--factory-startup --python-exit-code 1`), re-exports to a fresh temp glTF, and compares vertex count, triangle count, bounding box delta, and bidirectional sampled surface Chamfer & Hausdorff distances against the submitted `part.gltf`.
+3. **Two-Layer Deterministic Gate & Automatic Merge Flow (`tools/desk-check/`)**
+   - **Step 1 — Local check:** Run `node tools/desk-check/local.mjs parts/<id>` (add `--rebuild` if Blender 5.3.0 is installed locally) before submitting.
+   - **Step 2 — Tier-1 sandbox check (`desk-check`):** On pull request open, `prop-part.mjs` runs in a network-free Node 22 sandbox and enforces `CC0-1.0`, `"attested_original": true`, exact 3-file bundle (`<= 8 MiB`), `build.py <= 64 KiB`, Python AST allowlist, glTF bounds/grounding/triangles/node-naming, and exact SHA-256 match for every embedded texture image.
+   - **Step 3 — Isolated Blender 5.3.0 rebuild receipt & automatic merge:** After `desk-check` passes, the Loopfunder Desk dispatches `build.py` to an isolated network-free Blender 5.3.0 rebuild worker, compares the rebuilt glTF against the submitted `part.gltf` via `rebuild-compare.py`, and **automatically merges the pull request** once the signed rebuild receipt passes. No manual reviewer action is needed.
 
 ## Quality Sample Seed Props (`r001`–`r005`)
 
@@ -30,9 +29,10 @@ A cohesive **40-slot weathered urban architectural rooftop prop kit** designed t
 ## Commands
 
 ```bash
-npm test                 # Run sandbox gate, AST security checks, and rebuild-and-compare tests
-npm run check:all        # Validate all built props with prop-part.mjs
-npm run index:build      # Rebuild parts/index.json from desk/items/ and parts/
+node tools/desk-check/local.mjs parts/r001   # Verify one prop bundle locally (add --rebuild to run Blender rebuild-compare)
+npm test                                     # Run sandbox gate, AST security checks, and rebuild-and-compare tests
+npm run check:all                            # Validate all built props with prop-part.mjs
+npm run index:build                          # Rebuild parts/index.json from desk/items/ and parts/
 ```
 
 ## Licence

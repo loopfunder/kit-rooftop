@@ -1,7 +1,7 @@
 {
   "item_id": "r036",
   "title": "Louvered Rooftop Transformer Cabinet",
-  "points": 6,
+  "points": 10,
   "slot_path": "parts/r036",
   "detail": {
     "summary": "Heavy ribbed cast-iron and galvanized step-down electrical enclosure on limestone pad with cooling fins.",
@@ -43,7 +43,7 @@
       "max_triangles": 18000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

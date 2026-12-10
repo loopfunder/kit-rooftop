@@ -1,7 +1,7 @@
 {
   "item_id": "r003",
   "title": "Aged Brick Chimney & Vent Stack",
-  "points": 12,
+  "points": 10,
   "slot_path": "parts/r003",
   "detail": {
     "summary": "Corbeled aged red brick chimney stack with honed limestone crown, twin terracotta chimney pots, copper counter-flashing skirt, and braced galvanized turbine vent.",
@@ -49,7 +49,7 @@
       "max_triangles": 22000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

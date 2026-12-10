@@ -1,7 +1,7 @@
 {
   "item_id": "r033",
   "title": "Stepped Limestone Parapet Coping Segment",
-  "points": 3,
+  "points": 10,
   "slot_path": "parts/r033",
   "detail": {
     "summary": "Modular aged red brick parapet wall section capped with weathered beveled limestone coping and copper drip.",
@@ -43,7 +43,7 @@
       "max_triangles": 12000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

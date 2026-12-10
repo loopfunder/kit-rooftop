@@ -1,7 +1,7 @@
 {
   "item_id": "r007",
   "title": "Cast-Iron String Light Stanchion",
-  "points": 3,
+  "points": 10,
   "slot_path": "parts/r007",
   "detail": {
     "summary": "Heavy cast-iron terrace light post on limestone plinth with cross-arm brackets, tension guy eyelet, and warm tungsten globe lantern.",
@@ -43,7 +43,7 @@
       "max_triangles": 14000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

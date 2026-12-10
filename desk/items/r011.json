@@ -1,7 +1,7 @@
 {
   "item_id": "r011",
   "title": "Spun Aluminum Mushroom Exhaust Fan",
-  "points": 3,
+  "points": 10,
   "slot_path": "parts/r011",
   "detail": {
     "summary": "Centrifugal rooftop kitchen exhaust cowl on an insulated galvanized curb with bird-screen intake louvers.",
@@ -43,7 +43,7 @@
       "max_triangles": 15000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },
