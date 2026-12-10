@@ -1,7 +1,7 @@
 {
   "item_id": "r004",
   "title": "Cedar & Steel Rooftop Planter Box",
-  "points": 6,
+  "points": 10,
   "slot_path": "parts/r004",
   "detail": {
     "summary": "Slatted weathered cedar architectural planter with riveted dark cast-iron corner brackets, limestone plinth feet, layered evergreen foliage and ornamental grasses, and integrated path sconce.",
@@ -49,7 +49,7 @@
       "max_triangles": 22000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

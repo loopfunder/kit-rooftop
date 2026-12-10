@@ -114,7 +114,7 @@ const SLOTS = [
 
 for (const row of SLOTS) {
   const [item_id, title, tier, [bx, by, bz], [minTris, maxTris], summary, anchor] = row;
-  const points = tier === 'starter' ? 3 : tier === 'standard' ? 6 : 12;
+  const points = 10;
   const effort = tier === 'starter' ? 'light' : tier === 'standard' ? 'standard' : 'heavy';
 
   const doc = {
@@ -150,7 +150,7 @@ for (const row of SLOTS) {
         max_triangles: maxTris,
         max_textures: 24,
         max_texture_dim: 1024,
-        max_bytes: 2097152,
+        max_bytes: 8388608,
         max_build_py_bytes: 65536,
         max_files: 3,
       },

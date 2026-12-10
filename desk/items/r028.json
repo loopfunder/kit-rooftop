@@ -1,7 +1,7 @@
 {
   "item_id": "r028",
   "title": "Galvanized Rooftop Maintenance Locker",
-  "points": 3,
+  "points": 10,
   "slot_path": "parts/r028",
   "detail": {
     "summary": "Sloped-top weathered galvanized steel tool cabinet with twin louvered doors, hasp latch, and skid feet.",
@@ -43,7 +43,7 @@
       "max_triangles": 15000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

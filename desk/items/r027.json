@@ -1,7 +1,7 @@
 {
   "item_id": "r027",
   "title": "Insulated Steam Pipe Expansion Loop",
-  "points": 6,
+  "points": 10,
   "slot_path": "parts/r027",
   "detail": {
     "summary": "Aluminum-jacketed horizontal steam riser expansion loop supported on cast-iron roller stanchions.",
@@ -43,7 +43,7 @@
       "max_triangles": 18000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },

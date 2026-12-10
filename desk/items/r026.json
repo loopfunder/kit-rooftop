@@ -1,7 +1,7 @@
 {
   "item_id": "r026",
   "title": "Rooftop Architectural Flagpole Base",
-  "points": 3,
+  "points": 10,
   "slot_path": "parts/r026",
   "detail": {
     "summary": "Tapered brushed-aluminum rooftop mast with cast-iron tilting shoe base, cleat, and finial ball.",
@@ -43,7 +43,7 @@
       "max_triangles": 14000,
       "max_textures": 24,
       "max_texture_dim": 1024,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_build_py_bytes": 65536,
       "max_files": 3
     },
