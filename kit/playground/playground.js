@@ -477,7 +477,7 @@ export function createRooftopPlayground({ container, propsList }) {
 
   async function loadStarterPreset() {
     clearAll();
-    setStatus('Loading starter rooftop kitbash (7 props with stacked exhaust fan)…');
+    setStatus(`Loading starter rooftop (${STARTER_PRESET.length} props)…`);
     for (let i = 0; i < STARTER_PRESET.length; i++) {
       const p = STARTER_PRESET[i];
       await spawnProp(p.propId, {

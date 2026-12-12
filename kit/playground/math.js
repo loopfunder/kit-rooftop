@@ -13,7 +13,8 @@ export const STARTER_PRESET = Object.freeze([
   { propId: 'r003', x: -0.4, y: 0, z: -2.9, rotDeg: 0 },
   { propId: 'r004', x: 2.3, y: 0, z: 1.9, rotDeg: -20 },
   { propId: 'r005', x: 2.8, y: 0, z: -1.8, rotDeg: -12 },
-  { propId: 'r011', x: -2.6, y: 1.72, z: 1.6, rotDeg: 0 },
+  // The limestone curb belongs on the deck, clear of both HVAC exhausts.
+  { propId: 'r011', x: -0.4, y: 0, z: 1.29, rotDeg: 8 },
   { propId: 'r020', x: 4.2, y: 0, z: 2.4, rotDeg: 0 },
 ]);
 
