@@ -2,6 +2,8 @@
 
 A cohesive **40-slot weathered urban architectural rooftop prop kit** (10 points per open slot on the live Loopfunder Help Build desk) designed to compose into one unified golden-hour rooftop scene and dress `skyline-golf`.
 
+[**What the rooftop looks like up close**](docs/CRAFT.md) shows how three props hold up on a shared roof.
+
 ## Key Architecture
 
 1. **Shared Cohesive PBR Material Library (`kit/materials/` + `kit/lib/materials.py`)**
