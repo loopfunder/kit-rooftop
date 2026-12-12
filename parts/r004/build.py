@@ -14,12 +14,25 @@ from kit.lib.materials import load_material, apply_box_uv
 def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     if smooth:
         for p in mesh.polygons:
             p.use_smooth = True
+        mesh.set_sharp_from_angle(angle=math.radians(36))
     apply_box_uv(mesh, scale=uv_scale)
+    if mat_name == "weathered_cedar":
+        _timber_uv(mesh)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.data.materials.append(load_material(mat_name))
@@ -35,7 +48,8 @@ def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
     if bevel > 0.0:
         verts = res["verts"]
-        edges = list({e for v in verts for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in verts for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
 
 
@@ -80,15 +94,13 @@ def _add_leaf_blade(bm, base_pt, az, elev, length, width, arch=0.55):
         px = bx + ca * fwd
         py = by + sa * fwd
         pz = bz + up
-        # Slight V-fold midrib along leaf for realistic specular catch
-        fold = w * 0.22
-        v_l = bm.verts.new((px - tx * w, py - ty * w, pz + fold))
-        v_m = bm.verts.new((px, py, pz))
-        v_r = bm.verts.new((px + tx * w, py + ty * w, pz + fold))
-        rows.append((v_l, v_m, v_r))
-    for i in range(segs):
-        bm.faces.new((rows[i][0], rows[i][1], rows[i + 1][1], rows[i + 1][0]))
-        bm.faces.new((rows[i][1], rows[i][2], rows[i + 1][2], rows[i + 1][1]))
+        # Fold a thin triangular section at each station. Raising both
+        # margins above the keel leaves a closed solid, including at the tip.
+        fold = w * .23 + .0006
+        rows.append([bm.verts.new((px - tx * w, py - ty * w, pz + fold)),
+                     bm.verts.new((px, py, pz)),
+                     bm.verts.new((px + tx * w, py + ty * w, pz + fold))])
+    _stitch(bm, rows)
 
 
 def _add_evergreen_rosette(bm, center, radius, leaf_count, seed_idx):
@@ -97,10 +109,10 @@ def _add_evergreen_rosette(bm, center, radius, leaf_count, seed_idx):
     # Central woody stem/foliage core anchoring all leaf bases solidly into the rosette
     _add_cyl(
         bm,
-        (cx, cy, cz - 0.04),
+        (cx, cy, .724),
         (cx, cy, cz + radius * 0.24),
         radius * 0.16,
-        radius * 0.06,
+        radius * .08,
         segs=8,
     )
     golden = 2.39996323
@@ -112,14 +124,99 @@ def _add_evergreen_rosette(bm, center, radius, leaf_count, seed_idx):
         length = radius * (0.58 + 0.52 * frac) * (0.90 + 0.18 * math.cos(k * 3.3 + seed_idx))
         width = radius * (0.28 - 0.06 * frac)
         arch = 0.42 + 0.38 * frac
-        r_off = radius * 0.14 * frac
+        r_off = radius * .061 * frac
         base = (cx + r_off * math.cos(az), cy + r_off * math.sin(az), cz + (1.0 - frac) * radius * 0.22)
         _add_leaf_blade(bm, base, az, elev, length, width, arch=arch)
 
 
 def _add_grass_blade(bm, base_pt, angle_z, length, arch, width):
     """Add a slender arching ornamental fountain grass ribbon blade."""
-    _add_leaf_blade(bm, base_pt, angle_z, elev=1.18, length=length, width=width, arch=arch)
+    x, y, z = base_pt
+    shoot = (x + .025 * math.cos(angle_z), y + .025 * math.sin(angle_z), z)
+    _add_leaf_blade(bm, shoot, angle_z, elev=1.18, length=length, width=width, arch=arch)
+
+
+def _timber_uv(mesh):
+    """Cut each board along its own grain, with one cedar strip across its width."""
+    coords = [v.co.copy() for v in mesh.vertices]
+    neighbours = [[] for _ in coords]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        neighbours[a].append(b)
+        neighbours[b].append(a)
+    boards = {}
+    for first in range(len(coords)):
+        if first in boards:
+            continue
+        stack, indices = [first], {first}
+        axis = Vector((0, 0, 0))
+        while stack:
+            i = stack.pop()
+            for j in neighbours[i]:
+                delta = coords[j] - coords[i]
+                if delta.length_squared > axis.length_squared:
+                    axis = delta
+                if j not in indices:
+                    stack.append(j)
+                    indices.add(j)
+        axis.normalize()
+        center = sum((coords[i] for i in sorted(indices)), Vector()) / len(indices)
+        breadth = max((coords[i] - center).cross(axis).length for i in indices)
+        for i in indices:
+            boards[i] = (axis, center, breadth, first)
+    uv = mesh.uv_layers.active.data
+    for face in mesh.polygons:
+        axis, center, half_width, seed = boards[face.vertices[0]]
+        across = face.normal.cross(axis)
+        if across.length < .25 or half_width < .001:
+            continue
+        across.normalize()
+        for k in face.loop_indices:
+            delta = coords[mesh.loops[k].vertex_index] - center
+            uv[k].uv = (delta.dot(axis) * .73 + (seed * .618) % 1,
+                        ((seed * 5 % 7) % 6 + .5 + .40 * delta.dot(across) / half_width) / 6)
+
+
+def _turn(bm, center, profile, n=32, axis=(0, 0, 1), close=False):
+    """Lathe a sequence of (height, radius) stations. Closed profiles leave a bore."""
+    origin = Vector(center)
+    frame = Vector((0, 0, 1)).rotation_difference(Vector(axis).normalized())
+    rings = []
+    for z, radius in profile:
+        ring = []
+        for j in range(n):
+            a = math.tau * j / n
+            point = Vector((radius * math.cos(a), radius * math.sin(a), z))
+            ring.append(bm.verts.new(origin + frame @ point))
+        rings.append(ring)
+    _stitch(bm, rings, close)
+
+
+def _wire(bm, path, radius, normal, n=10):
+    """Carry a circular section along a bent wire or cast rib."""
+    path = [Vector(p) for p in path]
+    u = Vector(normal).normalized()
+    rings = []
+    for j, p in enumerate(path):
+        axis = (path[min(j + 1, len(path) - 1)] - path[max(0, j - 1)]).normalized()
+        v = axis.cross(u).normalized()
+        u = v.cross(axis).normalized()
+        ring = []
+        for k in range(n):
+            a = math.tau * k / n
+            ring.append(bm.verts.new(p + radius * (math.cos(a) * u + math.sin(a) * v)))
+        rings.append(ring)
+    _stitch(bm, rings)
+
+
+def _stitch(bm, rings, close=False):
+    for i in range(len(rings) if close else len(rings) - 1):
+        a, b = rings[i], rings[(i + 1) % len(rings)]
+        for j in range(len(a)):
+            bm.faces.new((a[j - 1], a[j], b[j], b[j - 1]))
+    if not close:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
 
 
 def build():
@@ -144,7 +241,12 @@ def build():
     _add_box(bm_iron, (-half_x, 0.0, 0.12), (0.045, 0.80, 0.065), bevel=0.005)
     _add_box(bm_iron, (half_x, 0.0, 0.12), (0.045, 0.80, 0.065), bevel=0.005)
     # Structural bottom floor pan
-    _add_box(bm_iron, (0.0, 0.0, 0.135), (1.96, 0.72, 0.03), bevel=0.004)
+    _add_box(bm_iron, (0, 0, .135), (2.026, .77, .03), bevel=0.004)
+
+    # Three crossmembers bear on the stone feet. Each end is seated
+    # in the steel channel and the floor pan rests above it.
+    for x in (-.86, 0, .86):
+        _add_box(bm_iron, (x, 0, .106), (.100, .778, .038), bevel=.004)
 
     # 4 heavy L-angle corner steel posts (z = 0.09 .. 0.76) with exposed rivets
     for sx in (-1, 1):
@@ -213,10 +315,10 @@ def build():
             _add_box(bm_cedar, (sx * (half_x - 0.012), 0.0, sz), (0.034, 0.72, slat_h), bevel=0.005)
 
     # Wide chamfered cedar top coping rim (z = 0.76 .. 0.815)
-    _add_box(bm_cedar, (0.0, -half_y + 0.025, 0.788), (2.10, 0.115, 0.052), bevel=0.008)
-    _add_box(bm_cedar, (0.0, half_y - 0.025, 0.788), (2.10, 0.115, 0.052), bevel=0.008)
-    _add_box(bm_cedar, (-half_x + 0.025, 0.0, 0.788), (0.115, 0.64, 0.052), bevel=0.008)
-    _add_box(bm_cedar, (half_x - 0.025, 0.0, 0.788), (0.115, 0.64, 0.052), bevel=0.008)
+    _add_box(bm_cedar, (0.0, -half_y + 0.025, .785), (2.10, .115, .052), bevel=0.008)
+    _add_box(bm_cedar, (0.0, half_y - 0.025, .785), (2.10, .115, .052), bevel=0.008)
+    _add_box(bm_cedar, (-half_x + 0.025, 0.0, .785), (.115, .607, .052), bevel=0.008)
+    _add_box(bm_cedar, (half_x - 0.025, 0.0, .785), (.115, .607, .052), bevel=0.008)
 
     # Woody multi-stem trunks/branches rising out of soil into evergreen canopies
     stem_specs = [
@@ -237,16 +339,17 @@ def build():
     # Inner terracotta drainage edge liner inside cedar coping
     _add_box(bm_terra, (0.0, -0.30, 0.74), (1.84, 0.028, 0.08), bevel=0.004)
     _add_box(bm_terra, (0.0, 0.30, 0.74), (1.84, 0.028, 0.08), bevel=0.004)
-    _add_box(bm_terra, (-0.91, 0.0, 0.74), (0.028, 0.62, 0.08), bevel=0.004)
-    _add_box(bm_terra, (0.91, 0.0, 0.74), (0.028, 0.62, 0.08), bevel=0.004)
+    _add_box(bm_terra, (-0.91, 0.0, 0.74), (0.028, .594, .08), bevel=0.004)
+    _add_box(bm_terra, (0.91, 0.0, 0.74), (0.028, .594, .08), bevel=0.004)
     # Small architectural kiln-fired clay watering olla neck peeking in soil
-    _add_cyl(bm_terra, (-0.30, -0.14, 0.72), (-0.30, -0.14, 0.80), 0.062, 0.048, segs=16)
-    _add_cyl(bm_terra, (-0.30, -0.14, 0.79), (-0.30, -0.14, 0.815), 0.056, 0.056, segs=16)
+    _turn(bm_terra, (-.30, -.14, 0), [(.721, .062), (.791, .049),
+          (.795, .056), (.811, .056), (.816, .051), (.816, .038),
+          (.761, .038), (.721, .054)], n=20, close=True)
     _link_mesh("r004_terracotta_liner", bm_terra, "terracotta_clay", uv_scale=1.6)
 
     # 5. Warm Tungsten Path Sconce Glass Diffuser
     bm_glow = bmesh.new()
-    _add_box(bm_glow, (0.0, -half_y - 0.056, 0.455), (0.145, 0.024, 0.072), bevel=0.003)
+    _add_box(bm_glow, (0.0, -half_y - .061, .455), (0.145, 0.024, 0.072), bevel=0.003)
     _link_mesh("r004_sconce_lantern_glass", bm_glow, "warm_lantern_glow", uv_scale=2.0)
 
     # 6. Rich Architectural Evergreen Plantings (Layered Leaf Rosettes + Arching Fountain Grasses)
@@ -285,7 +388,53 @@ def build():
             arch = 0.88 + 0.28 * math.cos(k * 1.9)
             _add_grass_blade(bm_foliage, base, ang, length, arch, width=0.036)
 
-    _link_mesh("r004_botanical_foliage", bm_foliage, "dark_soil_foliage", uv_scale=1.8, smooth=False)
+    _link_mesh("r004_botanical_foliage", bm_foliage, "dark_soil_foliage", uv_scale=1.8, smooth=True)
+
+    # Thin drip lines follow the clay liner. The riser seats against the
+    # neck of the olla, beside the two front herb rosettes.
+    grid = bmesh.new()
+    for side in (-1, 1):
+        y = side * .265
+        _add_cyl(grid, (-.864, y, .746), (.864, y, .746), .009, segs=12)
+        for x in (-.70, -.50, 0, .50, .70):
+            _add_cyl(grid, (x, y, .746), (x, y - .068 * side, .746), .0055, segs=8)
+    for x in (-.861, -.30, .861):
+        _add_cyl(grid, (x, -.268, .744), (x, .268, .744), .007, segs=10)
+    _link_mesh("r004_watering_grid", grid, "cast_iron_dark", 2.5, smooth=True)
+
+    # Small clusters of star-shaped red flowers on arching stems.
+    stems, blooms, pollen = bmesh.new(), bmesh.new(), bmesh.new()
+    # The short buds cluster at the lip. Several taller stems turn
+    # toward the back so neither long face of the bed is blank.
+    accents = [(-.82, -.155, .943), (-.74, -.080, 1.084), (-.68, -.22, .972),
+               (-.50, .174, 1.137), (-.43, .183, 1.036),
+               (-.27, -.184, .968), (-.22, -.217, 1.024), (-.158, -.164, .919),
+               (.102, .144, 1.155), (.213, .189, 1.013),
+               (.39, -.175, .929), (.46, -.190, 1.008), (.545, -.156, .969),
+               (.706, .137, 1.137), (.815, .113, 1.040)]
+    for i, (x, y, height) in enumerate(accents):
+        side = -1 if y < 0 else 1
+        x1, y1 = x + .043 * math.cos(i * 1.67), y + side * .061
+        path = [(x, y, .729), (x, y, .814), ((x + x1) / 2, y + side * .020, height - .045),
+                (x1, y1, height)]
+        _wire(stems, path, .0058, (1, 0, 0), n=7)
+        _add_cyl(pollen, (x1, y1 - side * .006, height - .006),
+                 (x1, y1 + side * .012, height + .010), .013, .010, segs=10)
+        for j in range(6):
+            a = math.tau * j / 6 + .68 * i
+            direction = Vector((math.cos(a), -side * .76 * math.sin(a), .65 * math.sin(a)))
+            across = Vector((-math.sin(a), -side * .76 * math.cos(a), .65 * math.cos(a)))
+            normal = Vector((0, side * .65, .76))
+            rows = []
+            for t, w, rise in ((.004, .004, 0), (.029, .016, .006), (.043, .008, .012)):
+                mid = Vector((x1, y1, height)) + direction * t + normal * rise
+                rows.append([blooms.verts.new(mid + across * w),
+                             blooms.verts.new(mid - normal * .004),
+                             blooms.verts.new(mid - across * w)])
+            _stitch(blooms, rows)
+    _link_mesh("r004_blooms", blooms, "terracotta_clay", 1.7, smooth=True)
+    _link_mesh("r004_flower_stems", stems, "dark_soil_foliage", 1.4)
+    _link_mesh("r004_stamens", pollen, "limestone_coping", 2.1)
 
 
 if __name__ == "__main__":

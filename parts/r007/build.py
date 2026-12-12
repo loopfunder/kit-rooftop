@@ -14,11 +14,22 @@ from kit.lib.materials import load_material, apply_box_uv
 def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     if smooth:
         for p in mesh.polygons:
             p.use_smooth = True
+        mesh.set_sharp_from_angle(angle=math.radians(36))
     apply_box_uv(mesh, scale=uv_scale)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
@@ -35,7 +46,8 @@ def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
     if bevel > 0.0:
         verts = res["verts"]
-        edges = list({e for v in verts for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in verts for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
 
 
@@ -85,6 +97,48 @@ def _add_torus_ring(bm, center, r_major, r_minor, maj_segs=24, min_segs=10, axis
         for j in range(min_segs):
             jnext = (j + 1) % min_segs
             bm.faces.new((rings[i][j], rings[inext][j], rings[inext][jnext], rings[i][jnext]))
+
+
+def _turn(bm, center, profile, n=32, axis=(0, 0, 1), close=False):
+    """Lathe a sequence of (height, radius) stations. Closed profiles leave a bore."""
+    origin = Vector(center)
+    frame = Vector((0, 0, 1)).rotation_difference(Vector(axis).normalized())
+    rings = []
+    for z, radius in profile:
+        ring = []
+        for j in range(n):
+            a = math.tau * j / n
+            point = Vector((radius * math.cos(a), radius * math.sin(a), z))
+            ring.append(bm.verts.new(origin + frame @ point))
+        rings.append(ring)
+    _stitch(bm, rings, close)
+
+
+def _wire(bm, path, radius, normal, n=10):
+    """Carry a circular section along a bent wire or cast rib."""
+    path = [Vector(p) for p in path]
+    u = Vector(normal).normalized()
+    rings = []
+    for j, p in enumerate(path):
+        axis = (path[min(j + 1, len(path) - 1)] - path[max(0, j - 1)]).normalized()
+        v = axis.cross(u).normalized()
+        u = v.cross(axis).normalized()
+        ring = []
+        for k in range(n):
+            a = math.tau * k / n
+            ring.append(bm.verts.new(p + radius * (math.cos(a) * u + math.sin(a) * v)))
+        rings.append(ring)
+    _stitch(bm, rings)
+
+
+def _stitch(bm, rings, close=False):
+    for i in range(len(rings) if close else len(rings) - 1):
+        a, b = rings[i], rings[(i + 1) % len(rings)]
+        for j in range(len(a)):
+            bm.faces.new((a[j - 1], a[j], b[j], b[j - 1]))
+    if not close:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
 
 
 def build():
@@ -161,13 +215,13 @@ def build():
 
     # 4. Frosted Skylight Glass Outer Diffuser Globe
     bm_glass = bmesh.new()
-    bmesh.ops.create_uvsphere(
-        bm_glass,
-        u_segments=24,
-        v_segments=14,
-        radius=0.116,
-        matrix=Matrix.Translation((0.0, 0.0, 2.625)),
-    )
+    # An opal shoulder and foot frame the luminous center. Both remain
+    # visible in renderers where the kit's frosted glass is opaque.
+    for end in (-1, 1):
+        _turn(bm_glass, (0, 0, 2.625),
+              [(.048 * end, .107), (.066 * end, .099), (.093 * end, .080),
+               (.118 * end, .055), (.113 * end, .045), (.048 * end, .097)],
+              n=28, close=True)
     _link_mesh("r007_frosted_lantern_lens", bm_glass, "frosted_skylight_glass", uv_scale=1.5, smooth=True)
 
     # 5. Warm Tungsten Lantern Globe Core
@@ -176,10 +230,57 @@ def build():
         bm_glow,
         u_segments=20,
         v_segments=12,
-        radius=0.076,
+        radius=.112,
         matrix=Matrix.Translation((0.0, 0.0, 2.625)),
     )
     _link_mesh("r007_warm_tungsten_globe", bm_glow, "warm_lantern_glow", uv_scale=2.0, smooth=True)
+
+    # Ceramic insulators, textile-covered leads and a pair of three-lamp
+    # swags keep the eyelets available to string adjacent posts together.
+    copper, cable, bulbs, sockets = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
+    for side in (-1, 1):
+        points = []
+        for i in range(25):
+            t = i / 24
+            x = side * (.028 + .282 * t)
+            y = -.046 - .041 * math.sin(math.pi * t)
+            z = 2.333 - .061 * t - .129 * 4 * t * (1 - t)
+            points.append((x, y, z))
+        points.extend(((side * .318, -.029, 2.274), (side * .320, -.004, 2.280)))
+        _wire(cable, points, .005, (0, 1, 0), n=8)
+        for k in (4, 12, 20):
+            x, y, z = points[k]
+            _turn(sockets, (x, y, z), [(-.040, .016), (-.035, .017),
+                                       (-.018, .014), (-.016, .008), (0, .007)], n=12)
+            _turn(copper, (x, y, z), [(-.042, .017), (-.034, .0175)], n=12)
+            _turn(bulbs, (x, y, z), [(-.100, .006), (-.097, .014),
+                                     (-.087, .024), (-.074, .028), (-.063, .026),
+                                     (-.048, .017), (-.039, .013)], n=16)
+        _turn(sockets, (side * .302, 0, 2.36),
+              [(0, .014), (.012, .022), (.017, .016), (.024, .022),
+               (.029, .016), (.037, .022), (.043, .015)], n=16)
+        # Rearward struts carry the conduit around the lantern shoulder.
+        path = [(side * .038, 0, 2.089), (side * .063, -.012, 2.155),
+                (side * .089, -.017, 2.226), (side * .149, -.012, 2.297),
+                (side * .193, 0, 2.328)]
+        _wire(copper, path, .007, (0, 1, 0))
+    for z, radius in ((2.503, .135), (2.743, .154), (.934, .085)):
+        _turn(copper, (0, 0, z), [(-.008, radius - .013), (-.008, radius),
+                                   (.004, radius + .002), (.008, radius - .013)], n=32, close=True)
+    _wire(cable, [(0, -.095, 1.50), (0, -.095, 1.56), (0, -.055, 1.67),
+                  (0, -.050, 2.18), (0, -.041, 2.33)], .009, (1, 0, 0))
+    _wire(cable, [(0, -.095, 1.26), (0, -.095, 1.19), (0, -.069, 1.10),
+                  (0, -.064, .94)], .009, (1, 0, 0))
+    for x in (-.034, .034):
+        for z in (1.333, 1.427):
+            _add_cyl(copper, (x, -.138, z), (x, -.143, z), .005, segs=8)
+    for z, radius in ((.502, .086), (1.018, .063), (2.049, .051)):
+        _turn(copper, (0, 0, z), [(-.009, radius), (-.009, radius + .005),
+                                   (.009, radius + .005), (.009, radius - .004)], n=28)
+    _link_mesh("r007_festoons", bulbs, "warm_lantern_glow", 2.2, smooth=True)
+    _link_mesh("r007_insulators", sockets, "limestone_coping", 2.5, smooth=True)
+    _link_mesh("r007_wiring", cable, "cast_iron_dark", 2.2, smooth=True)
+    _link_mesh("r007_patina_bands", copper, "oxidized_copper", 2.3, smooth=True)
 
 
 if __name__ == "__main__":

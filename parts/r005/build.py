@@ -14,11 +14,22 @@ from kit.lib.materials import load_material, apply_box_uv
 def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     if smooth:
         for p in mesh.polygons:
             p.use_smooth = True
+        mesh.set_sharp_from_angle(angle=math.radians(36))
     apply_box_uv(mesh, scale=uv_scale)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
@@ -35,7 +46,8 @@ def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
     if bevel > 0.0:
         verts = res["verts"]
-        edges = list({e for v in verts for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in verts for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
 
 
@@ -171,7 +183,9 @@ def build():
         _add_box(bm_cu, (rx, 0.0, 0.5 * (z_f_oh + z_r_oh) + 0.098), (0.024, roof_len - 0.04, 0.030), rot_mat=rot_slope, bevel=0.004)
 
     # Rear (+Y) copper collector gutter trough & corner downspout dropping to z = 0.06
-    _add_box(bm_cu, (0.0, oh_y + 0.035, z_r_oh + 0.01), (3.32, 0.095, 0.085), bevel=0.008)
+    for y in (oh_y - .007, oh_y + .076):
+        _add_box(bm_cu, (0, y, z_r_oh + .01), (3.32, .013, .085), bevel=.003)
+    _add_box(bm_cu, (0, oh_y + .035, z_r_oh - .026), (3.32, .092, .013), bevel=.003)
     # Downspout elbow & vertical drop at rear-right corner
     ds_x, ds_y = hx + 0.10, hy + 0.12
     _add_cyl(bm_cu, (ds_x, oh_y + 0.035, z_r_oh - 0.02), (ds_x, ds_y, z_r_oh - 0.16), 0.036, 0.036, segs=12)
@@ -197,10 +211,10 @@ def build():
     for bx in (door_cx - 0.52, door_cx + 0.52):
         _add_cyl(bm_iron, (bx, -hy - 0.04, 1.98), (bx, -hy - 0.36, 2.24), 0.016, 0.016, segs=8)
 
-    # Heavy 6-panel steel fire-rated service door leaf (recessed slightly inside jamb)
+    # Heavy four-panel steel service door leaf (recessed slightly inside jamb)
     dy = -hy - 0.028
     _add_box(bm_iron, (door_cx, dy, 1.14), (door_w, 0.055, 2.00), bevel=0.005)
-    # Recessed stiles & raised panel moldings (3 pairs of architectural panels)
+    # Recessed stiles & raised panel moldings (2 pairs of architectural panels)
     for px_off in (-0.21, 0.21):
         for pz, ph in ((1.78, 0.42), (1.20, 0.46)):
             _add_box(bm_iron, (door_cx + px_off, dy - 0.032, pz), (0.32, 0.022, ph), bevel=0.006)
@@ -281,6 +295,66 @@ def build():
     bm_glow = bmesh.new()
     _add_cyl(bm_glow, (lx, ly - 0.03, lz), (lx, ly - 0.135, lz), 0.066, 0.056, segs=18)
     _link_mesh("r005_bulkhead_lantern_glow", bm_glow, "warm_lantern_glow", uv_scale=2.2, smooth=True)
+
+    # A folded head flashing and shallow copper drip edge around the door.
+    canopy, trim, fixings, plaque = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
+    def hood(x, y, z):
+        return Vector((door_cx, -1.24, 2.27)) + rot_can.to_3x3() @ Vector((x, y, z))
+    _add_box(canopy, hood(0, -.211, .020), (1.26, .021, .065), rot_can, bevel=.004)
+    for x in (-.609, .609):
+        _add_box(canopy, hood(x, 0, .017), (.032, .437, .057), rot_can, bevel=.004)
+    for k in range(7):
+        _add_box(canopy, hood(.163 * (k - 3), 0, .022),
+                 (.011, .410, .017), rot_can, bevel=.002)
+    # A recessed porcelain roof sign with dark block lettering.
+    _add_box(canopy, (door_cx, -1.073, 1.806), (.522, .021, .188), bevel=.006)
+    _add_box(plaque, (door_cx, -1.084, 1.806), (.497, .009, .160), bevel=.003)
+    for x in (-.229, .229):
+        for z in (1.753, 1.859):
+            _add_cyl(fixings, (door_cx + x, -1.086, z),
+                     (door_cx + x, -1.094, z), .007, segs=8)
+    letters = bmesh.new()
+    strokes = {"R": "00 06 56 65 64 53 03/33 60",
+               "O": "10 01 05 16 56 65 61 50 10",
+               "F": "66 06 00/03 53"}
+    for k, letter in enumerate("ROOF"):
+        for line in strokes[letter].split("/"):
+            route = [(door_cx + .100 * (k - 1.5) + .011 * (int(p[0]) - 3),
+                      1.806 + .016 * (int(p[1]) - 3)) for p in line.split()]
+            for (x, z), (xx, zz) in zip(route, route[1:]):
+                length = math.hypot(xx - x, zz - z)
+                _add_box(letters, ((x + xx) * .5, -1.090, (z + zz) * .5),
+                         (length + .006, .005, .011),
+                         Matrix.Rotation(-math.atan2(zz - z, xx - x), 4, "Y"))
+    _link_mesh("r005_roof_letters", letters, "cast_iron_dark", 2.0)
+    # Down-facing linear diffuser and a gutter bead shelter the opening.
+    lamp = bmesh.new()
+    _add_box(lamp, hood(0, .024, -.022), (.713, .036, .014),
+             rot_can, bevel=.003)
+    for sign in (-1, 1):
+        _add_box(canopy, (door_cx + sign * .510, -1.100, 1.153),
+                 (.018, .008, 1.966), bevel=.002)
+        _add_box(canopy, hood(.37 * sign, .024, -.022),
+                 (.034, .048, .022), rot_can, bevel=.003)
+    _link_mesh("r005_entry_diffuser", lamp, "warm_lantern_glow", 2.0)
+    _link_mesh("r005_door_canopy", canopy, "oxidized_copper", 1.3)
+    _link_mesh("r005_enamel_plaque", plaque, "limestone_coping", 1.8)
+
+    # Narrow caps over the skylight glazing bars with a pair of clips
+    # on each lower edge. The glazed roof remains a separate component.
+    for x in (sky_cx - .96, sky_cx - .32, sky_cx + .32, sky_cx + .96):
+        _add_box(trim, (x, 0, sky_z_mid + .029), (.025, sky_diag, .012),
+                 rot_sky, bevel=.002)
+        for side in (-1, 1):
+            mid = Vector((x, 0, sky_z_mid)) + rot_sky.to_3x3() @ Vector((0, .430 * side, .033))
+            _add_box(fixings, mid, (.076, .040, .014), rot_sky, bevel=.002)
+    for level in (.613, 1.212, 1.907):
+        _add_box(trim, (1.573, 1.069, level), (.177, .040, .034),
+                 Matrix.Rotation(math.pi / 4, 4, "Z"), bevel=.004)
+        _add_cyl(fixings, (ds_x, ds_y, level - .021), (ds_x, ds_y, level + .021),
+                 .040, segs=16)
+    _link_mesh("r005_skylight_frame", trim, "oxidized_copper", 1.8)
+    _link_mesh("r005_clips_and_letters", fixings, "brushed_aluminum", 2.1)
 
 
 if __name__ == "__main__":
