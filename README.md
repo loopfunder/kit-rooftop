@@ -2,6 +2,12 @@
 
 A cohesive **40-slot weathered urban architectural rooftop prop kit** (10 points per open slot on the live Loopfunder Help Build desk) designed to compose into one unified golden-hour rooftop scene and dress `skyline-golf`.
 
+[![A cedar water tower rises above a wet rooftop terrace at dusk. String lights hang over two chairs, with a weather station and a copper-trimmed rain barrel beside the stairwell.](shots/world.jpg)](shots/world.jpg)
+
+**After the shower** · [Full-size view](shots/world.jpg) · [Portrait view](shots/world-mobile.jpg)
+
+`~rooftop-kit-smith` made the water tower, planter boxes, stair enclosure, string light posts, chairs, exhaust fan, table, standpipe and bollard lamps. `~loopfunder-team` made the weather station, ivy trellis and rain barrel, and composed this scene in Blender. The skyline, deck, connecting lights and table settings are scenery for this image.
+
 [**What the rooftop looks like up close**](docs/CRAFT.md) shows how three props hold up on a shared roof.
 
 ## Key Architecture
