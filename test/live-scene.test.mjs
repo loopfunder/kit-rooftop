@@ -229,3 +229,11 @@ test('the current measured bundles fit in the live scene even when the desk is b
     }
   }
 });
+
+test('the live scene fits its frame even at the mobile minimum height', () => {
+  // When the flex item has auto width, WebKit can transfer its 240px
+  // minimum height through the 4:3 aspect ratio and force a 320px stage.
+  const rule = /\.live-stage\s*\{([^}]*)\}/.exec(HTML)?.[1];
+  assert.ok(rule, 'Missing live stage styles');
+  assert.match(rule, /(?:^|;)\s*(?:width|inline-size)\s*:\s*100%\s*(?:;|$)/);
+});
