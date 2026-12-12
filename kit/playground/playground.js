@@ -111,17 +111,26 @@ function buildRooftopSlabGroup(THREE) {
   return slab;
 }
 
+// Keep the normal view on wide displays. In portrait, fit the width of
+// the deck in the field of view instead of cropping the outer props.
+export function starterCameraDistance(width, height) {
+  if (!(width > 0 && height > 0)) return 15.5;
+  const halfWidth = (DECK_BOUNDS.maxX - DECK_BOUNDS.minX) / 2;
+  const halfAngle = degToRad(40 / 2);
+  return Math.max(15.5, halfWidth * 1.02 * height / (width * Math.tan(halfAngle)));
+}
+
 export function createRooftopPlayground({ container, propsList }) {
   const propsById = new Map();
   const catalogItems = (propsList || []).map((p) => {
-    const size = parseSizeString(p.size);
+    const size = parseSizeString(p.size_m ?? p.size);
     const entry = {
       id: p.id,
       title: p.title,
       tris: p.tris || 0,
-      sizeText: p.size || '',
+      maker: p.maker || '',
       size,
-      thumb: `./thumbs/${p.id}.jpg`,
+      thumb: p.thumb,
     };
     propsById.set(entry.id, entry);
     return entry;
@@ -539,21 +548,23 @@ export function createRooftopPlayground({ container, propsList }) {
     if (!paletteListEl) return;
     const q = filterText.trim().toLowerCase();
     const matched = catalogItems.filter((item) => (
-      !q || item.id.toLowerCase().includes(q) || item.title.toLowerCase().includes(q)
+      !q || [item.id, item.title, item.maker].some((field) => field.toLowerCase().includes(q))
     ));
     const cards = matched.map((item) => {
       const card = el('div', 'pg-prop-item');
       const img = el('img', 'pg-prop-thumb');
-      img.src = item.thumb;
-      img.alt = `${item.id.toUpperCase()} ${item.title}`;
+      if (item.thumb) img.src = item.thumb;
+      else img.hidden = true;
+      img.alt = '';
       img.loading = 'lazy';
       img.width = 64;
       img.height = 48;
 
       const info = el('div', 'pg-prop-info');
       info.append(
-        el('div', 'pg-prop-id', `${item.id.toUpperCase()} · ${item.size[0].toFixed(1)}×${item.size[2].toFixed(1)}×${item.size[1].toFixed(1)}m`),
+        el('div', 'pg-prop-id', `${item.id.toUpperCase()} · ${item.size[0].toFixed(2)}×${item.size[2].toFixed(2)}×${item.size[1].toFixed(2)}m`),
         el('div', 'pg-prop-title', item.title),
+        el('div', 'pg-maker', item.maker),
       );
 
       const btnWrap = el('div', 'pg-prop-btns');
@@ -624,14 +635,14 @@ export function createRooftopPlayground({ container, propsList }) {
     // Main 3-column workspace: palette | 3D rooftop stage | inspector
     const workspace = el('div', 'pg-workspace');
 
-    // Left palette drawer (20 props)
+    // Left palette drawer
     const palette = el('aside', 'pg-palette');
     palette.setAttribute('aria-label', 'Rooftop prop palette');
     const palHead = el('div', 'pg-panel-head');
-    palHead.append(el('strong', '', `20 Rooftop Props`), el('span', 'pg-muted', 'Click Spawn or Stack'));
+    palHead.append(el('strong', '', `${catalogItems.length} Rooftop Props`), el('span', 'pg-muted', 'Click Spawn or Stack'));
     const search = el('input', 'pg-search');
     search.type = 'search';
-    search.placeholder = 'Filter r001–r020 (tank, hvac, cedar…)';
+    search.placeholder = 'Filter by ID, title or maker';
     search.setAttribute('aria-label', 'Filter rooftop props');
     search.addEventListener('input', () => {
       filterText = search.value;
@@ -834,7 +845,10 @@ export function createRooftopPlayground({ container, propsList }) {
         placeholder: 'none',
         labels: false,
         animControl: false,
-        camera: { azimuth: -24, elevation: 26, distance: 15.5, target: [0, 1.4, 0], fov: 40 },
+        camera: {
+          azimuth: -24, elevation: 26, target: [0, 1.4, 0], fov: 40,
+          distance: starterCameraDistance(stageEl.clientWidth, stageEl.clientHeight),
+        },
         extras: (three) => {
           THREE = three;
           rootGroup = new THREE.Group();

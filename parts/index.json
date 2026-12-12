@@ -4,7 +4,7 @@
   "licence": "CC0-1.0",
   "material_manifest": "kit/materials/manifest.json",
   "total_slots": 40,
-  "built_slots": 20,
+  "built_slots": 25,
   "slots": [
     {
       "id": "r001",
@@ -25,18 +25,38 @@
         "yaw_deg": 18
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          2.404,
+          4.73,
+          2.404
+        ],
+        "triangles": 14812,
+        "materials": [
+          "cast_iron_dark",
+          "frosted_skylight_glass",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 850909
+      },
+      "thumb": "thumbs/r001.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r001/build.py",
-          "bytes": 15961,
-          "sha256": "7e2f431f9a2f814d99589d4caafc46b0d14d4b77bd557e7aec4741ceb91b69e0"
+          "bytes": 22243,
+          "sha256": "be1670e4b9a58c9422ccac8cda861b771f7d32e1371e02af97a45e6aab712c25"
         },
         "part_gltf": {
           "path": "parts/r001/part.gltf",
-          "bytes": 1483149,
-          "sha256": "a5aa73774bec5a585e0470a4354c339cb85cd356e2c9dcc5a4f7fac7c6b8ccb5"
+          "bytes": 1843342,
+          "sha256": "d3765adbb64b12b22fa13a280e608cdb17a7961a28fe4f09c330399a5949c5cf"
         },
         "part_json": {
           "path": "parts/r001/part.json",
@@ -64,18 +84,37 @@
         "yaw_deg": 8
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          2.529,
+          1.732,
+          1.463
+        ],
+        "triangles": 17832,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper"
+        ]
+      },
+      "sheet": {
+        "bytes": 844802
+      },
+      "thumb": "thumbs/r002.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r002/build.py",
-          "bytes": 12108,
-          "sha256": "d58ab8e0394c8bc1c25ee9d5fa7d184e58a80102cac1620f49bf54adb6ae2f96"
+          "bytes": 18629,
+          "sha256": "8181899f5b3bbce7c7bc6140a7457de5d09cd4aa845cb8f81dd88af9a9086594"
         },
         "part_gltf": {
           "path": "parts/r002/part.gltf",
-          "bytes": 1644904,
-          "sha256": "daa08e966d7c3ff86770024baa7293ddc737ea319bce9446823ba1efce365515"
+          "bytes": 1801782,
+          "sha256": "bb4bd5f0494926fe29f64bbb80f4889c8a1c24e6e2f600802be0394a472792b5"
         },
         "part_json": {
           "path": "parts/r002/part.json",
@@ -103,18 +142,39 @@
         "yaw_deg": 5
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          1.7666,
+          3.409,
+          1.06
+        ],
+        "triangles": 11400,
+        "materials": [
+          "aged_red_brick",
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper",
+          "terracotta_clay"
+        ]
+      },
+      "sheet": {
+        "bytes": 656837
+      },
+      "thumb": "thumbs/r003.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r003/build.py",
-          "bytes": 11288,
-          "sha256": "94d4b619b2bf4977ff614fb0c6d516a0b3f2c4de19ea8a3b2fa9f69b10171287"
+          "bytes": 15273,
+          "sha256": "48dc6e7cbb35044d93bd3454e94201ee42a5ff81081a08f6b691f48484fc4464"
         },
         "part_gltf": {
           "path": "parts/r003/part.gltf",
-          "bytes": 1484167,
-          "sha256": "4d36a66c235a59801edcecd4a08e15921001384c87abd07e53dc483b78f191dd"
+          "bytes": 1702691,
+          "sha256": "813edfa0709fe95f6a85f03a31910864e07dafbe9c9ce358f28c69d2d7299367"
         },
         "part_json": {
           "path": "parts/r003/part.json",
@@ -142,18 +202,38 @@
         "yaw_deg": -22
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          2.105,
+          1.3065,
+          1.0346
+        ],
+        "triangles": 16046,
+        "materials": [
+          "cast_iron_dark",
+          "dark_soil_foliage",
+          "limestone_coping",
+          "terracotta_clay",
+          "warm_lantern_glow",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 814108
+      },
+      "thumb": "thumbs/r004.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r004/build.py",
-          "bytes": 12785,
-          "sha256": "615bd14b7c3b6dbfe0933b1f69068322063cbb1187daf77a366004578783fd5e"
+          "bytes": 19523,
+          "sha256": "a9223e47eca9eb2262e1892fff27689dbdcab7305902e6423fee912e78eda88e"
         },
         "part_gltf": {
           "path": "parts/r004/part.gltf",
-          "bytes": 1618616,
-          "sha256": "8a1d0b8b61f2d88f541660d42d196453b8ff7ee931693e9dcf6519f932cd8700"
+          "bytes": 1944715,
+          "sha256": "f6caf397481e0baa9ae68ee2ce8c27cd012c5537459a58c382c81bc7f19e54f5"
         },
         "part_json": {
           "path": "parts/r004/part.json",
@@ -181,18 +261,40 @@
         "yaw_deg": -12
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          3.4274,
+          2.9358,
+          2.734
+        ],
+        "triangles": 10820,
+        "materials": [
+          "aged_red_brick",
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "frosted_skylight_glass",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper",
+          "warm_lantern_glow"
+        ]
+      },
+      "sheet": {
+        "bytes": 960250
+      },
+      "thumb": "thumbs/r005.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r005/build.py",
-          "bytes": 14396,
-          "sha256": "e1d0b38eb9364ec289259facbf86524eecf0087a616fbd3bc9756c787b87ac55"
+          "bytes": 18534,
+          "sha256": "66ef35a00de6522a530ba5b0f1ca7179623a2be98e15097e8a9f2898c05f219b"
         },
         "part_gltf": {
           "path": "parts/r005/part.gltf",
-          "bytes": 1706357,
-          "sha256": "efc019f682a56791e64da99c1d7bcf321c5884ce7e6ca10506b3655efdf8ad80"
+          "bytes": 1928212,
+          "sha256": "986edcf031a4c6b3f7e442fc8e5bbc84cecf49cb62af269824878c91aba9c66c"
         },
         "part_json": {
           "path": "parts/r005/part.json",
@@ -214,18 +316,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          1.48,
+          2.0096,
+          1.48
+        ],
+        "triangles": 12432,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper"
+        ]
+      },
+      "sheet": {
+        "bytes": 696392
+      },
+      "thumb": "thumbs/r006.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r006/build.py",
-          "bytes": 11295,
-          "sha256": "6b908cbe32837b1306e5c27bfaaf32b176f954bb3909b45f55b70d014bb66a96"
+          "bytes": 17483,
+          "sha256": "fbefb1fd3f5e2f9975100f303e3ee45aabe1b1b7ed742442d658407edc72d8c0"
         },
         "part_gltf": {
           "path": "parts/r006/part.gltf",
-          "bytes": 1013408,
-          "sha256": "2b8f8cf64dc3f492409a56f708a0761fd3204800f83e46b07fad0891552bb30c"
+          "bytes": 1396970,
+          "sha256": "8398b5ea5a97fc8b26f2d784c89fe5a66d71365404fbaca2e36d501f23d349d0"
         },
         "part_json": {
           "path": "parts/r006/part.json",
@@ -247,18 +368,38 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          0.74,
+          2.9,
+          0.62
+        ],
+        "triangles": 12664,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "frosted_skylight_glass",
+          "limestone_coping",
+          "oxidized_copper",
+          "warm_lantern_glow"
+        ]
+      },
+      "sheet": {
+        "bytes": 447926
+      },
+      "thumb": "thumbs/r007.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r007/build.py",
-          "bytes": 8112,
-          "sha256": "90731751e7bc9e06387d41328dbe49d1f6efba2477358c0a8c824150469e78a9"
+          "bytes": 13321,
+          "sha256": "5214ac9edc24f07b8e3e747defbed9c6b069f3ee0612bb90689c63c0e946ff17"
         },
         "part_gltf": {
           "path": "parts/r007/part.gltf",
-          "bytes": 1160762,
-          "sha256": "e03c6a98d027c7034d21c577a1d3bf07d5d2d04e52107a2629f0acd24e749080"
+          "bytes": 1573483,
+          "sha256": "dd64e06cf6788b535a2d3827694284fe4a762085fdf030fd4f9b23af3518ad4e"
         },
         "part_json": {
           "path": "parts/r007/part.json",
@@ -280,18 +421,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          0.86,
+          0.8677,
+          0.9289
+        ],
+        "triangles": 8200,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "limestone_coping",
+          "oxidized_copper",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 829049
+      },
+      "thumb": "thumbs/r008.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r008/build.py",
-          "bytes": 7110,
-          "sha256": "7f5850d9c6513a4d9ae313daa3eba75b9e7f6140b23f0ba77c8e7a338d346851"
+          "bytes": 14113,
+          "sha256": "0ef85177b179c5b3aaef2bd517795fcf8682075d9788f40a8429ea88c790b868"
         },
         "part_gltf": {
           "path": "parts/r008/part.gltf",
-          "bytes": 849500,
-          "sha256": "7d0745692c40ea50565ae31f54359d4f0cbab56160e39c3b0157839a58933cf9"
+          "bytes": 1185411,
+          "sha256": "f7b300d2db992c58bef7c14dd198d469f22816c161386826bc42c19db2acfdc2"
         },
         "part_json": {
           "path": "parts/r008/part.json",
@@ -313,18 +473,38 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          4,
+          2.768,
+          3.184
+        ],
+        "triangles": 15636,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "limestone_coping",
+          "oxidized_copper",
+          "warm_lantern_glow",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 772183
+      },
+      "thumb": "thumbs/r009.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r009/build.py",
-          "bytes": 7379,
-          "sha256": "492147e2e0d0cd9859ffd77ba0dae004b2e1e8af0116d5090e3aa7bb04191fef"
+          "bytes": 14022,
+          "sha256": "6f0dc1f6c1b8438fe268cfa5a921d8d5c8fd6a87978ab8737fa17cecddd10031"
         },
         "part_gltf": {
           "path": "parts/r009/part.gltf",
-          "bytes": 1311710,
-          "sha256": "751baf41d35702138ce4c3551382b2f8ea979f9628cbff29209ae0d46141b026"
+          "bytes": 1931223,
+          "sha256": "eea5f14a5a1b88933ed0c0f49a72a7308f7a4a141feb3cb03b33fa435b8626b8"
         },
         "part_json": {
           "path": "parts/r009/part.json",
@@ -346,18 +526,38 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          1.38,
+          0.8595,
+          1.38
+        ],
+        "triangles": 9844,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper",
+          "roof_membrane_slate"
+        ]
+      },
+      "sheet": {
+        "bytes": 828238
+      },
+      "thumb": "thumbs/r010.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r010/build.py",
-          "bytes": 8404,
-          "sha256": "70eaa4c52ae876f1e3a7e3d8e2c47e7d70dbd40a6b4f7b44db21e9b116a2a520"
+          "bytes": 13836,
+          "sha256": "54900f37d8daca77a082935e582d94f8dbaeb230ece453e864fc56845590f3be"
         },
         "part_gltf": {
           "path": "parts/r010/part.gltf",
-          "bytes": 921016,
-          "sha256": "76e779c6d8e3a69eab0cb4c6b45ebe74455361c63f1ce934b3ad965710cd10eb"
+          "bytes": 1603518,
+          "sha256": "d42b8d0b260d011c3ca43cbaaf322875208b51cb7085d37c0beb2bd97426e4ff"
         },
         "part_json": {
           "path": "parts/r010/part.json",
@@ -379,18 +579,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          1.082,
+          1.028,
+          1.089
+        ],
+        "triangles": 11992,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper"
+        ]
+      },
+      "sheet": {
+        "bytes": 935002
+      },
+      "thumb": "thumbs/r011.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r011/build.py",
-          "bytes": 7577,
-          "sha256": "de0db7356be3073254625813659446a77ec12d89c1f123600aabe9ed7de1bc98"
+          "bytes": 13745,
+          "sha256": "56c2d4550e08a5ad38dad20e1b693afb8de425dd7c3de22acce1456edacdc1b2"
         },
         "part_gltf": {
           "path": "parts/r011/part.gltf",
-          "bytes": 927510,
-          "sha256": "85586fed7667863e0976f1f3b88782f030a44ebb6ac0939894e06b6ee0131308"
+          "bytes": 1342581,
+          "sha256": "de596dd0c0eabde5fcbeaa20c4acb9d79bdcd05b892b8218559523d04b2f3730"
         },
         "part_json": {
           "path": "parts/r011/part.json",
@@ -412,18 +631,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          0.78,
+          1.34,
+          0.54
+        ],
+        "triangles": 7968,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper"
+        ]
+      },
+      "sheet": {
+        "bytes": 568615
+      },
+      "thumb": "thumbs/r012.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r012/build.py",
-          "bytes": 7888,
-          "sha256": "a59c1bef0593881da65a8f82baec3053d8eeebe401363c8abbe56ef97fa07e03"
+          "bytes": 14959,
+          "sha256": "8320cc11d4df9fe8e8deeb1cb6a8b71fec85db0506ecc92d0beead5680aa2968"
         },
         "part_gltf": {
           "path": "parts/r012/part.gltf",
-          "bytes": 877517,
-          "sha256": "66a5b24cbba4dc4fcfdf282cb1921147328662347162fbcdbee1824e001564b3"
+          "bytes": 1175895,
+          "sha256": "038cc60fdf6f5695e78b06cda10c651b45a6ebfdf303a99c869b877c8d2c652f"
         },
         "part_json": {
           "path": "parts/r012/part.json",
@@ -445,18 +683,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          0.675,
+          2.721,
+          0.652
+        ],
+        "triangles": 11212,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper"
+        ]
+      },
+      "sheet": {
+        "bytes": 468563
+      },
+      "thumb": "thumbs/r013.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r013/build.py",
-          "bytes": 7038,
-          "sha256": "e4d75d9c214de0fa7d189d0dc6eafdd23ec76aa73ccec5027ade7d8ec8aef8ca"
+          "bytes": 12497,
+          "sha256": "94bb2fffd5aecb6510500cb7bdf8aa49b67a62e9c545d0d49b0acf718b2933a8"
         },
         "part_gltf": {
           "path": "parts/r013/part.gltf",
-          "bytes": 954027,
-          "sha256": "45d62bdedb5acc8b12e957ffb8f5d922c5917d4a5270c17a0d78eda688ba1fb5"
+          "bytes": 1302633,
+          "sha256": "e0231346cebe279359b3a5484890dd1d5d3b93343dac5a1bf8830fd5408e7745"
         },
         "part_json": {
           "path": "parts/r013/part.json",
@@ -478,18 +735,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          2.48,
+          1.4395,
+          1.06
+        ],
+        "triangles": 12776,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper"
+        ]
+      },
+      "sheet": {
+        "bytes": 733729
+      },
+      "thumb": "thumbs/r014.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r014/build.py",
-          "bytes": 7657,
-          "sha256": "c876bf19f8519dece6931a905380680cb36c495be8fffdf716dcf3205c2e628a"
+          "bytes": 12231,
+          "sha256": "c336ff55c94025f490c4542a0ee0feec4e220a72c75917a989395685b2f865ab"
         },
         "part_gltf": {
           "path": "parts/r014/part.gltf",
-          "bytes": 1240433,
-          "sha256": "7fc2a3aeb22bff87e51ba838845f59c2f09c31c92983dcdbfb4c65a865155c64"
+          "bytes": 1562032,
+          "sha256": "6adfbfda942ba81f0402e3efc2f88f266ef74c4c4d2adc2d80f10ffa2351af88"
         },
         "part_json": {
           "path": "parts/r014/part.json",
@@ -511,18 +787,38 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          1.04,
+          0.7869,
+          1.04
+        ],
+        "triangles": 10584,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "limestone_coping",
+          "oxidized_copper",
+          "roof_membrane_slate",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 715094
+      },
+      "thumb": "thumbs/r015.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r015/build.py",
-          "bytes": 7585,
-          "sha256": "bcab079866c7fca987a17fa2a52944d87faff247799bc714e1ef8d0b427ff057"
+          "bytes": 14309,
+          "sha256": "858c210549524bcf1e3774be5ec7c0b837e191541b5e2796b3301c09f67f8a9f"
         },
         "part_gltf": {
           "path": "parts/r015/part.gltf",
-          "bytes": 944710,
-          "sha256": "a4dcb3967c61bf835514fde4ee6f6d115b1141d3520ce1837554f0bc492beb58"
+          "bytes": 1567375,
+          "sha256": "0bdb33dad567e7cefb28eaf817f56d54b3f162161fdd9a107130cc0f8f62c78d"
         },
         "part_json": {
           "path": "parts/r015/part.json",
@@ -544,18 +840,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          0.7241,
+          1.215,
+          0.7
+        ],
+        "triangles": 11396,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "limestone_coping",
+          "oxidized_copper",
+          "terracotta_clay"
+        ]
+      },
+      "sheet": {
+        "bytes": 689319
+      },
+      "thumb": "thumbs/r016.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r016/build.py",
-          "bytes": 8226,
-          "sha256": "ac385c35d625c453f0cffac7b23947f25969cfb74b00f3c339d5d9ed50372cfd"
+          "bytes": 15101,
+          "sha256": "b45497f6b57c606e4aa339eacfea3858d6c9737844d0eab58a83e782f56aa37a"
         },
         "part_gltf": {
           "path": "parts/r016/part.gltf",
-          "bytes": 842879,
-          "sha256": "adadb13f9bce1f83e3a5b8ff5f4130ab11ab0cbf8a6a87b05ae7145cabb5d15b"
+          "bytes": 1281469,
+          "sha256": "529af714b7c21881bdc5c1ea04eaa3f47ec3f4fb2f3a8060fb539fbad9e82c75"
         },
         "part_json": {
           "path": "parts/r016/part.json",
@@ -577,18 +892,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          2.1,
+          0.6484,
+          0.5898
+        ],
+        "triangles": 9336,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "limestone_coping",
+          "oxidized_copper",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 634818
+      },
+      "thumb": "thumbs/r017.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r017/build.py",
-          "bytes": 6121,
-          "sha256": "ec96dbeca37825cb7402059c80719631aa8537dde5d33c12791fbcc2c7a19a64"
+          "bytes": 12933,
+          "sha256": "46fa87af6540ac53b7c320982594309977af26e34950d16d77b8abe28d75a51a"
         },
         "part_gltf": {
           "path": "parts/r017/part.gltf",
-          "bytes": 904074,
-          "sha256": "717d05fc6f9b9cb05288875da24d7765698c4562442f344636f5769cc988986b"
+          "bytes": 1212001,
+          "sha256": "9dd4d7f47c45e458fb20ebeaeb41128cddcd7b710a69e1f671173bfc0fb90e0c"
         },
         "part_json": {
           "path": "parts/r017/part.json",
@@ -610,18 +944,38 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          1.02,
+          1.95,
+          1.02
+        ],
+        "triangles": 8968,
+        "materials": [
+          "aged_red_brick",
+          "cast_iron_dark",
+          "frosted_skylight_glass",
+          "limestone_coping",
+          "oxidized_copper",
+          "warm_lantern_glow"
+        ]
+      },
+      "sheet": {
+        "bytes": 723808
+      },
+      "thumb": "thumbs/r018.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r018/build.py",
-          "bytes": 6554,
-          "sha256": "83faa5af0cd37f07649432652b13bb1922688a3867e6bd16489ca4f605c46008"
+          "bytes": 11700,
+          "sha256": "a77947e75c999ce7dd8c8abc41006ad6e673289fbea4a3d591e3549592f7770a"
         },
         "part_gltf": {
           "path": "parts/r018/part.gltf",
-          "bytes": 1023322,
-          "sha256": "9e828e0394a1ad8691dbbadbb5972cd391afc2ee5bf8b77d8ea922d5c8ba046b"
+          "bytes": 1429876,
+          "sha256": "ff7ea2747c45777509c808b6f9a344835616d57ead358096086154b47ace178a"
         },
         "part_json": {
           "path": "parts/r018/part.json",
@@ -643,18 +997,37 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          2.954,
+          1.09,
+          0.82
+        ],
+        "triangles": 14704,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper"
+        ]
+      },
+      "sheet": {
+        "bytes": 666729
+      },
+      "thumb": "thumbs/r019.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r019/build.py",
-          "bytes": 7920,
-          "sha256": "4221d5a74bf5fb99110bf6d11eb2ad3276c036e617772ef0c84dd9c3400ba9f7"
+          "bytes": 13188,
+          "sha256": "d1937301b5aa9a0869faac3555fb6c2146d082e56469a6b21d1b62f9671bb467"
         },
         "part_gltf": {
           "path": "parts/r019/part.gltf",
-          "bytes": 1243817,
-          "sha256": "a49f8b042c004816af0d71f5f6cef38a91d677bb35f833998e322920f56d94af"
+          "bytes": 1540685,
+          "sha256": "fc87fc66812bb30f4a096639bc58c1d0ad0aa0baa0487376b529d2142b871acd"
         },
         "part_json": {
           "path": "parts/r019/part.json",
@@ -676,18 +1049,38 @@
         "center_tolerance_m": 0.25
       },
       "handle": "~rooftop-kit-smith",
+      "geometry": {
+        "size_m": [
+          0.4,
+          1.057,
+          0.4
+        ],
+        "triangles": 9584,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "frosted_skylight_glass",
+          "limestone_coping",
+          "oxidized_copper",
+          "warm_lantern_glow"
+        ]
+      },
+      "sheet": {
+        "bytes": 565486
+      },
+      "thumb": "thumbs/r020.jpg",
       "licence": "CC0-1.0",
       "attested_original": true,
       "files": {
         "build_py": {
           "path": "parts/r020/build.py",
-          "bytes": 6462,
-          "sha256": "baca179d319796ca66bc5e478c4faadb85b64b3795ac59bf7e715a5790780422"
+          "bytes": 10236,
+          "sha256": "54fe2f8faa119b76e9747ba4ccdbdf22dcfe88fed1ff2d92020e1cd88070809c"
         },
         "part_gltf": {
           "path": "parts/r020/part.gltf",
-          "bytes": 770034,
-          "sha256": "d0f6b38cd096a07edf92db21775f6ef01e864e0916ac365ead06622984260866"
+          "bytes": 1281299,
+          "sha256": "a24c50b1e86a5d5a56ec7fcf27ae5688d207fc9de41e51c80bd6c33d2b4ef22f"
         },
         "part_json": {
           "path": "parts/r020/part.json",
@@ -700,13 +1093,53 @@
       "id": "r021",
       "title": "Ballasted Dual-Panel Solar Rack",
       "tier": "standard",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 2.4,
         "max_depth_z": 1.8,
         "max_height_y": 1.4,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~studio-vet-gamma",
+      "geometry": {
+        "size_m": [
+          2.245,
+          1.0279,
+          1.6536
+        ],
+        "triangles": 14196,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "frosted_skylight_glass",
+          "galvanized_steel",
+          "limestone_coping",
+          "roof_membrane_slate"
+        ]
+      },
+      "sheet": {
+        "bytes": 856579
+      },
+      "thumb": "thumbs/r021.jpg",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r021/build.py",
+          "bytes": 21625,
+          "sha256": "a0c5baa5947a68d07f5c73aac1ff1bde8e31ea95f88f50bbf8e0ad986895b049"
+        },
+        "part_gltf": {
+          "path": "parts/r021/part.gltf",
+          "bytes": 1892171,
+          "sha256": "fe19a59d88afae1a5b3d5fc510e225cbb516ca13d727d68b88c95a6e7bf28448"
+        },
+        "part_json": {
+          "path": "parts/r021/part.json",
+          "bytes": 153,
+          "sha256": "b8398663dfc8da3586fc6908573cc2616672bf30de28c6a2cd272e851184891f"
+        }
       }
     },
     {
@@ -765,13 +1198,52 @@
       "id": "r026",
       "title": "Rooftop Architectural Flagpole Base",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1,
         "max_depth_z": 1,
         "max_height_y": 3.8,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~kestrel-workshop",
+      "geometry": {
+        "size_m": [
+          0.86,
+          3.735,
+          0.86
+        ],
+        "triangles": 12190,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "oxidized_copper",
+          "roof_membrane_slate"
+        ]
+      },
+      "sheet": {
+        "bytes": 409247
+      },
+      "thumb": "thumbs/r026.jpg",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r026/build.py",
+          "bytes": 14860,
+          "sha256": "64e4f448cb06c0b49846623fce469d245044afc82735643f156e8c23a1c429d9"
+        },
+        "part_gltf": {
+          "path": "parts/r026/part.gltf",
+          "bytes": 1389753,
+          "sha256": "3d15fc4d5b84490d423a07f174bd124de67ec505ba34a004d4f70761efc75689"
+        },
+        "part_json": {
+          "path": "parts/r026/part.json",
+          "bytes": 157,
+          "sha256": "95e59c25264a58ff99cea3a8ce25f0cfca5aca8cff9b4b27f40020024a8789a6"
+        }
       }
     },
     {
@@ -804,13 +1276,54 @@
       "id": "r029",
       "title": "Anemometer & Weather Station Mast",
       "tier": "standard",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1,
         "max_depth_z": 1,
         "max_height_y": 2.8,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~loopfunder-team",
+      "geometry": {
+        "size_m": [
+          0.9108,
+          2.168,
+          0.8692
+        ],
+        "triangles": 15252,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "frosted_skylight_glass",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper",
+          "terracotta_clay"
+        ]
+      },
+      "sheet": {
+        "bytes": 580501
+      },
+      "thumb": "thumbs/r029.jpg",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r029/build.py",
+          "bytes": 18017,
+          "sha256": "e604c20e7f719cb5178f4d4b7b0ed83f305e97f4779d45717649b17f68796d9b"
+        },
+        "part_gltf": {
+          "path": "parts/r029/part.gltf",
+          "bytes": 1821083,
+          "sha256": "9538b5cc8d2cc5bcf5b94506350b58c715dadcf1ddf361e2ddb21a6d1459637a"
+        },
+        "part_json": {
+          "path": "parts/r029/part.json",
+          "bytes": 154,
+          "sha256": "797bd3e47a8ea59da746f3bc3608c176de9f1774fdfb49881b60132439652f08"
+        }
       }
     },
     {
@@ -869,13 +1382,53 @@
       "id": "r034",
       "title": "Trellis Cedar Planter with Climbing Ivy",
       "tier": "standard",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1.8,
         "max_depth_z": 0.8,
         "max_height_y": 2.2,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~loopfunder-team",
+      "geometry": {
+        "size_m": [
+          1.678,
+          2.0886,
+          0.7689
+        ],
+        "triangles": 18824,
+        "materials": [
+          "cast_iron_dark",
+          "dark_soil_foliage",
+          "limestone_coping",
+          "oxidized_copper",
+          "warm_lantern_glow",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 783065
+      },
+      "thumb": "thumbs/r034.jpg",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r034/build.py",
+          "bytes": 16184,
+          "sha256": "7849055e02298cab6637f2a6fa2c96ac23413efc938c4cb4d380d1be22baebb0"
+        },
+        "part_gltf": {
+          "path": "parts/r034/part.gltf",
+          "bytes": 1990247,
+          "sha256": "464588cb78836badb4ce765ddaa576ced5b8ca46f0dd4e08eb9f9b59336f0115"
+        },
+        "part_json": {
+          "path": "parts/r034/part.json",
+          "bytes": 160,
+          "sha256": "2859be25fddca542de42fee63a7b3a25ef8ebc9d48a12f10d96337c2f8f5f875"
+        }
       }
     },
     {
@@ -908,13 +1461,54 @@
       "id": "r037",
       "title": "Staved Rainwater Cistern Barrel",
       "tier": "starter",
-      "status": "open",
+      "status": "built",
       "bounds_m": {
         "max_width_x": 1.2,
         "max_depth_z": 1.2,
         "max_height_y": 1.5,
         "ground_tolerance_m": 0.025,
         "center_tolerance_m": 0.25
+      },
+      "handle": "~loopfunder-team",
+      "geometry": {
+        "size_m": [
+          0.9622,
+          1.414,
+          1.0646
+        ],
+        "triangles": 14864,
+        "materials": [
+          "brushed_aluminum",
+          "cast_iron_dark",
+          "galvanized_steel",
+          "limestone_coping",
+          "oxidized_copper",
+          "terracotta_clay",
+          "weathered_cedar"
+        ]
+      },
+      "sheet": {
+        "bytes": 782066
+      },
+      "thumb": "thumbs/r037.jpg",
+      "licence": "CC0-1.0",
+      "attested_original": true,
+      "files": {
+        "build_py": {
+          "path": "parts/r037/build.py",
+          "bytes": 15960,
+          "sha256": "0c631b24d0ff01e3a1c7226a7f7c39f7663bfedefb48f2ac3493a1fc089ba08d"
+        },
+        "part_gltf": {
+          "path": "parts/r037/part.gltf",
+          "bytes": 1730984,
+          "sha256": "975d99ec4617472610e7d2fc358a56ac99771ab841e8f89bec66fd88fcf3b539"
+        },
+        "part_json": {
+          "path": "parts/r037/part.json",
+          "bytes": 152,
+          "sha256": "f1e1fc7220037f1c932c5855fa3eea48ea01bf66844c1276ed8d581fb044ae08"
+        }
       }
     },
     {
