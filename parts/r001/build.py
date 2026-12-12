@@ -14,12 +14,25 @@ from kit.lib.materials import load_material, apply_box_uv
 def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     if smooth:
         for p in mesh.polygons:
             p.use_smooth = True
+        mesh.set_sharp_from_angle(angle=math.radians(36))
     apply_box_uv(mesh, scale=uv_scale)
+    if mat_name == "weathered_cedar":
+        _timber_uv(mesh)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.data.materials.append(load_material(mat_name))
@@ -35,7 +48,8 @@ def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
     if bevel > 0.0:
         verts = res["verts"]
-        edges = list({e for v in verts for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in verts for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
 
 
@@ -88,6 +102,89 @@ def _add_ring_tube(bm, center_z, radius, half_h, thick, segs=40):
         bm.faces.new((verts_in_b[j], verts_in_b[i], verts_in_t[i], verts_in_t[j]))
         bm.faces.new((verts_in_t[i], verts_out_t[i], verts_out_t[j], verts_in_t[j]))
         bm.faces.new((verts_out_b[i], verts_in_b[i], verts_in_b[j], verts_out_b[j]))
+
+
+def _timber_uv(mesh):
+    """Cut each board along its own grain, with one cedar strip across its width."""
+    coords = [v.co.copy() for v in mesh.vertices]
+    neighbours = [[] for _ in coords]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        neighbours[a].append(b)
+        neighbours[b].append(a)
+    boards = {}
+    for first in range(len(coords)):
+        if first in boards:
+            continue
+        stack, indices = [first], {first}
+        axis = Vector((0, 0, 0))
+        while stack:
+            i = stack.pop()
+            for j in neighbours[i]:
+                delta = coords[j] - coords[i]
+                if delta.length_squared > axis.length_squared:
+                    axis = delta
+                if j not in indices:
+                    stack.append(j)
+                    indices.add(j)
+        axis.normalize()
+        center = sum((coords[i] for i in sorted(indices)), Vector()) / len(indices)
+        breadth = max((coords[i] - center).cross(axis).length for i in indices)
+        for i in indices:
+            boards[i] = (axis, center, breadth, first)
+    uv = mesh.uv_layers.active.data
+    for face in mesh.polygons:
+        axis, center, half_width, seed = boards[face.vertices[0]]
+        across = face.normal.cross(axis)
+        if across.length < .25 or half_width < .001:
+            continue
+        across.normalize()
+        for k in face.loop_indices:
+            delta = coords[mesh.loops[k].vertex_index] - center
+            uv[k].uv = (delta.dot(axis) * .73 + (seed * .618) % 1,
+                        ((seed * 5 % 7) % 6 + .5 + .40 * delta.dot(across) / half_width) / 6)
+
+
+def _turn(bm, center, profile, n=32, axis=(0, 0, 1), close=False):
+    """Lathe a sequence of (height, radius) stations. Closed profiles leave a bore."""
+    origin = Vector(center)
+    frame = Vector((0, 0, 1)).rotation_difference(Vector(axis).normalized())
+    rings = []
+    for z, radius in profile:
+        ring = []
+        for j in range(n):
+            a = math.tau * j / n
+            point = Vector((radius * math.cos(a), radius * math.sin(a), z))
+            ring.append(bm.verts.new(origin + frame @ point))
+        rings.append(ring)
+    _stitch(bm, rings, close)
+
+
+def _wire(bm, path, radius, normal, n=10):
+    """Carry a circular section along a bent wire or cast rib."""
+    path = [Vector(p) for p in path]
+    u = Vector(normal).normalized()
+    rings = []
+    for j, p in enumerate(path):
+        axis = (path[min(j + 1, len(path) - 1)] - path[max(0, j - 1)]).normalized()
+        v = axis.cross(u).normalized()
+        u = v.cross(axis).normalized()
+        ring = []
+        for k in range(n):
+            a = math.tau * k / n
+            ring.append(bm.verts.new(p + radius * (math.cos(a) * u + math.sin(a) * v)))
+        rings.append(ring)
+    _stitch(bm, rings)
+
+
+def _stitch(bm, rings, close=False):
+    for i in range(len(rings) if close else len(rings) - 1):
+        a, b = rings[i], rings[(i + 1) % len(rings)]
+        for j in range(len(a)):
+            bm.faces.new((a[j - 1], a[j], b[j], b[j - 1]))
+    if not close:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
 
 
 def build():
@@ -163,7 +260,7 @@ def build():
         _add_box(bm_iron, (0.0, y_off, 1.655), (span, 0.115, 0.022), bevel=0.003)
         _add_box(bm_iron, (0.0, y_off, 1.545), (span, 0.115, 0.022), bevel=0.003)
 
-    # 7 Tensioned Steel Barrel Hoops (tighter near bottom for hydrostatic pressure)
+    # 8 Tensioned Steel Barrel Hoops (tighter near bottom for hydrostatic pressure)
     tank_z0 = 1.80
     tank_z1 = 3.86
     r_bot = 1.02
@@ -171,8 +268,8 @@ def build():
     hoop_zs = [1.92, 2.09, 2.29, 2.53, 2.82, 3.16, 3.58, 3.78]
     for idx, hz in enumerate(hoop_zs):
         frac = (hz - tank_z0) / (tank_z1 - tank_z0)
-        hr = r_bot * (1.0 - frac) + r_top * frac + 0.012
-        _add_ring_tube(bm_iron, hz, hr, half_h=0.022, thick=0.016, segs=44)
+        hr = r_bot * (1.0 - frac) + r_top * frac - .005
+        _add_ring_tube(bm_iron, hz, hr, half_h=.021, thick=.023, segs=56)
         # Cast-iron turnbuckle lug + threaded tension bolt alternating around barrel
         ang = idx * 0.85 + 0.4
         lx = (hr + 0.032) * math.cos(ang)
@@ -217,8 +314,7 @@ def build():
         for k in range(cage_segs + 1):
             a = lad_ang - math.pi * 0.62 + (math.pi * 1.24 * k) / cage_segs
             pts.append(Vector((cage_center.x + cage_r * math.cos(a), cage_center.y + cage_r * math.sin(a), cz)))
-        for k in range(cage_segs):
-            _add_cyl(bm_iron, pts[k], pts[k + 1], 0.011, 0.011, segs=6)
+        _wire(bm_iron, pts, .011, (0, 0, 1), n=8)
         # Connect left and right hoop endpoints solidly into the ladder side rails
         rail_l = lad_dir * lad_r - lad_tan * rail_w
         rail_r = lad_dir * lad_r + lad_tan * rail_w
@@ -232,7 +328,7 @@ def build():
         py = cage_center.y + 0.30 * math.sin(a)
         _add_cyl(bm_iron, (px, py, 2.35), (px, py, 3.72), 0.010, 0.010, segs=6)
 
-    _link_mesh("r001_cast_iron_structure", bm_iron, "cast_iron_dark", uv_scale=1.4, smooth=False)
+    _link_mesh("r001_cast_iron_structure", bm_iron, "cast_iron_dark", uv_scale=1.4, smooth=True)
 
     # 3. Weathered Cedar Chime Joists, Floor Deck & 28 Beveled Vertical Barrel Staves
     bm_cedar = bmesh.new()
@@ -249,7 +345,7 @@ def build():
     stave_thick = 0.068
     for i in range(num_staves):
         ang = i * d_ang
-        half_a = d_ang * 0.465  # narrow vertical stave seam gap
+        half_a = d_ang * .492  # narrow vertical stave seam gap
         a0, a1 = ang - half_a, ang + half_a
         c0, s0 = math.cos(a0), math.sin(a0)
         c1, s1 = math.cos(a1), math.sin(a1)
@@ -273,34 +369,9 @@ def build():
         bm_cedar.faces.new((v[4], v[5], v[6], v[7]))  # top
         bm_cedar.faces.new((v[3], v[2], v[1], v[0]))  # bottom
 
-    # Subtle bevel on all stave outer edges for crisp golden-hour highlights
-    bmesh.ops.recalc_face_normals(bm_cedar, faces=bm_cedar.faces)
-    mesh_cedar = bpy.data.meshes.new("r001_cedar_staves")
-    bm_cedar.to_mesh(mesh_cedar)
-    bm_cedar.free()
-
-    # Rotate box UVs 90 deg on vertical faces so wood grain runs vertically along staves
-    bm_uv = bmesh.new()
-    bm_uv.from_mesh(mesh_cedar)
-    uv_layer = bm_uv.loops.layers.uv.verify()
-    for face in bm_uv.faces:
-        n = face.normal
-        if abs(n.z) > 0.7:
-            for loop in face.loops:
-                co = loop.vert.co
-                loop[uv_layer].uv = (co.x * 0.9, co.y * 0.9)
-        else:
-            for loop in face.loops:
-                co = loop.vert.co
-                ang = math.atan2(co.y, co.x)
-                # Horizontal plank texture rotated 90 deg -> vertical wood fibers along Z
-                loop[uv_layer].uv = (co.z * 0.65, ang * 1.15)
-    bm_uv.to_mesh(mesh_cedar)
-    bm_uv.free()
-
-    obj_cedar = bpy.data.objects.new("r001_cedar_staves", mesh_cedar)
-    bpy.context.collection.objects.link(obj_cedar)
-    obj_cedar.data.materials.append(load_material("weathered_cedar"))
+    # Each stave has one continuous strip of cedar grain. The ends and
+    # both radial faces use area-preserving planar projections.
+    _link_mesh("r001_cedar_staves", bm_cedar, "weathered_cedar", .85)
 
     # 4. Conical Standing-Seam Oxidized Copper Roof Cap & Finial Vent
     bm_copper = bmesh.new()
@@ -342,6 +413,64 @@ def build():
     for cz in (0.82, 1.54, 2.30, 3.15):
         _add_cyl(bm_galv, (ov_x, ov_y, cz - 0.022), (ov_x, ov_y, cz + 0.022), 0.056, 0.056, segs=14)
     _link_mesh("r001_galvanized_piping", bm_galv, "galvanized_steel", uv_scale=1.6, smooth=True)
+
+    # Each steel tension band sits against the tapered barrel. A copper
+    # shoe, spindle and two hex nuts pick up every turnbuckle on the outside.
+    clasps = bmesh.new()
+    for i, height in enumerate(hoop_zs):
+        a = .40 + .85 * i
+        radius = r_bot + (r_top - r_bot) * (height - tank_z0) / (tank_z1 - tank_z0)
+        normal = Vector((math.cos(a), math.sin(a), 0))
+        along = Vector((-normal.y, normal.x, 0))
+        origin = Vector((0, 0, height)) + normal * (radius + .027)
+        for side in (-1, 1):
+            _turn(clasps, origin + along * (side * .059),
+                  [(0, .023), (.013, .023), (.016, .019)], n=6, axis=along * side)
+        _add_box(clasps, origin + normal * .027, (.007, .067, .039),
+                 Matrix.Rotation(a, 4, "Z"), bevel=.0015)
+    _link_mesh("r001_band_clasps", clasps, "oxidized_copper", 2.4)
+
+    # A protected glass column and a graduated galvanized scale between
+    # the ladder and overflow. The rail sweeps into a copper foot at each end.
+    glass, scale, fittings, pointer = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
+    _turn(glass, (-.135, -1.102, 0), [(2.037, .026), (3.637, .026)], n=24)
+    _add_box(scale, (-.056, -1.104, 2.832), (.086, .018, 1.563), bevel=.002)
+    _add_cyl(fittings, (-.19, -1.100, 2.02), (-.19, -1.100, 3.65), .009, segs=12)
+    for z in (2.049, 3.622):
+        _turn(fittings, (-.135, -1.102, z), [(-.052, .035), (-.048, .042),
+                                             (.040, .042), (.044, .035)], n=20)
+        _add_box(fittings, (-.103, -1.099, z), (.213, .039, .052), bevel=.004)
+        _add_cyl(fittings, (-.135, -1.102, z), (-.135, -.919, z), .025, segs=14)
+    for k in range(31):
+        z = 2.096 + .049 * k
+        width = .061 if k % 5 == 0 else .030
+        _add_box(pointer, (-.094 + width / 2, -1.115, z), (width, .006, .009))
+    _turn(fittings, (-.135, -1.102, 2.976), [(-.024, .031), (.024, .031)], n=18)
+    _add_box(fittings, (-.075, -1.123, 2.976), (.106, .008, .016))
+    _link_mesh("r001_sight_glass", glass, "frosted_skylight_glass", 2.2, smooth=True)
+    _link_mesh("r001_level_scale", scale, "galvanized_steel", 1.9)
+    _link_mesh("r001_level_fittings", fittings, "oxidized_copper", 2.1, smooth=True)
+    _link_mesh("r001_scale_marks", pointer, "cast_iron_dark", 2.2)
+
+    # Folded copper weather lip with a bail handle, pintles and keeper.
+    hatch, keeper = bmesh.new(), bmesh.new()
+    def hatch_point(x, y, z):
+        return Vector((hatch_dir.x, hatch_dir.y, 4.16)) + rot_h.to_3x3() @ Vector((x, y, z))
+    _add_box(hatch, hatch_point(0, 0, .051), (.338, .401, .016), rot_h, bevel=.004)
+    for y in (-.131, .131):
+        _add_cyl(keeper, hatch_point(-.158, y - .043, .065),
+                 hatch_point(-.158, y + .043, .065), .017, segs=12)
+        _add_box(keeper, hatch_point(-.093, y, .059), (.116, .037, .010),
+                 rot_h, bevel=.002)
+    path = [hatch_point(.103, y, z) for y, z in ((-.083, .044), (-.083, .102),
+            (-.071, .119), (.070, .119), (.083, .102), (.083, .044))]
+    _wire(keeper, path, .013, lad_dir, n=12)
+    for i in range(12):
+        a = i * math.tau / 12
+        _add_box(keeper, (.130 * math.cos(a), .130 * math.sin(a), peak_z + .036),
+                 (.016, .031, .042), Matrix.Rotation(a, 4, "Z"), bevel=.003)
+    _link_mesh("r001_access_hatch", hatch, "oxidized_copper", 2.3)
+    _link_mesh("r001_hatch_bail", keeper, "cast_iron_dark", 2.3, smooth=True)
 
 
 if __name__ == "__main__":

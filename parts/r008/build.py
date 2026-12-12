@@ -14,12 +14,25 @@ from kit.lib.materials import load_material, apply_box_uv
 def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     if smooth:
         for p in mesh.polygons:
             p.use_smooth = True
+        mesh.set_sharp_from_angle(angle=math.radians(36))
     apply_box_uv(mesh, scale=uv_scale)
+    if mat_name == "weathered_cedar":
+        _timber_uv(mesh)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.data.materials.append(load_material(mat_name))
@@ -35,7 +48,8 @@ def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
     if bevel > 0.0:
         verts = res["verts"]
-        edges = list({e for v in verts for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in verts for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
 
 
@@ -59,6 +73,89 @@ def _add_cyl(bm, p0, p1, r0, r1=None, segs=12, cap=True):
         depth=length,
         matrix=mat,
     )
+
+
+def _timber_uv(mesh):
+    """Cut each board along its own grain, with one cedar strip across its width."""
+    coords = [v.co.copy() for v in mesh.vertices]
+    neighbours = [[] for _ in coords]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        neighbours[a].append(b)
+        neighbours[b].append(a)
+    boards = {}
+    for first in range(len(coords)):
+        if first in boards:
+            continue
+        stack, indices = [first], {first}
+        axis = Vector((0, 0, 0))
+        while stack:
+            i = stack.pop()
+            for j in neighbours[i]:
+                delta = coords[j] - coords[i]
+                if delta.length_squared > axis.length_squared:
+                    axis = delta
+                if j not in indices:
+                    stack.append(j)
+                    indices.add(j)
+        axis.normalize()
+        center = sum((coords[i] for i in sorted(indices)), Vector()) / len(indices)
+        breadth = max((coords[i] - center).cross(axis).length for i in indices)
+        for i in indices:
+            boards[i] = (axis, center, breadth, first)
+    uv = mesh.uv_layers.active.data
+    for face in mesh.polygons:
+        axis, center, half_width, seed = boards[face.vertices[0]]
+        across = face.normal.cross(axis)
+        if across.length < .25 or half_width < .001:
+            continue
+        across.normalize()
+        for k in face.loop_indices:
+            delta = coords[mesh.loops[k].vertex_index] - center
+            uv[k].uv = (delta.dot(axis) * .73 + (seed * .618) % 1,
+                        ((seed * 5 % 7) % 6 + .5 + .40 * delta.dot(across) / half_width) / 6)
+
+
+def _turn(bm, center, profile, n=32, axis=(0, 0, 1), close=False):
+    """Lathe a sequence of (height, radius) stations. Closed profiles leave a bore."""
+    origin = Vector(center)
+    frame = Vector((0, 0, 1)).rotation_difference(Vector(axis).normalized())
+    rings = []
+    for z, radius in profile:
+        ring = []
+        for j in range(n):
+            a = math.tau * j / n
+            point = Vector((radius * math.cos(a), radius * math.sin(a), z))
+            ring.append(bm.verts.new(origin + frame @ point))
+        rings.append(ring)
+    _stitch(bm, rings, close)
+
+
+def _wire(bm, path, radius, normal, n=10):
+    """Carry a circular section along a bent wire or cast rib."""
+    path = [Vector(p) for p in path]
+    u = Vector(normal).normalized()
+    rings = []
+    for j, p in enumerate(path):
+        axis = (path[min(j + 1, len(path) - 1)] - path[max(0, j - 1)]).normalized()
+        v = axis.cross(u).normalized()
+        u = v.cross(axis).normalized()
+        ring = []
+        for k in range(n):
+            a = math.tau * k / n
+            ring.append(bm.verts.new(p + radius * (math.cos(a) * u + math.sin(a) * v)))
+        rings.append(ring)
+    _stitch(bm, rings)
+
+
+def _stitch(bm, rings, close=False):
+    for i in range(len(rings) if close else len(rings) - 1):
+        a, b = rings[i], rings[(i + 1) % len(rings)]
+        for j in range(len(a)):
+            bm.faces.new((a[j - 1], a[j], b[j], b[j - 1]))
+    if not close:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
 
 
 def build():
@@ -111,9 +208,9 @@ def build():
     seat_up = (rot_seat.to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized()
     for i in range(7):
         off = -0.27 + i * 0.088
-        drop = -0.024 if i == 0 else (-0.008 if i == 1 else 0.0)
+        drop = -.009 if i == 0 else (-.003 if i == 1 else .004)
         p = seat_center + seat_fwd * off + seat_up * drop
-        slat_rot = rot_seat @ (Matrix.Rotation(math.radians(-18.0), 4, "X") if i == 0 else Matrix.Identity(4))
+        slat_rot = rot_seat @ (Matrix.Rotation(math.radians(18.0), 4, "X") if i == 0 else Matrix.Identity(4))
         _add_box(bm_cedar, p, (0.68, 0.072, 0.024), rot_mat=slat_rot, bevel=0.004)
 
     # 8 backrest slats
@@ -122,7 +219,7 @@ def build():
     back_norm = (rot_back.to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized()
     for i in range(8):
         off = -0.24 + i * 0.074
-        p = back_center + back_up_dir * off - back_norm * 0.018
+        p = back_center + back_up_dir * off + back_norm * .028
         _add_box(bm_cedar, p, (0.66, 0.060, 0.022), rot_mat=rot_back, bevel=0.004)
 
     # Wide sculpted cedar armrests
@@ -134,19 +231,19 @@ def build():
     bm_alu = bmesh.new()
     for i in range(7):
         off = -0.27 + i * 0.088
-        drop = -0.024 if i == 0 else (-0.008 if i == 1 else 0.0)
-        slat_rot3 = (rot_seat @ (Matrix.Rotation(math.radians(-18.0), 4, "X") if i == 0 else Matrix.Identity(4))).to_3x3()
+        drop = -.009 if i == 0 else (-.003 if i == 1 else .004)
+        slat_rot3 = (rot_seat @ (Matrix.Rotation(math.radians(18.0), 4, "X") if i == 0 else Matrix.Identity(4))).to_3x3()
         p = seat_center + seat_fwd * off + seat_up * drop
         bolt_n = slat_rot3 @ Vector((0.0, 0.0, 1.0))
         p_b0 = p + bolt_n * 0.008
-        p_b1 = p + bolt_n * 0.020
+        p_b1 = p + bolt_n * .016
         for sx in (-0.30, 0.30):
             _add_cyl(bm_alu, p_b0 + Vector((sx, 0.0, 0.0)), p_b1 + Vector((sx, 0.0, 0.0)), 0.009, 0.007, segs=8)
     for i in range(8):
         off = -0.24 + i * 0.074
-        p = back_center + back_up_dir * off - back_norm * 0.031
+        p = back_center + back_up_dir * off + back_norm * .035
         for sx in (-0.29, 0.29):
-            _add_cyl(bm_alu, p + Vector((sx, 0.0, 0.0)), p + Vector((sx, -0.010, 0.004)), 0.008, 0.006, segs=8)
+            _add_cyl(bm_alu, p + Vector((sx, 0.0, 0.0)), p + Vector((sx, 0, 0)) + back_norm * .009, 0.008, 0.006, segs=8)
     for sx in (-0.385, 0.385):
         _add_cyl(bm_alu, (sx, 0.25, 0.28), (sx * 0.82, 0.25, 0.28), 0.012, 0.012, segs=10)
     _link_mesh("r008_aluminum_fasteners", bm_alu, "brushed_aluminum", uv_scale=2.0)
@@ -156,6 +253,61 @@ def build():
     for sx in (-0.36, 0.36):
         _add_box(bm_cu, (sx, -0.378, 0.555), (0.098, 0.024, 0.032), bevel=0.004)
     _link_mesh("r008_copper_armrest_caps", bm_cu, "oxidized_copper", uv_scale=2.0)
+
+    # Iron quadrant with six stepped pawl stops, pivot bosses and a bright
+    # washer on each side. The quadrant is centered on the lower back hinge.
+    stops, pins, ends = bmesh.new(), bmesh.new(), bmesh.new()
+    for side in (-1, 1):
+        x = .370 * side
+        center = Vector((x, .25, .28))
+        outer = Vector((side, 0, 0))
+        _turn(stops, center, [(-.018, .041), (.007, .041), (.010, .035)], n=32, axis=outer)
+        _turn(pins, center, [(.009, .029), (.014, .029), (.017, .024)], n=24, axis=outer)
+        _turn(stops, center, [(.015, .012), (.021, .012)], n=6, axis=outer)
+        for k in range(6):
+            a = math.radians(36 + k * 12)
+            c = center + Vector((0, .084 * math.cos(a), .084 * math.sin(a)))
+            _add_box(stops, c, (.018, .025, .013), Matrix.Rotation(a, 4, "X"), bevel=.002)
+        curve = []
+        for k in range(21):
+            a = math.radians(29 + k * 3.6)
+            curve.append(center + Vector((0, .069 * math.cos(a), .069 * math.sin(a))))
+        _wire(stops, curve, .010, outer)
+        for k in (3, 17):
+            _add_cyl(stops, center, curve[k], .008, .010, segs=12)
+        # Adjustable kickstand foot and slotted lock behind the seat.
+        _add_box(stops, (x, .395, .059), (.045, .11, .018), bevel=.004)
+        for j in range(3):
+            _add_box(pins, (x, .365 + .031 * j, .068), (.034, .011, .009), bevel=.002)
+        # Copper caps protect the end grain of each arm from rain.
+        _add_box(ends, (side * .36, .256, .555), (.097, .021, .031), bevel=.004)
+        for y in (-.316, .204):
+            for dx in (-.022, .022):
+                xx = side * .36 + dx
+                _add_cyl(pins, (xx, y, .566), (xx, y, .570), .007, .006, segs=16)
+                _add_box(stops, (xx, y, .570), (.007, .0013, .0008))
+        for i in range(8):
+            height = -.24 + .074 * i
+            center = back_center + back_up_dir * height + back_norm * .028
+            _add_box(ends, center + Vector((.328 * side, 0, 0)),
+                     (.013, .059, .023), rot_back, bevel=.002)
+    # Slats sit ahead of the braces and share a transverse cap.
+    _add_box(ends, back_center + back_up_dir * .295 + back_norm * .012,
+             (.684, .025, .058), rot_back, bevel=.004)
+    # Rising sun marquetry recessed into the top slat.
+    emblem = back_center + .258 * back_up_dir + .039 * back_norm
+    _turn(pins, emblem, [(-.001, .012), (.001, .011)], n=24, axis=back_norm)
+    for k in range(9):
+        a = math.pi * k / 8
+        mark = emblem + Vector((.023 * math.cos(a), 0, 0)) + .020 * math.sin(a) * back_up_dir
+        _add_box(ends, mark, (.012, .003, .0016), rot_back @ Matrix.Rotation(a, 4, "Z"))
+    for side in (-1, 1):
+        for j in range(3):
+            _add_box(ends, emblem + Vector((.143 * side, 0, 0)) + .006 * (j - 1) * back_up_dir,
+                     (.145 - .026 * abs(j - 1), .0028, .0017), rot_back)
+    _link_mesh("r008_slat_caps", ends, "oxidized_copper", 1.8)
+    _link_mesh("r008_ratchet", stops, "cast_iron_dark", 2.4, smooth=True)
+    _link_mesh("r008_hinge_escutcheons", pins, "brushed_aluminum", 2.4, smooth=True)
 
 
 if __name__ == "__main__":

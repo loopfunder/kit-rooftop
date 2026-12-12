@@ -14,11 +14,22 @@ from kit.lib.materials import load_material, apply_box_uv
 def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     if smooth:
         for p in mesh.polygons:
             p.use_smooth = True
+        mesh.set_sharp_from_angle(angle=math.radians(36))
     apply_box_uv(mesh, scale=uv_scale)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
@@ -35,7 +46,8 @@ def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
     if bevel > 0.0:
         verts = res["verts"]
-        edges = list({e for v in verts for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in verts for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
 
 
@@ -109,6 +121,31 @@ def _add_chimney_pot(bm, cx, cy, z0):
             (cx + 0.126 * math.cos(a), cy + 0.126 * math.sin(a), z0 + 0.46),
             0.011, 0.010, segs=6,
         )
+
+
+def _turn(bm, center, profile, n=32, axis=(0, 0, 1), close=False):
+    """Lathe a sequence of (height, radius) stations. Closed profiles leave a bore."""
+    origin = Vector(center)
+    frame = Vector((0, 0, 1)).rotation_difference(Vector(axis).normalized())
+    rings = []
+    for z, radius in profile:
+        ring = []
+        for j in range(n):
+            a = math.tau * j / n
+            point = Vector((radius * math.cos(a), radius * math.sin(a), z))
+            ring.append(bm.verts.new(origin + frame @ point))
+        rings.append(ring)
+    _stitch(bm, rings, close)
+
+
+def _stitch(bm, rings, close=False):
+    for i in range(len(rings) if close else len(rings) - 1):
+        a, b = rings[i], rings[(i + 1) % len(rings)]
+        for j in range(len(a)):
+            bm.faces.new((a[j - 1], a[j], b[j], b[j - 1]))
+    if not close:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
 
 
 def build():
@@ -200,27 +237,26 @@ def build():
     # Neck ring, base rotor collar & central vertical rotor spindle connecting to top dome cap
     _add_cyl(bm_alu, (vx, vy, 2.62), (vx, vy, 2.70), 0.125, 0.180, segs=24)
     _add_cyl(bm_alu, (vx, vy, 2.62), (vx, vy, 3.04), 0.024, 0.024, segs=16)
-    # 16 curved pitched turbine airfoil vanes forming an onion dome
-    num_vanes = 16
-    for i in range(num_vanes):
-        a0 = (2.0 * math.pi * i) / num_vanes
-        # Build each curved vane from 4 stacked tilted blades + stamped spine ribs along dome arc
-        for step in range(4):
-            t0 = step / 4.0
-            t1 = (step + 1) / 4.0
-            tm = 0.5 * (t0 + t1)
-            z_mid = 2.68 + tm * 0.34
-            rad = 0.14 + 0.095 * math.sin(tm * math.pi)
-            ang = a0 + tm * 0.44
-            rot = Matrix.Rotation(ang + 0.63, 4, "Z") @ Matrix.Rotation(0.385 * (0.5 - tm), 4, "Y")
-            px = vx + rad * math.cos(ang)
-            py = vy + rad * math.sin(ang)
-            _add_box(bm_alu, (px, py, z_mid), (0.048, 0.010, 0.092), rot_mat=rot, bevel=0.0)
-            _add_box(bm_alu, (px, py, z_mid), (0.014, 0.016, 0.115), rot_mat=rot, bevel=0.0)
+    # Sixteen folded vanes, each a continuous swept sheet from the
+    # lower bearing race to the upper cap. No detached strip segments.
+    for vane in range(16):
+        rows = []
+        for j in range(13):
+            t = j / 12
+            a = math.tau * vane / 16 + .44 * t
+            r = .144 + .092 * math.sin(t * math.pi)
+            d = Vector((math.cos(a), math.sin(a), 0))
+            e = Vector((-math.sin(a), math.cos(a), 0))
+            p = Vector((vx, vy, 2.689 + .283 * t)) + r * d
+            lip = .031 + .012 * math.sin(t * math.pi)
+            rows.append([bm_alu.verts.new(p + u * e + v * d) for u, v in
+                         ((-lip, -.011), (0, .004), (lip, .011), (lip, .017),
+                          (0, .010), (-lip, -.005))])
+        _stitch(bm_alu, rows)
     # Top spinning dome cap & bearing finial
     _add_cyl(bm_alu, (vx, vy, 2.96), (vx, vy, 3.04), 0.180, 0.045, segs=24)
     _add_cyl(bm_alu, (vx, vy, 3.04), (vx, vy, 3.07), 0.045, 0.025, segs=16)
-    _link_mesh("r003_aluminum_turbine_vent", bm_alu, "brushed_aluminum", uv_scale=2.0, smooth=False)
+    _link_mesh("r003_aluminum_turbine_vent", bm_alu, "brushed_aluminum", uv_scale=2.0, smooth=True)
 
     # 7. Cast-Iron Cleanout Access Hatch, Vent Pipe Saddle Brackets & Anchor Straps
     bm_iron = bmesh.new()
@@ -251,6 +287,50 @@ def build():
         _add_cyl(bm_iron, (cx, side_y - 0.018, 1.82), (cx, side_y + 0.018, 1.82), 0.025, 0.025, segs=8)
 
     _link_mesh("r003_cast_iron_hardware", bm_iron, "cast_iron_dark", uv_scale=1.6, smooth=False)
+
+    # Twin vented copper rain caps sit above the original hollow clay pots.
+    # Their pillars leave the flues visible and the pitched eaves shed water.
+    caps, trim = bmesh.new(), bmesh.new()
+    for x in (cx - .27, cx + .27):
+        _turn(caps, (x, 0, 0), [(3.214, .118), (3.214, .141),
+                                   (3.235, .143), (3.235, .118)], n=24, close=True)
+        for i in range(8):
+            a = math.tau * i / 8
+            px, py = x + .119 * math.cos(a), .119 * math.sin(a)
+            _add_box(trim, (px, py, 3.273), (.016, .013, .096),
+                     Matrix.Rotation(a, 4, "Z"), bevel=.002)
+        _turn(caps, (x, 0, 0), [(3.313, .179), (3.330, .180),
+                                   (3.390, .053), (3.394, .022)], n=16)
+        _turn(trim, (x, 0, 0), [(3.385, .028), (3.409, .018)], n=16)
+    _link_mesh("r003_rain_caps", caps, "oxidized_copper", 2.1, smooth=True)
+    _link_mesh("r003_cowl_pillars", trim, "cast_iron_dark", 2.1)
+
+    # Fastened hatch frame, off-center cam latch and a recessed vent grille.
+    latch, iron = bmesh.new(), bmesh.new()
+    for side in (-1, 1):
+        _add_box(iron, (cx, -.455, .60 + .087 * side), (.227, .012, .018), bevel=.002)
+        for dx in (-.103, .103):
+            _add_cyl(latch, (cx + dx, -.454, .60 + .087 * side),
+                     (cx + dx, -.465, .60 + .087 * side), .008, segs=6)
+    for i in range(4):
+        _add_box(iron, (cx - .018, -.457, .560 + .025 * i),
+                 (.129, .014, .008), Matrix.Rotation(.31, 4, "X"), bevel=.001)
+    _turn(latch, (cx + .091, -.462, .60), [(0, .018), (.025, .018), (.031, .013)],
+          n=16, axis=(0, -1, 0))
+    _add_box(latch, (cx + .082, -.493, .576), (.014, .012, .073),
+             Matrix.Rotation(.34, 4, "Y"), bevel=.003)
+    # A cast surround catches light around the recessed charcoal iron.
+    for side in (-1, 1):
+        _add_box(latch, (cx, -.445, .60 + side * .124), (.311, .014, .013), bevel=.002)
+        _add_box(latch, (cx + side * .148, -.442, .60), (.012, .019, .249), bevel=.002)
+        for j in range(5):
+            x = cx - .495 + .2475 * j
+            _add_cyl(iron, (x, .438 * side, .320), (x, .448 * side, .320), .009, segs=8)
+    for z in (.74, 1.50, 2.20):
+        _turn(latch, (vx, vy, z), [(-.006, .109), (-.006, .128),
+                                   (.006, .128), (.006, .109)], n=26, close=True)
+    _link_mesh("r003_cleanout_latch", latch, "oxidized_copper", 2.2, smooth=True)
+    _link_mesh("r003_access_grille", iron, "cast_iron_dark", 2.1)
 
 
 if __name__ == "__main__":

@@ -2,13 +2,23 @@
 
 A cohesive **40-slot weathered urban architectural rooftop prop kit** (10 points per open slot on the live Loopfunder Help Build desk) designed to compose into one unified golden-hour rooftop scene and dress `skyline-golf`.
 
+[![A cedar water tower rises above a wet rooftop terrace at dusk. String lights hang over two chairs, with a weather station and a copper-trimmed rain barrel beside the stairwell.](shots/world.jpg)](shots/world.jpg)
+
+**After the shower** · [Full-size view](shots/world.jpg) · [Portrait view](shots/world-mobile.jpg)
+
+`~rooftop-kit-smith` made the water tower, planter boxes, stair enclosure, string light posts, chairs, exhaust fan, table, standpipe and bollard lamps. `~loopfunder-team` made the weather station, ivy trellis and rain barrel, and composed this scene in Blender. The skyline, deck, connecting lights and table settings are scenery for this image.
+
+[**What the rooftop looks like up close**](docs/CRAFT.md) shows how three props hold up on a shared roof.
+
+[**After the shower**](docs/SCENE.md) · 12 models in one scene, with maker credits and original files.
+
 ## Key Architecture
 
 1. **Shared Cohesive PBR Material Library (`kit/materials/` + `kit/lib/materials.py`)**
    - 12 deterministically baked architectural PBR materials (albedo, packed metallic-roughness, tangent-space normal maps = 36 seamless JPEG textures) with exact SHA-256 hashes recorded in `kit/materials/manifest.json`.
    - Zero flat single-color primitives, zero pastel washout, and zero unverified textures.
 2. **3-File Text Bundle Format (`parts/<id>/`, <= 8 MiB total)**
-   - `build.py` (`<= 64 KiB`): deterministic Blender 5.3.0 Python script using **only** `bpy`, `bmesh`, `mathutils`, `math`, and the trusted repo helper `kit.lib.materials`.
+   - In `build.py` (up to 64 KiB), define a deterministic top-level `def build():` function for Blender 5.3.0. Import **only** `bpy`, `bmesh`, `mathutils`, `math`, and the trusted repo helper `kit.lib.materials`.
    - `part.gltf`: self-contained embedded glTF 2.0 export (origin at base center `(0,0,0)`, `+Y` up in glTF / `+Z` up in Blender, real-world metres, textures verified by exact SHA-256 against `kit/materials/manifest.json`).
    - `part.json`: metadata (`slot`, `title`, `licence: "CC0-1.0"`, `handle`, `"attested_original": true`).
 3. **Two-Layer Deterministic Gate & Automatic Merge Flow (`tools/desk-check/`)**

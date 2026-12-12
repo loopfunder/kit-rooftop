@@ -57,7 +57,17 @@ def finish_mesh(name, bm, mat_name, uv_scale=1.0, sharp_deg=38.0):
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     for poly in mesh.polygons:
         poly.use_smooth = True
@@ -76,7 +86,8 @@ def add_box(bm, center, size, rot=None, bevel=0.0, segs=2):
     m = m @ Matrix.Diagonal((size[0], size[1], size[2], 1.0))
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=m)
     if bevel > 0.0:
-        edges = list({e for v in res["verts"] for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in res["verts"] for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=segs, affect="EDGES",
                         profile=0.5, clamp_overlap=True)
 
@@ -187,6 +198,16 @@ def add_hex_bolt(bm, base, up, r=0.009, head=0.007):
     add_cyl(bm, p0 + Vector(up) * head, p0 + Vector(up) * (head + 0.006), r * 0.55, r * 0.5, segs=8)
 
 
+def _stitch(bm, rings, close=False):
+    for i in range(len(rings) if close else len(rings) - 1):
+        a, b = rings[i], rings[(i + 1) % len(rings)]
+        for j in range(len(a)):
+            bm.faces.new((a[j - 1], a[j], b[j], b[j - 1]))
+    if not close:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
+
+
 def build():
     tray_top = TRAY_BASE + TRAY_PLATE
 
@@ -211,18 +232,22 @@ def build():
     length = TRAY_Y1 - TRAY_Y0
     cy = (TRAY_Y0 + TRAY_Y1) * 0.5
     for tx in TRAY_X:
-        add_box(bm, (tx, cy, TRAY_BASE + TRAY_PLATE * 0.5), (tray_w, length, TRAY_PLATE), bevel=0.0015, segs=1)
-        for side in (-1.0, 1.0):
-            wx = tx + side * (tray_w * 0.5 - 0.002)
-            add_box(bm, (wx, cy, TRAY_BASE + wall_h * 0.5), (0.004, length, wall_h), bevel=0.0015, segs=1)
-            # rolled stiffening lip
-            add_box(bm, (wx - side * 0.010, cy, TRAY_BASE + wall_h - 0.002), (0.022, length, 0.004),
-                    bevel=0.0015, segs=1)
-        for ey in (TRAY_Y0 + 0.002, TRAY_Y1 - 0.002):
-            add_box(bm, (tx, ey, TRAY_BASE + wall_h * 0.5), (tray_w, 0.004, wall_h), bevel=0.0015, segs=1)
-        # stamped cross ribs under the blocks
-        for ry in (-0.36, -0.02, 0.36):
-            add_box(bm, (tx, ry, tray_top + 0.003), (tray_w - 0.012, 0.03, 0.006), bevel=0.002, segs=1)
+        # Form the base, sides and rolled return lips from a single section.
+        half = tray_w * .5
+        h = TRAY_BASE + wall_h
+        edge = [(half - .006, TRAY_BASE), (half, TRAY_BASE + .006),
+                (half, h - .003), (half - .003, h), (half - .024, h),
+                (half - .024, h - .004), (half - .004, h - .004),
+                (half - .004, tray_top + .004), (half - .008, tray_top)]
+        outline = edge + [(-x, z) for x, z in reversed(edge)]
+        _stitch(bm, [[bm.verts.new((tx + x, y, z)) for x, z in outline]
+                     for y in (cy - .5 * length, cy + .5 * length)])
+        for ey in (TRAY_Y0 + .002, TRAY_Y1 - .002):
+            add_box(bm, (tx, ey, TRAY_BASE + wall_h * .5),
+                    (tray_w - .006, .004, wall_h - .004), bevel=.001, segs=1)
+        # Two stamped ribs directly under each block.
+        for ry in (-.35, -.09, .075, .32):
+            add_box(bm, (tx, ry, tray_top + .003), (tray_w - .014, .031, .007), bevel=.002, segs=1)
 
     # diagonal flat-bar sway braces: rear post foot -> rafter mid
     for tx in (TRAY_X[0], TRAY_X[2]):
@@ -233,7 +258,7 @@ def build():
         rot = Vector((0.0, 0.0, 1.0)).rotation_difference(axis.normalized()).to_matrix().to_4x4()
         add_box(bm, (foot + top) * 0.5, (0.005, 0.032, axis.length), rot=rot, bevel=0.0015, segs=1)
         for p in (foot, top):
-            add_cyl(bm, p + Vector((0.006 * (1 if tx > 0 else -1), 0, 0)),
+            add_cyl(bm, p - Vector((0.022 * (1 if tx > 0 else -1), 0, 0)),
                     p + Vector((0.018 * (1 if tx > 0 else -1), 0, 0)), 0.008, 0.008, segs=6)
 
     # rear tie rail linking the trays (keeps the array square)
@@ -252,7 +277,7 @@ def build():
                     rot=rot, bevel=0.010, segs=2)
             k += 1
     # stacked second course on the centre tray (heavier wind zone at the seam)
-    add_box(bm, (0.006, 0.0, tray_top + 0.006 + block[2] * 1.5 + 0.002), (0.20, 0.38, 0.10),
+    add_box(bm, (0.006, 0.0, tray_top + 0.006 + block[2] * 1.5 - .0002), (0.20, 0.38, 0.10),
             rot=Matrix.Rotation(0.02, 4, "Z"), bevel=0.010, segs=2)
     finish_mesh("r021_limestone_ballast_blocks", bm, "limestone_coping", uv_scale=1.8)
 
@@ -260,11 +285,13 @@ def build():
     bm = bmesh.new()
     rafter_h = -0.041 - 0.030
     for tx in TRAY_X:
-        # sloped C-channel rafter (web + two flanges)
-        add_slope_box(bm, tx, (0.10 + 1.55) * 0.5, rafter_h, (0.006, 1.45, 0.06), bevel=0.0015, segs=1)
-        for side in (-1.0, 1.0):
-            add_slope_box(bm, tx + side * 0.022, (0.10 + 1.55) * 0.5, rafter_h + side * 0.027,
-                          (0.044, 1.45, 0.006), bevel=0.0015, segs=1)
+        # A single pressed section carries the web and both flanges to each post.
+        section = [(-.003, -.024), (-.003, .030), (.044, .030), (.044, .024),
+                   (.003, .024), (.003, -.030), (-.044, -.030), (-.044, -.024)]
+        _stitch(bm, [[bm.verts.new(slope_point(tx + x, u, rafter_h + dh))
+                      for x, dh in section] for u in (.10, 1.55)])
+        if tx:
+            add_slope_box(bm, tx, .8, rafter_h - .02, (.073, .076, .016), bevel=.002, segs=1)
         # front and rear square-tube posts with base plates
         for u, post_h in ((FRONT_POST_U, 0.0), (REAR_POST_U, 0.0)):
             top = slope_point(tx, u, rafter_h - 0.03)
@@ -304,6 +331,7 @@ def build():
     finish_mesh("r021_module_glass_backsheet", bm, "frosted_skylight_glass", uv_scale=1.2)
 
     # ------------------------------------------------------------------ 7. Dark crystalline PV cells
+    ribbons = bmesh.new()
     bm = bmesh.new()
     cols, rows = 6, 10
     pitch_x = inner_w / cols
@@ -313,9 +341,19 @@ def build():
     for mx in MOD_X:
         for c in range(cols):
             x = mx - inner_w * 0.5 + pitch_x * (c + 0.5)
+            # Low-relief silver tabs span the cell rows.
+            for side in (-1, 1):
+                add_slope_box(ribbons, x + side * .034, MOD_L / 2, .0331,
+                              (.0016, inner_l - .021, .0006))
             for r in range(rows):
                 u = prof + pitch_u * (r + 0.5)
-                add_slope_box(bm, x, u, 0.0315, (cell_x, cell_u, 0.0030), bevel=0.0012, segs=1)
+                # Octagonal wafer corners expose small diamonds of backsheet.
+                w, l, d = cell_x / 2, cell_u / 2, .012
+                corners = [(-w + d, -l), (w - d, -l), (w, -l + d), (w, l - d),
+                           (w - d, l), (-w + d, l), (-w, l - d), (-w, -l + d)]
+                _stitch(bm, [[bm.verts.new(slope_point(x + dx, u + du, h))
+                              for dx, du in corners] for h in (.0299, .033)])
+    finish_mesh("r021_cell_ribbons", ribbons, "brushed_aluminum", uv_scale=1.6)
     finish_mesh("r021_pv_cells", bm, "cast_iron_dark", uv_scale=4.5)
 
     # ------------------------------------------------------------------ 8. Clamps, junction boxes, combiner, cables
@@ -335,6 +373,8 @@ def build():
             add_slope_box(bm, edge_x - s * 0.004, u, MOD_T + 0.004, (0.026, 0.045, 0.008), bevel=0.002, segs=1)
             p = slope_point(edge_x + s * 0.012, u, MOD_T + 0.006)
             add_hex_bolt(bm, p, n, r=0.007, head=0.005)
+    finish_mesh("r021_module_clamps", bm, "cast_iron_dark", uv_scale=2.0)
+    bm = bmesh.new()
     # junction boxes on module backs
     for mx in MOD_X:
         add_slope_box(bm, mx, 1.42, -0.004, (0.13, 0.11, 0.028), bevel=0.004, segs=2)
@@ -386,6 +426,47 @@ def build():
     # storm collar where the conduit enters the boot
     add_cyl(bm, (CONDUIT_END_X, CONDUIT_Y, 0.082), (CONDUIT_END_X, CONDUIT_Y, 0.098), 0.024, 0.017, segs=16)
     finish_mesh("r021_galvanized_conduit", bm, "galvanized_steel", uv_scale=4.0)
+    # Bond the two frames below the rear edge. Ring lugs and captive washers
+    # are separate from the DC leads that feed the combiner enclosure.
+    lead, fittings = bmesh.new(), bmesh.new()
+    cord = []
+    for i in range(17):
+        t = i / 16
+        cord.append(slope_point(-.25 + t * .50, 1.632, -.011 - .405 * t * (1 - t)))
+    add_tube(lead, cord, .005, segs=8)
+    for x in (-.25, .25):
+        p = slope_point(x, 1.632, .001)
+        add_cyl(fittings, p, p - .015 * n, .015, segs=14)
+        add_hex_bolt(fittings, p - .014 * n, -n, r=.010)
+    for u in PURLIN_U:
+        for x in (-1.027, 0, 1.027):
+            p = slope_point(x, u, MOD_T + .008)
+            add_cyl(fittings, p - .002 * n, p + .002 * n, .012, segs=12)
+    for side in (-1, 1):
+        for dz in (-.090, .090):
+            p = cb_c + Vector((.076 * side, .050, dz))
+            add_hex_bolt(fittings, p, (0, 1, 0), .006, .004)
+        p = cb_c + Vector((.06 * side, 0, .162))
+        add_cyl(fittings, p, p + Vector((0, 0, .008)), .014, segs=6)
+    # Formed stainless strike plate and raised flash on the combiner.
+    add_box(fittings, cb_c + Vector((0, .053, .025)), (.134, .007, .134), bevel=.002, segs=1)
+    flash = [(.004, .051), (-.034, -.005), (-.007, -.005), (-.021, -.053),
+             (.034, .012), (.006, .012), (.024, .051)]
+    _stitch(lead, [[lead.verts.new(cb_c + Vector((x, y, z + .025))) for x, z in flash]
+                   for y in (.055, .060)])
+    for h in (-.068, .068):
+        add_box(fittings, cb_c + Vector((-.093, .054, h)), (.031, .014, .039), bevel=.003, segs=1)
+        add_cyl(lead, cb_c + Vector((-.103, .061, h - .027)),
+                cb_c + Vector((-.103, .061, h + .027)), .007, segs=10)
+    for tx in TRAY_X:
+        for u in (FRONT_POST_U, REAR_POST_U):
+            p = slope_point(tx, u, rafter_h - .03)
+            for side in (-1, 1):
+                add_hex_bolt(lead, (tx + side * .046, p.y, tray_top + .007),
+                             (0, 0, 1), r=.010, head=.008)
+    finish_mesh("r021_bonding_lead", lead, "cast_iron_dark", uv_scale=2.0)
+    finish_mesh("r021_terminal_lugs", fittings, "brushed_aluminum", uv_scale=2.0)
+
 
 if __name__ == "__main__":
     build()

@@ -14,11 +14,22 @@ from kit.lib.materials import load_material, apply_box_uv
 def _link_mesh(name: str, bm: bmesh.types.BMesh, mat_name: str, uv_scale: float = 1.0, smooth: bool = False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Stable vertex, face and loop order across Blender processes, including
+    # bevels. Keep the original winding and apply the kit UV projection below.
+    vertices = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {v: i for i, v in enumerate(vertices)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in vertices], [], sorted(faces))
+    mesh.update()
     bm.free()
     if smooth:
         for p in mesh.polygons:
             p.use_smooth = True
+        mesh.set_sharp_from_angle(angle=math.radians(36))
     apply_box_uv(mesh, scale=uv_scale)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
@@ -35,7 +46,8 @@ def _add_box(bm, center, size, rot_mat=None, bevel=0.0):
     res = bmesh.ops.create_cube(bm, size=1.0, matrix=mat)
     if bevel > 0.0:
         verts = res["verts"]
-        edges = list({e for v in verts for e in v.link_edges})
+        bm.edges.index_update()
+        edges = sorted({e for v in verts for e in v.link_edges}, key=lambda edge: edge.index)
         bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=2, affect="EDGES", clamp_overlap=True)
 
 
@@ -59,6 +71,37 @@ def _add_cyl(bm, p0, p1, r0, r1=None, segs=16, cap=True):
         depth=length,
         matrix=mat,
     )
+
+
+def _ring(bm, center, radius, bead, axis=(0, 0, 1), n=24, m=8):
+    profile = [(bead * math.sin(math.tau * i / m),
+                radius + bead * math.cos(math.tau * i / m)) for i in range(m)]
+    _turn(bm, center, profile, n, axis, close=True)
+
+
+def _turn(bm, center, profile, n=32, axis=(0, 0, 1), close=False):
+    """Lathe a sequence of (height, radius) stations. Closed profiles leave a bore."""
+    origin = Vector(center)
+    frame = Vector((0, 0, 1)).rotation_difference(Vector(axis).normalized())
+    rings = []
+    for z, radius in profile:
+        ring = []
+        for j in range(n):
+            a = math.tau * j / n
+            point = Vector((radius * math.cos(a), radius * math.sin(a), z))
+            ring.append(bm.verts.new(origin + frame @ point))
+        rings.append(ring)
+    _stitch(bm, rings, close)
+
+
+def _stitch(bm, rings, close=False):
+    for i in range(len(rings) if close else len(rings) - 1):
+        a, b = rings[i], rings[(i + 1) % len(rings)]
+        for j in range(len(a)):
+            bm.faces.new((a[j - 1], a[j], b[j], b[j - 1]))
+    if not close:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
 
 
 def build():
@@ -98,7 +141,12 @@ def build():
     _add_box(bm_cu, (0.0, 0.0, 0.265), (0.81, 0.81, 0.05), bevel=0.004)
     # Tiered pyramidal copper lantern roof hood (z = 1.72 .. 1.94)
     _add_box(bm_cu, (0.0, 0.0, 1.725), (0.42, 0.42, 0.028), bevel=0.004)
-    _add_cyl(bm_cu, (0.0, 0.0, 1.732), (0.0, 0.0, 1.84), 0.26, 0.07, segs=4)
+    # Align the four hip seams with the corners of the lantern.
+    hip_rows = []
+    for z, r in ((1.730, .208), (1.751, .199), (1.814, .076), (1.847, .047)):
+        hip_rows.append([bm_cu.verts.new((sx * r, sy * r, z))
+                         for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1))])
+    _stitch(bm_cu, hip_rows)
     _add_cyl(bm_cu, (0.0, 0.0, 1.84), (0.0, 0.0, 1.88), 0.065, 0.050, segs=12)
     _add_cyl(bm_cu, (0.0, 0.0, 1.88), (0.0, 0.0, 1.95), 0.024, 0.005, segs=12)
     _link_mesh("r018_copper_flashing_hood", bm_cu, "oxidized_copper", uv_scale=1.5)
@@ -121,17 +169,27 @@ def build():
             _add_cyl(bm_iron, p0, p1, 0.014, 0.014, segs=8)
             # Small decorative scroll bracket outside lower pier lantern corner
             _add_cyl(bm_iron, (sx * 0.18, sy * 0.18, 1.44), (sx * 0.14, sy * 0.14, 1.56), 0.010, 0.010, segs=8)
-    # Horizontal mid-cage crossbars
+    # Lower gallery rails leave the four center diamonds open
     for sy in (-0.145, 0.145):
-        _add_box(bm_iron, (0.0, sy, 1.605), (0.29, 0.016, 0.016), bevel=0.002)
+        _add_box(bm_iron, (0, sy, 1.515), (.273, .031, .013), bevel=0.002)
     for sx in (-0.145, 0.145):
-        _add_box(bm_iron, (sx, 0.0, 1.605), (0.016, 0.29, 0.016), bevel=0.002)
+        _add_box(bm_iron, (sx, 0, 1.515), (.031, .273, .013), bevel=0.002)
     _link_mesh("r018_iron_lantern_frame", bm_iron, "cast_iron_dark", uv_scale=1.6)
 
     # 5. Frosted Skylight Glass Tapered Lantern Panes
     bm_glass = bmesh.new()
-    # Solid tapered 4-sided glass diffuser frustum
-    _add_cyl(bm_glass, (0.0, 0.0, 1.495), (0.0, 0.0, 1.715), 0.155, 0.205, segs=4)
+    # Narrow frosted sidelights follow each splayed mullion. The open
+    # centers leave the tungsten lamp visible with the kit's opaque glass.
+    slope = math.atan(.040 / .230)
+    for k in range(4):
+        turn = Matrix.Rotation(math.tau * k / 4, 4, "Z")
+        plane = turn @ Matrix.Rotation(slope, 4, "X")
+        for side in (-1, 1):
+            point = turn @ Vector((side * .105, -.142, 1.602))
+            _add_box(bm_glass, point, (.029, .008, .231), plane, bevel=.0018)
+        for y, z, width in ((-.124, 1.507, .256), (-.157, 1.697, .317)):
+            _add_box(bm_glass, turn @ Vector((0, y, z)), (width, .008, .024),
+                     plane, bevel=.0018)
     _link_mesh("r018_frosted_lantern_panes", bm_glass, "frosted_skylight_glass", uv_scale=1.5)
 
     # 6. Warm Tungsten Lantern Core Bulb
@@ -145,6 +203,50 @@ def build():
         matrix=Matrix.Translation((0.0, 0.0, 1.61)),
     )
     _link_mesh("r018_warm_lantern_core", bm_glow, "warm_lantern_glow", uv_scale=2.2, smooth=True)
+
+    # Canted brass window beads and bent diamond glazing bars.
+    frames, flashing, anchors = bmesh.new(), bmesh.new(), bmesh.new()
+    for k in range(4):
+        turn = Matrix.Rotation(math.tau * k / 4, 4, "Z")
+        outward = turn.to_3x3() @ Vector((0, -1, 0))
+        for side in (-1, 1):
+            _add_cyl(frames, turn @ Vector((side * .087, -.126, 1.488)),
+                     turn @ Vector((side * .087, -.164, 1.720)), .005, segs=10)
+            _add_cyl(flashing, turn @ Vector((side * .202, -.202, 1.741)),
+                     turn @ Vector((side * .051, -.051, 1.836)), .006, segs=10)
+            for sign in (-1, 1):
+                _add_cyl(frames, turn @ Vector((side * .089, -.148, 1.605)),
+                         turn @ Vector((0, -.148 - sign * .014, 1.605 + sign * .089)),
+                         .0048, segs=10)
+        # Dished four-bolt masonry ties over each recessed brick panel.
+        center = turn @ Vector((0, -.351, .855))
+        _turn(anchors, center, [(-.009, .059), (.009, .057), (.017, .045)],
+              n=24, axis=outward)
+        _turn(flashing, center, [(.012, .024), (.028, .024)], n=6, axis=outward)
+        for i in range(4):
+            a = math.tau * i / 4
+            rot = turn @ Matrix.Rotation(a, 4, "Y")
+            end = center + rot.to_3x3() @ Vector((0, -.003, .092))
+            _add_box(anchors, end, (.032, .022, .107), rot, bevel=.004)
+            p = center + rot.to_3x3() @ Vector((0, 0, .126))
+            _add_cyl(flashing, p + outward * .008, p + outward * .018, .009, segs=8)
+        # A hemmed copper edge under the limestone cap.
+        _add_box(flashing, turn @ Vector((0, -.391, 1.236)), (.806, .031, .028),
+                 turn, bevel=.004)
+    # Slender turned crown above the folded metal hood.
+    _ring(frames, (0, 0, 1.875), .052, .0054, n=32)
+    _turn(frames, (0, 0, 0), [(1.895, .015), (1.901, .021), (1.914, .021),
+                               (1.922, .017), (1.932, .009)], n=24)
+    for k in range(4):
+        a = k * math.pi / 2
+        turn = Matrix.Rotation(a, 4, "Z")
+        for j in range(5):
+            center = turn @ Vector((-.288 + .144 * j, -.405, .265))
+            _add_cyl(anchors, center, center + turn.to_3x3() @ Vector((0, -.008, 0)),
+                     .008, segs=8)
+    _link_mesh("r018_lantern_panes", frames, "oxidized_copper", 2.3, smooth=True)
+    _link_mesh("r018_masonry_anchors", anchors, "cast_iron_dark", 2.0, smooth=True)
+    _link_mesh("r018_flashed_joints", flashing, "oxidized_copper", 2.4, smooth=True)
 
 
 if __name__ == "__main__":

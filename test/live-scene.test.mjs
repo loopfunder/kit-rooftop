@@ -214,3 +214,18 @@ test('the still and the live scene sit side by side in one block', () => {
   assert.match(m[0], /<button[^>]*id="live-start"/);
   assert.match(HTML, /\.scene-pair\s*\{[^}]*display:\s*grid/);
 });
+
+test('the current measured bundles fit in the live scene even when the desk is behind', async () => {
+  const { propsFromIndex, sceneCatalog } = await import('../kit/playground/catalog.js');
+  const index = JSON.parse(readFileSync(join(ROOT, 'parts/index.json'), 'utf8'));
+  const { pieces } = sceneCatalog(propsFromIndex(index), CATALOG, 'https://example.org/kit-rooftop/');
+  const { layoutRooftop } = await loadLayout();
+  const layout = layoutRooftop(pieces, SCENE_CHECK);
+  assert.equal(layout.size, index.built_slots);
+  const boxes = pieces.map((p) => ({ id: p.item_id, bounds: box(layout.get(p.item_id), p) }));
+  for (const [i, { id, bounds }] of boxes.entries()) {
+    for (const other of boxes.slice(0, i)) {
+      assert.ok(!overlaps(bounds, other.bounds), id + ' overlaps ' + other.id);
+    }
+  }
+});
