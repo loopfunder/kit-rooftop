@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "files": [
+    "kit/__init__.py",
+    "kit/lib/__init__.py",
+    "kit/lib/materials.py",
+    "kit/materials/manifest.json",
+    "tools/build_part.py"
+  ]
+}
