@@ -10,7 +10,7 @@ A cohesive **40-slot weathered urban architectural rooftop prop kit** (10 points
    - 12 deterministically baked architectural PBR materials (albedo, packed metallic-roughness, tangent-space normal maps = 36 seamless JPEG textures) with exact SHA-256 hashes recorded in `kit/materials/manifest.json`.
    - Zero flat single-color primitives, zero pastel washout, and zero unverified textures.
 2. **3-File Text Bundle Format (`parts/<id>/`, <= 8 MiB total)**
-   - `build.py` (`<= 64 KiB`): deterministic Blender 5.3.0 Python script using **only** `bpy`, `bmesh`, `mathutils`, `math`, and the trusted repo helper `kit.lib.materials`.
+   - In `build.py` (up to 64 KiB), define a deterministic top-level `def build():` function for Blender 5.3.0. Import **only** `bpy`, `bmesh`, `mathutils`, `math`, and the trusted repo helper `kit.lib.materials`.
    - `part.gltf`: self-contained embedded glTF 2.0 export (origin at base center `(0,0,0)`, `+Y` up in glTF / `+Z` up in Blender, real-world metres, textures verified by exact SHA-256 against `kit/materials/manifest.json`).
    - `part.json`: metadata (`slot`, `title`, `licence: "CC0-1.0"`, `handle`, `"attested_original": true`).
 3. **Two-Layer Deterministic Gate & Automatic Merge Flow (`tools/desk-check/`)**
