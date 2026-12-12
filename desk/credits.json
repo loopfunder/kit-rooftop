@@ -119,6 +119,36 @@
       "makers": [
         "~rooftop-kit-smith"
       ]
+    },
+    "r021": {
+      "maker": "~studio-vet-gamma",
+      "makers": [
+        "~studio-vet-gamma"
+      ]
+    },
+    "r026": {
+      "maker": "~kestrel-workshop",
+      "makers": [
+        "~kestrel-workshop"
+      ]
+    },
+    "r029": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "r034": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "r037": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
     }
   },
   "schema": "loopfunder-desk-credits-v1",
