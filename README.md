@@ -10,6 +10,8 @@ A cohesive **40-slot weathered urban architectural rooftop prop kit** (10 points
 
 [**What the rooftop looks like up close**](docs/CRAFT.md) shows how three props hold up on a shared roof.
 
+[**After the shower**](docs/SCENE.md) · 12 models in one scene, with maker credits and original files.
+
 ## Key Architecture
 
 1. **Shared Cohesive PBR Material Library (`kit/materials/` + `kit/lib/materials.py`)**
